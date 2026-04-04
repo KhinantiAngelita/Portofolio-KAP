@@ -1,0 +1,430 @@
+{{-- resources/views/landing/contact.blade.php --}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Creative Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --blue:#C6DEFF; --purple:#DDD0FF; --pink:#FFD6EC; --orange:#FFE3C8;
+            --white:#FEFCFF; --dark:#1A1528; --mid:#4A4060; --soft:#8A7FA8;
+            --grad-main:linear-gradient(135deg,#9B7FE8,#EE9BC3,#FFA870);
+        }
+        html { scroll-behavior:smooth; }
+        body { font-family:'DM Sans',sans-serif; background:var(--white); color:var(--dark); overflow-x:hidden; cursor:none; }
+
+        .cursor      { position:fixed; width:10px; height:10px; border-radius:50%; background:linear-gradient(135deg,#A78BEF,#F0A8C8); pointer-events:none; z-index:9999; transform:translate(-50%,-50%); mix-blend-mode:multiply; }
+        .cursor-ring { position:fixed; width:32px; height:32px; border-radius:50%; border:1.5px solid rgba(167,139,239,0.45); pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:left 0.13s ease,top 0.13s ease,width 0.2s,height 0.2s; }
+
+        .bg-blob { position:fixed; border-radius:50%; filter:blur(90px); opacity:0.32; pointer-events:none; z-index:0; }
+        .bg-blob-1 { width:420px; height:420px; background:var(--pink);   top:-80px; right:-80px; animation:bd 16s ease-in-out infinite; }
+        .bg-blob-2 { width:360px; height:360px; background:var(--purple); bottom:-60px; left:-60px; animation:bd 20s ease-in-out infinite reverse; }
+        @keyframes bd { 0%,100%{transform:translate(0,0)} 50%{transform:translate(15px,-15px)} }
+        @keyframes fadeUp   { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes gradShift{ 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+
+        /* ── LAYOUT ── */
+        .contact-page {
+            position:relative; z-index:1;
+            min-height:100vh;
+            display:grid; grid-template-columns:1fr 1fr;
+        }
+
+        /* ── LEFT: INFO ── */
+        .contact-left {
+            padding: 120px 64px 80px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            border-right: 1px solid rgba(167,139,239,0.08);
+            animation: fadeUp 0.55s cubic-bezier(0.16,1,0.3,1) 0.1s both;
+        }
+
+        .contact-eyebrow {
+            font-size: 11px; font-weight: 600; letter-spacing: 2px;
+            text-transform: uppercase; color: var(--soft);
+            display: flex; align-items: center; gap: 8px; margin-bottom: 24px;
+        }
+        .contact-eyebrow::before { content:''; width:20px; height:1px; background:linear-gradient(90deg,#A78BEF,transparent); }
+
+        .contact-title {
+            font-family:'Syne',sans-serif;
+            font-size: clamp(40px, 4.5vw, 64px);
+            font-weight: 800; letter-spacing: -2.5px; line-height: 1.0;
+            color: var(--dark); margin-bottom: 20px;
+        }
+        .contact-title em {
+            font-family:'Instrument Serif',serif; font-style:italic;
+            background:var(--grad-main); background-size:200%;
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+            animation:gradShift 5s ease infinite;
+        }
+        .contact-sub {
+            font-size:15px; color:var(--soft); line-height:1.7;
+            max-width:380px; margin-bottom:48px;
+        }
+
+        /* Contact info rows */
+        .contact-info { display:flex; flex-direction:column; gap:16px; margin-bottom:48px; }
+        .contact-info-item {
+            display:flex; align-items:center; gap:14px;
+            text-decoration:none; color:var(--mid);
+            transition:color 0.2s, gap 0.2s;
+        }
+        .contact-info-item:hover { color:var(--dark); gap:18px; }
+        .contact-info-icon {
+            width:42px; height:42px; border-radius:12px; flex-shrink:0;
+            display:flex; align-items:center; justify-content:center; font-size:18px;
+            background:rgba(167,139,239,0.08);
+            border:1px solid rgba(167,139,239,0.12);
+            transition:background 0.2s, border-color 0.2s;
+        }
+        .contact-info-item:hover .contact-info-icon { background:rgba(167,139,239,0.15); border-color:rgba(167,139,239,0.3); }
+        .contact-info-label { font-size:11px; color:var(--soft); margin-bottom:2px; text-transform:uppercase; letter-spacing:0.5px; }
+        .contact-info-value { font-size:14px; font-weight:500; }
+
+        /* Social links */
+        .socials { display:flex; gap:10px; }
+        .social-btn {
+            width:42px; height:42px; border-radius:12px;
+            border:1.5px solid rgba(167,139,239,0.15); background:none;
+            display:flex; align-items:center; justify-content:center;
+            font-size:16px; text-decoration:none; color:var(--mid);
+            transition:all 0.2s;
+        }
+        .social-btn:hover {
+            background:rgba(167,139,239,0.1);
+            border-color:rgba(167,139,239,0.35);
+            color:var(--dark); transform:translateY(-2px);
+        }
+
+        /* Left footer */
+        .contact-left-footer { font-size:13px; color:var(--soft); margin-top:48px; }
+
+        /* ── RIGHT: FORM ── */
+        .contact-right {
+            padding: 120px 64px 80px;
+            animation: fadeUp 0.55s cubic-bezier(0.16,1,0.3,1) 0.2s both;
+        }
+
+        .form-title {
+            font-family:'Syne',sans-serif; font-size:20px; font-weight:800;
+            letter-spacing:-0.5px; color:var(--dark); margin-bottom:6px;
+        }
+        .form-sub { font-size:13px; color:var(--soft); margin-bottom:32px; }
+
+        .form-group { margin-bottom:20px; }
+        .form-row   { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+        .form-label {
+            display:block; font-size:11px; font-weight:600;
+            letter-spacing:0.8px; text-transform:uppercase;
+            color:var(--mid); margin-bottom:8px;
+        }
+
+        .form-input, .form-textarea, .form-select {
+            width:100%; font-family:'DM Sans',sans-serif; font-size:14px; color:var(--dark);
+            background:rgba(167,139,239,0.04); border:1.5px solid rgba(167,139,239,0.12);
+            border-radius:14px; outline:none;
+            transition:border-color 0.25s, box-shadow 0.25s, background 0.2s;
+        }
+        .form-input, .form-select { height:48px; padding:0 16px; }
+        .form-textarea { padding:14px 16px; resize:vertical; min-height:130px; line-height:1.6; }
+        .form-input::placeholder, .form-textarea::placeholder { color:rgba(138,127,168,0.45); }
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            border-color:rgba(167,139,239,0.5); background:white;
+            box-shadow:0 0 0 4px rgba(167,139,239,0.07);
+        }
+        .form-input.error, .form-textarea.error { border-color:rgba(255,100,120,0.5); }
+        .form-error { font-size:12px; color:#E05070; margin-top:5px; }
+
+        /* Budget selector */
+        .budget-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+        .budget-opt {
+            padding:10px; border-radius:12px; text-align:center;
+            border:1.5px solid rgba(167,139,239,0.12); background:rgba(167,139,239,0.04);
+            cursor:pointer; font-size:12px; font-weight:600; color:var(--soft);
+            transition:all 0.2s;
+        }
+        .budget-opt:hover { border-color:rgba(167,139,239,0.35); color:var(--mid); }
+        .budget-opt.selected {
+            background:rgba(167,139,239,0.12); border-color:rgba(167,139,239,0.4); color:var(--dark);
+        }
+        .budget-hidden { display:none; }
+
+        /* Submit */
+        .btn-submit {
+            width:100%; padding:15px; border-radius:14px; border:none; cursor:pointer;
+            font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:white;
+            background:var(--dark); position:relative; overflow:hidden;
+            transition:transform 0.2s, box-shadow 0.2s; margin-top:8px;
+        }
+        .btn-submit::before {
+            content:''; position:absolute; inset:0;
+            background:var(--grad-main); background-size:200%; opacity:0; transition:opacity 0.3s;
+        }
+        .btn-submit:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(26,21,40,0.2); }
+        .btn-submit:hover::before { opacity:1; }
+        .btn-submit-inner { position:relative; z-index:1; display:flex; align-items:center; justify-content:center; gap:8px; }
+
+        /* Success state */
+        .form-success {
+            display:none; text-align:center; padding:60px 20px;
+            animation: fadeUp 0.5s cubic-bezier(0.16,1,0.3,1) both;
+        }
+        .form-success.show { display:block; }
+        .success-icon {
+            width:64px; height:64px; border-radius:50%; margin:0 auto 20px;
+            background:linear-gradient(135deg,rgba(76,175,114,0.15),rgba(76,175,114,0.05));
+            border:2px solid rgba(76,175,114,0.3);
+            display:flex; align-items:center; justify-content:center; font-size:26px;
+        }
+        .success-title { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; color:var(--dark); margin-bottom:10px; }
+        .success-sub   { font-size:14px; color:var(--soft); line-height:1.65; }
+
+        /* Alert */
+        .form-alert {
+            padding:12px 16px; border-radius:12px; font-size:13px;
+            margin-bottom:20px; display:none; align-items:center; gap:8px;
+        }
+        .form-alert.error   { display:flex; background:rgba(255,100,100,0.07); border:1px solid rgba(255,100,100,0.2); color:#D0405A; }
+        .form-alert.success { display:flex; background:rgba(76,175,114,0.07); border:1px solid rgba(76,175,114,0.2); color:#2A7A50; }
+
+        /* ── FOOTER ── */
+        .contact-footer {
+            position:relative; z-index:1;
+            padding:28px 64px;
+            border-top:1px solid rgba(167,139,239,0.08);
+            display:flex; align-items:center; justify-content:space-between;
+            grid-column: 1 / -1;
+        }
+        .footer-logo {
+            font-family:'Syne',sans-serif; font-weight:800; font-size:18px;
+            letter-spacing:-0.5px; text-decoration:none; color:var(--dark);
+            display:flex; align-items:center; gap:4px;
+        }
+        .footer-logo-grad {
+            background:var(--grad-main); background-size:200%;
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+            animation:gradShift 5s ease infinite;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width:900px) {
+            .contact-page   { grid-template-columns:1fr; }
+            .contact-left   { padding:100px 32px 48px; border-right:none; border-bottom:1px solid rgba(167,139,239,0.08); }
+            .contact-right  { padding:48px 32px 60px; }
+            .contact-footer { padding:28px 32px; flex-direction:column; gap:12px; text-align:center; grid-column:1; }
+        }
+        @media (max-width:600px) {
+            .form-row    { grid-template-columns:1fr; }
+            .budget-grid { grid-template-columns:1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor" id="cur"></div>
+    <div class="cursor-ring" id="curRing"></div>
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+
+    @include('components.landing.navbar')
+
+    <div class="contact-page">
+
+        {{-- ── LEFT ── --}}
+        <div class="contact-left">
+            <div>
+                <div class="contact-eyebrow">Get in Touch</div>
+                <h1 class="contact-title">
+                    Let's work<br><em>together.</em>
+                </h1>
+                <p class="contact-sub">
+                    Have a project in mind? I'd love to hear about it. Fill in the form or reach out directly through the channels below.
+                </p>
+
+                <div class="contact-info">
+                    <a href="mailto:hello@youremail.com" class="contact-info-item">
+                        <div class="contact-info-icon">✉</div>
+                        <div>
+                            <div class="contact-info-label">Email</div>
+                            <div class="contact-info-value">hello@youremail.com</div>
+                        </div>
+                    </a>
+                    <a href="https://wa.me/628123456789" target="_blank" class="contact-info-item">
+                        <div class="contact-info-icon">💬</div>
+                        <div>
+                            <div class="contact-info-label">WhatsApp</div>
+                            <div class="contact-info-value">+62 812 3456 789</div>
+                        </div>
+                    </a>
+                    <div class="contact-info-item" style="cursor:default;">
+                        <div class="contact-info-icon">📍</div>
+                        <div>
+                            <div class="contact-info-label">Based in</div>
+                            <div class="contact-info-value">Indonesia 🇮🇩</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="socials">
+                    <a href="#" class="social-btn" title="Behance">𝐁</a>
+                    <a href="#" class="social-btn" title="Dribbble">◉</a>
+                    <a href="#" class="social-btn" title="Instagram">◻</a>
+                    <a href="#" class="social-btn" title="LinkedIn">in</a>
+                </div>
+            </div>
+
+            <div class="contact-left-footer">
+                &copy; {{ date('Y') }} Creative Portfolio · All rights reserved
+            </div>
+        </div>
+
+        {{-- ── RIGHT: FORM ── --}}
+        <div class="contact-right">
+
+            {{-- Flash from Laravel --}}
+            @if(session('success'))
+                <div class="form-alert success">✓ {{ session('success') }}</div>
+            @endif
+            @if(session('error'))
+                <div class="form-alert error">⚠ {{ session('error') }}</div>
+            @endif
+
+            <div id="formWrap">
+                <div class="form-title">Send a message</div>
+                <p class="form-sub">I'll get back to you within 24 hours.</p>
+
+                <form method="POST" action="{{ route('landing.contact.send') }}" id="contactForm" novalidate>
+                    @csrf
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="name">Your Name</label>
+                            <input type="text" id="name" name="name"
+                                class="form-input {{ $errors->has('name') ? 'error' : '' }}"
+                                placeholder="Full name"
+                                value="{{ old('name') }}" required>
+                            @error('name') <div class="form-error">{{ $message }}</div> @enderror
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email</label>
+                            <input type="email" id="email" name="email"
+                                class="form-input {{ $errors->has('email') ? 'error' : '' }}"
+                                placeholder="your@email.com"
+                                value="{{ old('email') }}" required>
+                            @error('email') <div class="form-error">{{ $message }}</div> @enderror
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="service">Service Needed</label>
+                        <select id="service" name="service" class="form-select">
+                            <option value="">Select a service…</option>
+                            <option value="Graphic Design"  {{ old('service') == 'Graphic Design'  ? 'selected' : '' }}>🎨 Graphic Design</option>
+                            <option value="Video Editing"   {{ old('service') == 'Video Editing'   ? 'selected' : '' }}>🎬 Video Editing</option>
+                            <option value="Motion Graphic"  {{ old('service') == 'Motion Graphic'  ? 'selected' : '' }}>✨ Motion Graphic</option>
+                            <option value="UI/UX Design"    {{ old('service') == 'UI/UX Design'    ? 'selected' : '' }}>🖥 UI/UX Design</option>
+                            <option value="Web Development" {{ old('service') == 'Web Development' ? 'selected' : '' }}>💻 Web Development</option>
+                            <option value="Other"           {{ old('service') == 'Other'           ? 'selected' : '' }}>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Budget Range</label>
+                        <div class="budget-grid" id="budgetGrid">
+                            <div class="budget-opt" onclick="selectBudget(this,'< 1jt')">< 1jt</div>
+                            <div class="budget-opt" onclick="selectBudget(this,'1–5jt')">1–5jt</div>
+                            <div class="budget-opt" onclick="selectBudget(this,'5–15jt')">5–15jt</div>
+                            <div class="budget-opt" onclick="selectBudget(this,'15–30jt')">15–30jt</div>
+                            <div class="budget-opt" onclick="selectBudget(this,'> 30jt')">> 30jt</div>
+                            <div class="budget-opt" onclick="selectBudget(this,'Discuss')">Discuss</div>
+                        </div>
+                        <input type="hidden" name="budget" id="budgetInput" value="{{ old('budget') }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="message">Your Message</label>
+                        <textarea id="message" name="message" rows="5"
+                            class="form-textarea {{ $errors->has('message') ? 'error' : '' }}"
+                            placeholder="Tell me about your project — what you need, timeline, any references…"
+                            required>{{ old('message') }}</textarea>
+                        @error('message') <div class="form-error">{{ $message }}</div> @enderror
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        <span class="btn-submit-inner">
+                            <span id="submitLabel">Send Message</span>
+                            <span>↗</span>
+                        </span>
+                    </button>
+                </form>
+            </div>
+
+            {{-- Success state (shown after JS or redirect) --}}
+            @if(session('sent'))
+            <div class="form-success show" id="successState">
+                <div class="success-icon">✓</div>
+                <div class="success-title">Message sent!</div>
+                <p class="success-sub">Thanks for reaching out. I'll get back to you within 24 hours.</p>
+            </div>
+            @else
+            <div class="form-success" id="successState">
+                <div class="success-icon">✓</div>
+                <div class="success-title">Message sent!</div>
+                <p class="success-sub">Thanks for reaching out. I'll get back to you within 24 hours.</p>
+            </div>
+            @endif
+
+        </div>
+
+        {{-- Footer --}}
+        <footer class="contact-footer">
+            <a href="{{ route('landing.index') }}" class="footer-logo">
+                <span class="footer-logo-grad">crea</span>tive
+            </a>
+            <span style="font-size:13px;color:var(--soft);">&copy; {{ date('Y') }}</span>
+            <a href="{{ route('admin.login') }}" style="font-size:12px;color:rgba(138,127,168,0.35);text-decoration:none;">Admin</a>
+        </footer>
+
+    </div>
+
+    <script>
+    // Cursor
+    const cur=document.getElementById('cur'),ring=document.getElementById('curRing');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+    (function animRing(){rx+=(mx-rx)*0.13;ry+=(my-ry)*0.13;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
+    document.querySelectorAll('a,button,.budget-opt').forEach(el=>{
+        el.addEventListener('mouseenter',()=>{ring.style.width='48px';ring.style.height='48px';});
+        el.addEventListener('mouseleave',()=>{ring.style.width='32px';ring.style.height='32px';});
+    });
+
+    // Budget selector
+    function selectBudget(el, val) {
+        document.querySelectorAll('.budget-opt').forEach(o => o.classList.remove('selected'));
+        el.classList.add('selected');
+        document.getElementById('budgetInput').value = val;
+    }
+    // Init from old() value
+    const oldBudget = '{{ old('budget') }}';
+    if (oldBudget) {
+        document.querySelectorAll('.budget-opt').forEach(o => {
+            if (o.textContent.trim() === oldBudget) o.classList.add('selected');
+        });
+    }
+
+    // Loading state
+    document.getElementById('contactForm')?.addEventListener('submit', function() {
+        const btn = document.getElementById('submitBtn');
+        document.getElementById('submitLabel').textContent = 'Sending…';
+        btn.disabled = true;
+    });
+    </script>
+
+</body>
+</html>
