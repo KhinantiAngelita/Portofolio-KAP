@@ -66,6 +66,10 @@ class ContactMessageController extends Controller
 
         $message->update(['reply_note' => $request->reply_note]);
 
+        if ($request->expectsJson()) {
+            return response()->json(['ok' => true, 'reply_note' => $message->reply_note]);
+        }
+
         return back()->with('success', 'Note saved.');
     }
 

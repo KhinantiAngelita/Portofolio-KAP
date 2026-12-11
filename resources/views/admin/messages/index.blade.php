@@ -12,9 +12,9 @@
     <style>
         *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
         :root {
-            --blue:#C6DEFF; --purple:#DDD0FF; --pink:#FFD6EC; --orange:#FFE3C8;
+            --blue:#C6DEFF; --purple:#C6DEFF; --pink:#FFE566; --orange:#FFE3C8;
             --white:#FEFCFF; --dark:#1A1528; --mid:#4A4060; --soft:#8A7FA8;
-            --bg:#F7F5FC; --grad-main:linear-gradient(135deg,#9B7FE8,#EE9BC3,#FFA870);
+            --bg:#F4F8FE; --grad-main:linear-gradient(135deg,#2E67C8,#4A89EB);
             --sidebar-w:260px;
         }
         body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--dark); min-height:100vh; }
@@ -27,7 +27,7 @@
         /* ── PAGE HEADER ── */
         .page-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:28px; animation:fadeUp 0.45s cubic-bezier(0.16,1,0.3,1) both; }
         .page-eyebrow { font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--soft); margin-bottom:6px; display:flex; align-items:center; gap:8px; }
-        .page-eyebrow::before { content:''; width:20px; height:1px; background:linear-gradient(90deg,#A78BEF,transparent); }
+        .page-eyebrow::before { content:''; width:20px; height:1px; background:linear-gradient(90deg,#2E67C8,transparent); }
         .page-title   { font-family:'Syne',sans-serif; font-size:28px; font-weight:800; letter-spacing:-1px; color:var(--dark); }
         .page-subtitle{ font-size:13px; color:var(--soft); margin-top:3px; }
 
@@ -37,43 +37,43 @@
 
         /* ── FILTER BAR ── */
         .filter-bar {
-            background:white; border-radius:18px; border:1px solid rgba(167,139,239,0.1);
+            background:white; border-radius:18px; border:1px solid rgba(46,103,200,0.1);
             padding:14px 20px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;
             margin-bottom:20px; animation:fadeUp 0.45s cubic-bezier(0.16,1,0.3,1) 0.05s both;
         }
         .filter-tabs { display:flex; gap:4px; }
         .filter-tab { padding:7px 16px; border-radius:100px; font-size:12px; font-weight:600; border:1.5px solid transparent; background:none; cursor:pointer; color:var(--soft); transition:all 0.2s; }
-        .filter-tab:hover { background:rgba(167,139,239,0.07); color:var(--mid); }
-        .filter-tab.active { background:rgba(167,139,239,0.12); border-color:rgba(167,139,239,0.25); color:var(--dark); }
+        .filter-tab:hover { background:rgba(46,103,200,0.07); color:var(--mid); }
+        .filter-tab.active { background:rgba(46,103,200,0.12); border-color:rgba(46,103,200,0.25); color:var(--dark); }
 
         /* Bulk actions */
         .bulk-actions { display:flex; gap:8px; margin-left:auto; }
-        .bulk-btn { padding:8px 16px; border-radius:100px; border:1.5px solid rgba(167,139,239,0.15); background:none; cursor:pointer; font-size:12px; font-weight:600; color:var(--mid); transition:all 0.2s; }
-        .bulk-btn:hover { border-color:rgba(167,139,239,0.35); color:var(--dark); }
+        .bulk-btn { padding:8px 16px; border-radius:100px; border:1.5px solid rgba(46,103,200,0.15); background:none; cursor:pointer; font-size:12px; font-weight:600; color:var(--mid); transition:all 0.2s; }
+        .bulk-btn:hover { border-color:rgba(46,103,200,0.35); color:var(--dark); }
         .bulk-btn.danger:hover { border-color:rgba(255,100,100,0.3); color:#D0405A; background:rgba(255,100,100,0.05); }
 
         /* ── MESSAGES LIST ── */
         .messages-wrap { animation:fadeUp 0.45s cubic-bezier(0.16,1,0.3,1) 0.1s both; }
 
         .msg-card {
-            background:white; border-radius:18px; border:1px solid rgba(167,139,239,0.1);
+            background:white; border-radius:18px; border:1px solid rgba(46,103,200,0.1);
             padding:20px 24px; margin-bottom:10px; cursor:pointer;
             display:flex; align-items:flex-start; gap:16px;
             transition:transform 0.2s, box-shadow 0.2s, border-color 0.2s;
             position:relative;
         }
-        .msg-card:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(167,139,239,0.1); border-color:rgba(167,139,239,0.2); }
-        .msg-card.unread { border-left:3px solid #A78BEF; }
+        .msg-card:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(46,103,200,0.1); border-color:rgba(46,103,200,0.2); }
+        .msg-card.unread { border-left:3px solid #2E67C8; }
 
         /* Checkbox */
-        .msg-check { width:18px; height:18px; border-radius:6px; border:1.5px solid rgba(167,139,239,0.25); background:white; flex-shrink:0; margin-top:3px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.15s; }
-        .msg-check.checked { background:linear-gradient(135deg,#A78BEF,#F0A8C8); border-color:transparent; }
+        .msg-check { width:18px; height:18px; border-radius:6px; border:1.5px solid rgba(46,103,200,0.25); background:white; flex-shrink:0; margin-top:3px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.15s; }
+        .msg-check.checked { background:linear-gradient(135deg,#2E67C8,#4A89EB); border-color:transparent; }
         .msg-check.checked::after { content:'✓'; font-size:10px; color:white; }
 
         /* Avatar */
         .msg-avatar {
             width:44px; height:44px; border-radius:50%; flex-shrink:0;
-            background:linear-gradient(135deg,#DDD0FF,#FFD6EC);
+            background:linear-gradient(135deg,#DCEAFE,#FFF3B0);
             display:flex; align-items:center; justify-content:center;
             font-family:'Syne',sans-serif; font-size:16px; font-weight:800; color:#7A5ACC;
         }
@@ -87,16 +87,16 @@
         .msg-meta   { display:flex; align-items:center; gap:8px; margin-left:auto; flex-shrink:0; }
         .msg-date   { font-size:11px; color:var(--soft); }
         .msg-status { font-size:10px; font-weight:700; padding:3px 10px; border-radius:100px; }
-        .msg-status.unread  { background:rgba(167,139,239,0.15); color:#7A5ACC; }
+        .msg-status.unread  { background:rgba(46,103,200,0.15); color:#7A5ACC; }
         .msg-status.read    { background:rgba(138,127,168,0.1);  color:var(--soft); }
         .msg-status.replied { background:rgba(76,175,114,0.12);  color:#3A8A5A; }
         .msg-status.archived{ background:rgba(138,127,168,0.08); color:var(--soft); }
 
-        .msg-service-badge { font-size:10px; font-weight:600; padding:3px 9px; border-radius:100px; background:rgba(167,139,239,0.1); color:#7A5ACC; }
-        .unread-dot { width:8px; height:8px; border-radius:50%; background:linear-gradient(135deg,#A78BEF,#F0A8C8); flex-shrink:0; }
+        .msg-service-badge { font-size:10px; font-weight:600; padding:3px 9px; border-radius:100px; background:rgba(46,103,200,0.1); color:#7A5ACC; }
+        .unread-dot { width:8px; height:8px; border-radius:50%; background:linear-gradient(135deg,#2E67C8,#4A89EB); flex-shrink:0; }
 
         /* ── EMPTY STATE ── */
-        .empty-state { text-align:center; padding:80px 20px; background:white; border-radius:20px; border:1.5px dashed rgba(167,139,239,0.2); }
+        .empty-state { text-align:center; padding:80px 20px; background:white; border-radius:20px; border:1.5px dashed rgba(46,103,200,0.2); }
         .empty-icon  { font-size:48px; margin-bottom:14px; opacity:0.5; }
         .empty-title { font-family:'Syne',sans-serif; font-size:18px; font-weight:800; color:var(--dark); margin-bottom:6px; }
         .empty-sub   { font-size:13px; color:var(--soft); }
@@ -105,8 +105,8 @@
         .pagination-wrap { display:flex; align-items:center; justify-content:space-between; padding:20px 0; }
         .pagination-info { font-size:13px; color:var(--soft); }
         .pagination-btns { display:flex; gap:4px; }
-        .page-btn { width:36px; height:36px; border-radius:10px; border:1.5px solid rgba(167,139,239,0.15); background:white; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; color:var(--mid); transition:all 0.2s; text-decoration:none; }
-        .page-btn:hover { border-color:rgba(167,139,239,0.4); color:var(--dark); }
+        .page-btn { width:36px; height:36px; border-radius:10px; border:1.5px solid rgba(46,103,200,0.15); background:white; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; color:var(--mid); transition:all 0.2s; text-decoration:none; }
+        .page-btn:hover { border-color:rgba(46,103,200,0.4); color:var(--dark); }
         .page-btn.active { background:var(--dark); border-color:var(--dark); color:white; }
 
         /* ── MESSAGE DETAIL MODAL ── */
@@ -116,27 +116,27 @@
         .modal-card { background:white; border-radius:24px; width:90%; max-width:580px; max-height:90vh; overflow-y:auto; transform:translateY(20px) scale(0.97); transition:transform 0.3s cubic-bezier(0.16,1,0.3,1); box-shadow:0 24px 64px rgba(26,21,40,0.14); }
         .modal-backdrop.open .modal-card { transform:translateY(0) scale(1); }
 
-        .modal-header { padding:24px 28px 20px; border-bottom:1px solid rgba(167,139,239,0.1); display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+        .modal-header { padding:24px 28px 20px; border-bottom:1px solid rgba(46,103,200,0.1); display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
         .modal-sender-info .modal-name  { font-family:'Syne',sans-serif; font-size:18px; font-weight:800; color:var(--dark); margin-bottom:4px; }
         .modal-sender-info .modal-email { font-size:13px; color:var(--soft); }
-        .modal-close { width:36px; height:36px; border-radius:10px; border:1.5px solid rgba(167,139,239,0.15); background:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:16px; color:var(--mid); transition:all 0.15s; flex-shrink:0; }
-        .modal-close:hover { background:rgba(167,139,239,0.08); color:var(--dark); }
+        .modal-close { width:36px; height:36px; border-radius:10px; border:1.5px solid rgba(46,103,200,0.15); background:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:16px; color:var(--mid); transition:all 0.15s; flex-shrink:0; }
+        .modal-close:hover { background:rgba(46,103,200,0.08); color:var(--dark); }
 
         .modal-body { padding:24px 28px; }
         .modal-meta { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; }
-        .modal-meta-chip { font-size:11px; font-weight:600; padding:5px 13px; border-radius:100px; background:var(--bg); color:var(--mid); border:1px solid rgba(167,139,239,0.12); }
-        .modal-message { font-size:14px; color:var(--mid); line-height:1.8; white-space:pre-wrap; background:var(--bg); border-radius:14px; padding:18px; border:1px solid rgba(167,139,239,0.1); margin-bottom:20px; }
+        .modal-meta-chip { font-size:11px; font-weight:600; padding:5px 13px; border-radius:100px; background:var(--bg); color:var(--mid); border:1px solid rgba(46,103,200,0.12); }
+        .modal-message { font-size:14px; color:var(--mid); line-height:1.8; white-space:pre-wrap; background:var(--bg); border-radius:14px; padding:18px; border:1px solid rgba(46,103,200,0.1); margin-bottom:20px; }
 
         .modal-note-label { font-size:11px; font-weight:600; letter-spacing:0.8px; text-transform:uppercase; color:var(--mid); margin-bottom:8px; display:block; }
-        .modal-note { width:100%; font-family:'DM Sans',sans-serif; font-size:13px; color:var(--dark); background:var(--bg); border:1.5px solid rgba(167,139,239,0.14); border-radius:12px; padding:12px 14px; resize:vertical; min-height:80px; outline:none; transition:border-color 0.2s; }
-        .modal-note:focus { border-color:rgba(167,139,239,0.5); background:white; }
+        .modal-note { width:100%; font-family:'DM Sans',sans-serif; font-size:13px; color:var(--dark); background:var(--bg); border:1.5px solid rgba(46,103,200,0.14); border-radius:12px; padding:12px 14px; resize:vertical; min-height:80px; outline:none; transition:border-color 0.2s; }
+        .modal-note:focus { border-color:rgba(46,103,200,0.5); background:white; }
 
-        .modal-footer { padding:20px 28px 24px; border-top:1px solid rgba(167,139,239,0.08); display:flex; gap:10px; flex-wrap:wrap; }
+        .modal-footer { padding:20px 28px 24px; border-top:1px solid rgba(46,103,200,0.08); display:flex; gap:10px; flex-wrap:wrap; }
         .modal-action-btn { display:flex; align-items:center; gap:6px; padding:10px 18px; border-radius:100px; border:1.5px solid transparent; cursor:pointer; font-size:12px; font-weight:600; transition:all 0.2s; text-decoration:none; }
         .modal-action-btn.reply   { background:var(--dark); color:white; border-color:var(--dark); }
         .modal-action-btn.reply:hover { background:#2A1F40; }
-        .modal-action-btn.archive { background:none; border-color:rgba(167,139,239,0.2); color:var(--mid); }
-        .modal-action-btn.archive:hover { border-color:rgba(167,139,239,0.4); color:var(--dark); }
+        .modal-action-btn.archive { background:none; border-color:rgba(46,103,200,0.2); color:var(--mid); }
+        .modal-action-btn.archive:hover { border-color:rgba(46,103,200,0.4); color:var(--dark); }
         .modal-action-btn.del     { background:none; border-color:rgba(255,100,100,0.15); color:#D0405A; margin-left:auto; }
         .modal-action-btn.del:hover { background:rgba(255,100,100,0.07); border-color:rgba(255,100,100,0.3); }
 
@@ -157,7 +157,7 @@
                     <div class="page-eyebrow">Inbox</div>
                     <h1 class="page-title">Messages
                         @if($unreadCount > 0)
-                            <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#A78BEF,#F0A8C8);color:white;font-size:12px;font-weight:800;margin-left:8px;vertical-align:middle;">{{ $unreadCount }}</span>
+                            <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#2E67C8,#4A89EB);color:white;font-size:12px;font-weight:800;margin-left:8px;vertical-align:middle;">{{ $unreadCount }}</span>
                         @endif
                     </h1>
                     <p class="page-subtitle">Messages from your contact form.</p>
@@ -179,7 +179,7 @@
                             onclick="location.href='?status=unread'">
                         Unread
                         @if($unreadCount > 0)
-                            <span style="background:rgba(167,139,239,0.2);padding:1px 6px;border-radius:100px;font-size:10px;">{{ $unreadCount }}</span>
+                            <span style="background:rgba(46,103,200,0.2);padding:1px 6px;border-radius:100px;font-size:10px;">{{ $unreadCount }}</span>
                         @endif
                     </button>
                     <button class="filter-tab {{ request('status') === 'replied' ? 'active' : '' }}"
@@ -290,13 +290,21 @@
                 <label class="modal-note-label">Internal Note</label>
                 <textarea class="modal-note" id="modalNote" name="reply_note"
                     placeholder="Add a note for yourself…" rows="3"></textarea>
+                <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+                    <button type="submit" class="modal-action-btn reply" id="saveNoteBtn" style="padding:7px 14px;font-size:12px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Save Note</button>
+                </div>
             </form>
         </div>
         <div class="modal-footer">
             <a id="modalReplyBtn" href="#" class="modal-action-btn reply">✉ Reply via Email</a>
-            <form id="statusForm" method="POST">
+            <form id="repliedForm" method="POST" style="display:inline;">
                 @csrf @method('PATCH')
-                <input type="hidden" name="status" id="statusInput" value="replied">
+                <input type="hidden" name="status" value="replied">
+                <button type="submit" class="modal-action-btn archive" id="repliedBtn">✓ Mark Replied</button>
+            </form>
+            <form id="statusForm" method="POST" style="display:inline;">
+                @csrf @method('PATCH')
+                <input type="hidden" name="status" id="statusInput" value="archived">
                 <button type="submit" class="modal-action-btn archive" id="archiveBtn">Archive</button>
             </form>
             <button class="modal-action-btn del" id="deleteBtn" onclick="deleteMessage()">Delete</button>
@@ -324,8 +332,11 @@ async function openMessage(id, e) {
     document.getElementById('modalNote').value = data.reply_note || '';
     document.getElementById('modalReplyBtn').href = `mailto:${data.email}?subject=Re: Your message`;
 
-    // Status form
+    // Status forms
     document.getElementById('statusForm').action = `/admin/messages/${id}/status`;
+    document.getElementById('repliedForm').action = `/admin/messages/${id}/status`;
+    const repliedBtn = document.getElementById('repliedBtn');
+    if (repliedBtn) repliedBtn.style.display = data.status === 'replied' ? 'none' : '';
     const archiveBtn = document.getElementById('archiveBtn');
     if (data.status === 'archived') {
         archiveBtn.textContent = 'Unarchive';
@@ -338,12 +349,20 @@ async function openMessage(id, e) {
     // Note form
     document.getElementById('noteForm').action = `/admin/messages/${id}/note`;
 
-    // Meta chips
-    let metaHtml = `<span class="modal-meta-chip">📅 ${data.created_at}</span>`;
-    if (data.service) metaHtml += `<span class="modal-meta-chip">🎨 ${data.service}</span>`;
-    if (data.budget)  metaHtml += `<span class="modal-meta-chip">💰 ${data.budget}</span>`;
-    metaHtml += `<span class="modal-meta-chip" style="text-transform:capitalize;">${data.status}</span>`;
-    document.getElementById('modalMeta').innerHTML = metaHtml;
+    // Meta chips (XSS-safe DOM creation)
+    const metaEl = document.getElementById('modalMeta');
+    metaEl.innerHTML = '';
+    const addChip = (text, capitalize = false) => {
+        const span = document.createElement('span');
+        span.className = 'modal-meta-chip';
+        if (capitalize) span.style.textTransform = 'capitalize';
+        span.textContent = text;
+        metaEl.appendChild(span);
+    };
+    addChip(` ${data.created_at}`);
+    if (data.service) addChip(` ${data.service}`);
+    if (data.budget)  addChip(` ${data.budget}`);
+    addChip(data.status || 'read', true);
 
     // Mark card as read visually
     const card = document.querySelector(`.msg-card[data-id="${id}"]`);
@@ -368,25 +387,47 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMessage
 function saveNote(e) {
     e.preventDefault();
     const form = document.getElementById('noteForm');
+    const btn  = document.getElementById('saveNoteBtn');
+    if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
     fetch(form.action, {
         method: 'POST',
+        headers: { 'Accept': 'application/json' },
         body: new FormData(form),
-    }).then(() => {
-        const btn = form.querySelector('button') || null;
-        // Visual feedback
+    }).then(res => {
+        if (!res.ok) throw new Error('Failed to save note');
         const note = document.getElementById('modalNote');
-        note.style.borderColor = 'rgba(76,175,114,0.5)';
-        setTimeout(() => note.style.borderColor = '', 1500);
+        note.style.borderColor = 'rgba(76,175,114,0.6)';
+        if (btn) btn.textContent = '✓ Saved!';
+        setTimeout(() => {
+            note.style.borderColor = '';
+            if (btn) { btn.disabled = false; btn.textContent = ' Save Note'; }
+        }, 1500);
+    }).catch(() => {
+        if (btn) { btn.disabled = false; btn.textContent = ' Error — Retry'; }
     });
 }
 
 // ── Delete message ──
+const CSRF_TOKEN = '{{ csrf_token() }}';
+
 function deleteMessage() {
     if (!currentMsgId || !confirm('Delete this message permanently?')) return;
     const form = document.createElement('form');
     form.method = 'POST';
-    form.action = `/admin/messages/${currentMsgId}`;
-    form.innerHTML = `@csrf @method('DELETE')`.replace('@csrf', '<input type="hidden" name="_token" value="{{ csrf_token() }}">').replace('@method(\'DELETE\')', '<input type="hidden" name="_method" value="DELETE">');
+    form.action = '/admin/messages/' + currentMsgId;
+
+    const tokenInput = document.createElement('input');
+    tokenInput.type  = 'hidden';
+    tokenInput.name  = '_token';
+    tokenInput.value = CSRF_TOKEN;
+
+    const methodInput = document.createElement('input');
+    methodInput.type  = 'hidden';
+    methodInput.name  = '_method';
+    methodInput.value = 'DELETE';
+
+    form.appendChild(tokenInput);
+    form.appendChild(methodInput);
     document.body.appendChild(form);
     form.submit();
 }

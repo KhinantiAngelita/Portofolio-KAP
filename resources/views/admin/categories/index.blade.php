@@ -11,9 +11,9 @@
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --blue:#C6DEFF; --purple:#DDD0FF; --pink:#FFD6EC; --orange:#FFE3C8;
+            --blue:#C6DEFF; --purple:#C6DEFF; --pink:#FFE566; --orange:#FFE3C8;
             --white:#FEFCFF; --dark:#1A1528; --mid:#4A4060; --soft:#8A7FA8;
-            --bg:#F7F5FC; --grad-main:linear-gradient(135deg,#9B7FE8,#EE9BC3,#FFA870);
+            --bg:#F4F8FE; --grad-main:linear-gradient(135deg,#2E67C8,#4A89EB);
             --sidebar-w:260px;
         }
         body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--dark); min-height:100vh; }
@@ -34,7 +34,7 @@
             text-transform:uppercase; color:var(--soft);
             display:flex; align-items:center; gap:8px; margin-bottom:6px;
         }
-        .page-eyebrow::before { content:''; width:20px; height:1px; background:linear-gradient(90deg,#A78BEF,transparent); }
+        .page-eyebrow::before { content:''; width:20px; height:1px; background:linear-gradient(90deg,#2E67C8,transparent); }
         .page-title { font-family:'Syne',sans-serif; font-size:28px; font-weight:800; letter-spacing:-1px; color:var(--dark); }
         .page-subtitle { font-size:13px; color:var(--soft); margin-top:3px; }
 
@@ -71,14 +71,14 @@
 
         .cat-card {
             background:white; border-radius:18px;
-            border:1px solid rgba(167,139,239,0.1);
+            border:1px solid rgba(46,103,200,0.1);
             padding:20px 24px;
             display:flex; align-items:center; gap:16px;
             transition:transform 0.2s, box-shadow 0.2s;
         }
         .cat-card:hover {
             transform:translateY(-2px);
-            box-shadow:0 8px 28px rgba(167,139,239,0.1);
+            box-shadow:0 8px 28px rgba(46,103,200,0.1);
         }
 
         .cat-card-icon {
@@ -111,12 +111,12 @@
         .cat-card-actions { display:flex; gap:8px; flex-shrink:0; }
         .cat-action-btn {
             width:36px; height:36px; border-radius:10px;
-            border:1.5px solid rgba(167,139,239,0.15); background:none;
+            border:1.5px solid rgba(46,103,200,0.15); background:none;
             cursor:pointer; display:flex; align-items:center; justify-content:center;
             font-size:14px; color:var(--mid);
             transition:all 0.2s;
         }
-        .cat-action-btn:hover { background:rgba(167,139,239,0.08); border-color:rgba(167,139,239,0.35); color:var(--dark); }
+        .cat-action-btn:hover { background:rgba(46,103,200,0.08); border-color:rgba(46,103,200,0.35); color:var(--dark); }
         .cat-action-btn.del:hover { background:rgba(255,100,100,0.07); border-color:rgba(255,100,100,0.2); color:#D0405A; }
 
         /* Drag handle */
@@ -131,7 +131,7 @@
         .empty-state {
             text-align:center; padding:60px 20px;
             background:white; border-radius:18px;
-            border:1.5px dashed rgba(167,139,239,0.2);
+            border:1.5px dashed rgba(46,103,200,0.2);
         }
         .empty-icon { font-size:48px; margin-bottom:14px; opacity:0.5; }
         .empty-title { font-family:'Syne',sans-serif; font-size:18px; font-weight:800; color:var(--dark); margin-bottom:6px; }
@@ -172,13 +172,13 @@
         .modal-input, .modal-select {
             width:100%; height:46px; padding:0 16px;
             font-family:'DM Sans',sans-serif; font-size:14px; color:var(--dark);
-            background:var(--bg); border:1.5px solid rgba(167,139,239,0.14);
+            background:var(--bg); border:1.5px solid rgba(46,103,200,0.14);
             border-radius:14px; outline:none;
             transition:border-color 0.25s, box-shadow 0.25s, background 0.2s;
         }
         .modal-input:focus, .modal-select:focus {
-            border-color:rgba(167,139,239,0.5); background:white;
-            box-shadow:0 0 0 4px rgba(167,139,239,0.07);
+            border-color:rgba(46,103,200,0.5); background:white;
+            box-shadow:0 0 0 4px rgba(46,103,200,0.07);
         }
         .modal-input::placeholder { color:rgba(138,127,168,0.45); }
         .modal-input.error { border-color:rgba(255,100,120,0.5); }
@@ -194,10 +194,10 @@
             border:2px solid transparent; background:var(--bg);
             transition:border-color 0.2s, background 0.2s, transform 0.2s;
         }
-        .icon-opt:hover { background:rgba(167,139,239,0.1); transform:scale(1.1); }
+        .icon-opt:hover { background:rgba(46,103,200,0.1); transform:scale(1.1); }
         .icon-opt.selected {
-            border-color:rgba(167,139,239,0.5);
-            background:rgba(167,139,239,0.1);
+            border-color:rgba(46,103,200,0.5);
+            background:rgba(46,103,200,0.1);
         }
 
         .modal-actions { display:flex; gap:10px; }
@@ -209,7 +209,7 @@
         .modal-btn:hover { transform:translateY(-1px); }
         .modal-btn.cancel {
             background:var(--bg); color:var(--mid);
-            border:1.5px solid rgba(167,139,239,0.15);
+            border:1.5px solid rgba(46,103,200,0.15);
         }
         .modal-btn.save {
             background:var(--dark); color:white; position:relative; overflow:hidden;
@@ -262,7 +262,10 @@
                 <div class="flash success">✓ {{ session('success') }}</div>
             @endif
             @if(session('error'))
-                <div class="flash error">⚠ {{ session('error') }}</div>
+                <div class="flash error"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> {{ session('error') }}</div>
+            @endif
+            @if($errors->any())
+                <div class="flash error"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> {{ $errors->first() }}</div>
             @endif
 
             {{-- Category list --}}
@@ -293,7 +296,7 @@
 
                         <div class="cat-card-icon"
                              style="background:{{ $colors[$i % count($colors)] }}">
-                            {{ $cat->icon ?? '◈' }}
+                            <x-icon :name="$cat->icon ?? 'folder'" :size="18" />
                         </div>
 
                         <div class="cat-card-info">
@@ -315,7 +318,7 @@
                             <button class="cat-action-btn"
                                     title="Edit"
                                     onclick="openEditModal({{ $cat->id }}, '{{ addslashes($cat->name) }}', '{{ $cat->icon }}', {{ $cat->order }})">
-                                ✏
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                             </button>
                             <button class="cat-action-btn del"
                                     title="Delete"
@@ -341,7 +344,7 @@
         <form method="POST" id="catForm">
             @csrf
             <input type="hidden" name="_method" id="formMethod" value="POST">
-            <input type="hidden" name="icon" id="iconHidden" value="🎨">
+            <input type="hidden" name="icon" id="iconHidden" value="">
 
             <div class="modal-form-group">
                 <label class="modal-label" for="catName">Category Name</label>
@@ -354,9 +357,11 @@
             <div class="modal-form-group">
                 <label class="modal-label">Icon</label>
                 <div class="icon-picker" id="iconPicker">
-                    @foreach(['🎨','🎬','✨','🖥','💻','📐','🖌','📸','🎵','📱','⚡','🌐'] as $ico)
-                        <div class="icon-opt {{ $ico === '🎨' ? 'selected' : '' }}"
-                             onclick="selectIcon(this, '{{ $ico }}')">{{ $ico }}</div>
+                    @foreach(['palette','film','sparkles','layout','code','pen','camera','music','smartphone','zap','globe','folder'] as $ico)
+                        <div class="icon-opt {{ $ico === 'palette' ? 'selected' : '' }}"
+                             data-icon="{{ $ico }}"
+                             title="{{ ucfirst($ico) }}"
+                             onclick="selectIcon(this, '{{ $ico }}')"><x-icon :name="$ico" :size="17" /></div>
                     @endforeach
                 </div>
             </div>
@@ -381,7 +386,7 @@
 {{-- ── DELETE CONFIRM MODAL ── --}}
 <div class="modal-backdrop" id="delModal">
     <div class="modal-card" style="text-align:center; max-width:400px;">
-        <div class="del-modal-icon">🗑</div>
+        <div class="del-modal-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
         <div class="modal-title" id="delModalTitle">Delete Category?</div>
         <p class="modal-sub" id="delModalSub" style="margin-bottom:24px;"></p>
         <div class="modal-actions">
@@ -405,7 +410,7 @@ function openAddModal() {
     document.getElementById('formMethod').value = 'POST';
     document.getElementById('catName').value  = '';
     document.getElementById('catOrder').value = '0';
-    selectIconByValue('🎨');
+    selectIconByValue('');
     document.getElementById('nameError').classList.remove('show');
     document.getElementById('formModal').classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -420,7 +425,7 @@ function openEditModal(id, name, icon, order) {
     document.getElementById('formMethod').value = 'PUT';
     document.getElementById('catName').value  = name;
     document.getElementById('catOrder').value = order;
-    selectIconByValue(icon || '🎨');
+    selectIconByValue(icon || '');
     document.getElementById('nameError').classList.remove('show');
     document.getElementById('formModal').classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -439,10 +444,11 @@ function selectIcon(el, ico) {
     document.getElementById('iconHidden').value = ico;
 }
 function selectIconByValue(ico) {
+    const val = ico || 'palette';
+    document.getElementById('iconHidden').value = val;
     document.querySelectorAll('.icon-opt').forEach(o => {
-        const match = o.textContent.trim() === ico;
+        const match = (o.dataset.icon || '') === val;
         o.classList.toggle('selected', match);
-        if (match) document.getElementById('iconHidden').value = ico;
     });
 }
 
@@ -475,6 +481,47 @@ document.addEventListener('keydown', e => {
         document.body.style.overflow = '';
     }
 });
+
+// ── Drag-to-reorder persistence ──
+(function() {
+    const list = document.querySelector('.cat-list');
+    if (!list) return;
+    let dragged = null;
+
+    list.querySelectorAll('.cat-card').forEach(card => {
+        card.setAttribute('draggable', 'true');
+        card.addEventListener('dragstart', () => {
+            dragged = card;
+            card.style.opacity = '0.5';
+        });
+        card.addEventListener('dragend', () => {
+            card.style.opacity = '';
+            dragged = null;
+            const ids = Array.from(list.querySelectorAll('.cat-card')).map(c => Number(c.dataset.id));
+            fetch('{{ route("admin.categories.reorder") }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({ ids })
+            }).then(() => {
+                list.querySelectorAll('.cat-card').forEach((c, idx) => {
+                    const metaSpans = c.querySelectorAll('.cat-card-meta span');
+                    if (metaSpans[1]) metaSpans[1].textContent = 'Order: ' + idx;
+                });
+            }).catch(() => {});
+        });
+        card.addEventListener('dragover', e => {
+            e.preventDefault();
+            if (!dragged || dragged === card) return;
+            const rect = card.getBoundingClientRect();
+            const after = e.clientY > rect.top + rect.height / 2;
+            list.insertBefore(dragged, after ? card.nextSibling : card);
+        });
+    });
+})();
 </script>
 </body>
 </html>

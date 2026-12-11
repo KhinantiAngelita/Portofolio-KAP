@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Http\Controllers\ArtworkController;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Facades\Storage;
@@ -10,8 +11,23 @@ class Portfolio extends Model
 {
     use HasFactory;
 
+    public const WORK_TYPES = [
+        'Feeds',
+        'Banner',
+        'Carousel',
+        'Story',
+        'Poster',
+        'Branding / Logo',
+        'Thumbnail',
+        'UI Design',
+        'Landing Page',
+        'Web App',
+        'Motion / Video',
+    ];
+
     protected $fillable = [
         'category_id',
+        'work_type',
         'title',
         'description',
         'thumbnail_url',
@@ -80,5 +96,67 @@ class Portfolio extends Model
     public function getMetaTitleValueAttribute(): string
     {
         return $this->meta_title ?: $this->title;
+    }
+
+    /** Semua URL gambar slide secara berurutan (Cover + Carousel Media) */
+    public function getAllSlideUrlsAttribute(): array
+    {
+        $urls = [];
+        if ($this->thumbnail_url) {
+            $urls[] = str_starts_with($this->thumbnail_url, 'http')
+                ? $this->thumbnail_url
+                : Storage::url($this->thumbnail_url);
+        }
+
+        $mediaItems = $this->relationLoaded('media') ? $this->media : $this->media()->get();
+        foreach ($mediaItems as $m) {
+            if ($m->media_type === 'image' && $m->media_url) {
+                $url = str_starts_with($m->media_url, 'http')
+                    ? $m->media_url
+                    : Storage::url($m->media_url);
+                if (!in_array($url, $urls, true)) {
+                    $urls[] = $url;
+                }
+            }
+        }
+
+        return $urls;
+    }
+
+    /** Public watermarked URL untuk satu path gambar portfolio */
+    public static function publicImageUrl(?string $path): ?string
+    {
+        if (!$path) return null;
+        if (str_starts_with($path, 'http')) return $path;
+
+        $wm = SiteSetting::get('protect_watermark', '1') === '1' ? '1' : '0';
+        return route('artwork.show', ['token' => ArtworkController::encodeToken($path), 'wm' => $wm]);
+    }
+
+    /** Public watermarked thumbnail URL */
+    public function getPublicThumbnailUrlAttribute(): ?string
+    {
+        return self::publicImageUrl($this->thumbnail_url);
+    }
+
+    /** Semua URL slide publik dengan watermark KAP diagonal permanen */
+    public function getPublicSlideUrlsAttribute(): array
+    {
+        $urls = [];
+        if ($this->thumbnail_url) {
+            $urls[] = self::publicImageUrl($this->thumbnail_url);
+        }
+
+        $mediaItems = $this->relationLoaded('media') ? $this->media : $this->media()->get();
+        foreach ($mediaItems as $m) {
+            if ($m->media_type === 'image' && $m->media_url) {
+                $url = self::publicImageUrl($m->media_url);
+                if ($url && !in_array($url, $urls, true)) {
+                    $urls[] = $url;
+                }
+            }
+        }
+
+        return $urls;
     }
 }

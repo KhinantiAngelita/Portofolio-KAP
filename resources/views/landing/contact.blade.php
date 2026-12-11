@@ -4,7 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact — Creative Portfolio</title>
+    <meta name="description" content="{{ !empty($settings['meta_description']) ? $settings['meta_description'] : 'Get in touch for collaborations and creative projects.' }}">
+    <title>Contact — {{ !empty($settings['meta_title']) && $settings['meta_title'] !== 'Creative Portfolio' ? $settings['meta_title'] : 'Kap.' }}</title>
+    <link rel="icon" type="image/png" sizes="256x256" href="{{ asset('images/kap-favicon.png') }}?v=2">
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=2">
+    @include('components.landing.seo-meta', ['title' => 'Contact — Kap.'])
+    <link rel="apple-touch-icon" href="{{ asset('images/kap-favicon.png') }}?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -15,7 +20,11 @@
             --white:#FEFCFF; --dark:#1A1528; --mid:#4A4060; --soft:#8A7FA8;
             --grad-main:linear-gradient(135deg,#9B7FE8,#EE9BC3,#FFA870);
         }
-        html { scroll-behavior:smooth; }
+        html { scroll-behavior: auto !important; }
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
         body { font-family:'DM Sans',sans-serif; background:var(--white); color:var(--dark); overflow-x:hidden; cursor:none; }
 
         .cursor      { position:fixed; width:10px; height:10px; border-radius:50%; background:linear-gradient(135deg,#A78BEF,#F0A8C8); pointer-events:none; z-index:9999; transform:translate(-50%,-50%); mix-blend-mode:multiply; }
@@ -131,7 +140,8 @@
             border-radius:14px; outline:none;
             transition:border-color 0.25s, box-shadow 0.25s, background 0.2s;
         }
-        .form-input, .form-select { height:48px; padding:0 16px; }
+        .form-input { height:48px; padding:0 16px; }
+        .form-select { height:48px; padding:0 36px 0 16px; appearance:none; -webkit-appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234A4060' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 16px center; cursor:pointer; }
         .form-textarea { padding:14px 16px; resize:vertical; min-height:130px; line-height:1.6; }
         .form-input::placeholder, .form-textarea::placeholder { color:rgba(138,127,168,0.45); }
         .form-input:focus, .form-textarea:focus, .form-select:focus {
@@ -212,18 +222,37 @@
             animation:gradShift 5s ease infinite;
         }
 
-        /* ── RESPONSIVE ── */
-        @media (max-width:900px) {
-            .contact-page   { grid-template-columns:1fr; }
-            .contact-left   { padding:100px 32px 48px; border-right:none; border-bottom:1px solid rgba(167,139,239,0.08); }
-            .contact-right  { padding:48px 32px 60px; }
-            .contact-footer { padding:28px 32px; flex-direction:column; gap:12px; text-align:center; grid-column:1; }
+        /* ── RESPONSIVE (Mobile & 9:16 Portrait 1080×1920) ── */
+        @media (max-width: 900px), (orientation: portrait) and (max-width: 1120px) {
+            .contact-page   { grid-template-columns: 1fr; }
+            .contact-left   { padding: 108px 32px 48px; border-right: none; border-bottom: 1px solid rgba(46, 103, 200, 0.12); }
+            .contact-right  { padding: 48px 32px 64px; }
+            .contact-footer { padding: 28px 32px; flex-direction: column; gap: 12px; text-align: center; grid-column: 1; }
         }
-        @media (max-width:600px) {
-            .form-row    { grid-template-columns:1fr; }
-            .budget-grid { grid-template-columns:1fr 1fr; }
+        @media (max-width: 600px) {
+            .contact-left  { padding: 92px 20px 40px; }
+            .contact-right { padding: 36px 20px 56px; }
+            .form-row      { grid-template-columns: 1fr; }
+            .budget-grid   { grid-template-columns: 1fr 1fr; }
         }
+    
+        @media (hover: none) or (pointer: coarse) {
+            .cursor, .cursor-ring { display: none !important; }
+            body { cursor: auto !important; }
+        }
+
+    
+        /* GPU Compositing layer promotion for silky-smooth 60fps scrolling */
+        .bg-blob, .hangar-bg-glow, .fan-bg-glow, .contact-bg-glow, .contact-aurora, .hero-speck, .works-blueprint-grid {
+            transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
     </style>
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
+    @include('components.landing.studio-theme')
 </head>
 <body>
 
@@ -239,48 +268,50 @@
         {{-- ── LEFT ── --}}
         <div class="contact-left">
             <div>
-                <div class="contact-eyebrow">Get in Touch</div>
                 <h1 class="contact-title">
                     Let's work<br><em>together.</em>
                 </h1>
                 <p class="contact-sub">
-                    Have a project in mind? I'd love to hear about it. Fill in the form or reach out directly through the channels below.
+                    Have a project in mind? Send a quick note via the form or reach out directly below.
                 </p>
 
                 <div class="contact-info">
-                    <a href="mailto:hello@youremail.com" class="contact-info-item">
-                        <div class="contact-info-icon">✉</div>
+                    <a href="mailto:{{ $settings['email'] ?? 'hello@youremail.com' }}" class="contact-info-item">
+                        <div class="contact-info-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></div>
                         <div>
                             <div class="contact-info-label">Email</div>
-                            <div class="contact-info-value">hello@youremail.com</div>
+                            <div class="contact-info-value">{{ $settings['email'] ?? 'hello@youremail.com' }}</div>
                         </div>
                     </a>
-                    <a href="https://wa.me/628123456789" target="_blank" class="contact-info-item">
-                        <div class="contact-info-icon">💬</div>
+                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $settings['whatsapp'] ?? '628123456789') }}" target="_blank" class="contact-info-item">
+                        <div class="contact-info-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
                         <div>
                             <div class="contact-info-label">WhatsApp</div>
-                            <div class="contact-info-value">+62 812 3456 789</div>
+                            <div class="contact-info-value">{{ $settings['whatsapp'] ?? '+62 812 3456 789' }}</div>
                         </div>
                     </a>
                     <div class="contact-info-item" style="cursor:default;">
-                        <div class="contact-info-icon">📍</div>
+                        <div class="contact-info-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
                         <div>
                             <div class="contact-info-label">Based in</div>
-                            <div class="contact-info-value">Indonesia 🇮🇩</div>
+                            <div class="contact-info-value">{{ $settings['location'] ?? 'Indonesia' }}</div>
                         </div>
                     </div>
                 </div>
 
                 <div class="socials">
-                    <a href="#" class="social-btn" title="Behance">𝐁</a>
-                    <a href="#" class="social-btn" title="Dribbble">◉</a>
-                    <a href="#" class="social-btn" title="Instagram">◻</a>
-                    <a href="#" class="social-btn" title="LinkedIn">in</a>
+                    <a href="{{ $settings['behance'] ?? '#' }}" target="_blank" class="social-btn" title="Behance" style="font-family:'Syne',sans-serif;font-weight:800;font-size:13px;">Be</a>
+                    <a href="{{ $settings['dribbble'] ?? '#' }}" target="_blank" class="social-btn" title="Dribbble" style="font-family:'Syne',sans-serif;font-weight:800;font-size:13px;">Dr</a>
+                    <a href="{{ $settings['instagram'] ?? '#' }}" target="_blank" class="social-btn" title="Instagram" style="font-family:'Syne',sans-serif;font-weight:800;font-size:13px;">Ig</a>
+                    <a href="{{ $settings['linkedin'] ?? '#' }}" target="_blank" class="social-btn" title="LinkedIn" style="font-family:'Syne',sans-serif;font-weight:800;font-size:13px;">in</a>
+                    @if(!empty($settings['github']) && $settings['github'] !== '#')
+                    <a href="{{ $settings['github'] }}" target="_blank" class="social-btn" title="GitHub" style="font-family:'Syne',sans-serif;font-weight:800;font-size:13px;">Gh</a>
+                    @endif
                 </div>
             </div>
 
             <div class="contact-left-footer">
-                &copy; {{ date('Y') }} Creative Portfolio · All rights reserved
+                &copy; {{ date('Y') }} Kap. Studio · Jakarta, Indonesia
             </div>
         </div>
 
@@ -292,7 +323,7 @@
                 <div class="form-alert success">✓ {{ session('success') }}</div>
             @endif
             @if(session('error'))
-                <div class="form-alert error">⚠ {{ session('error') }}</div>
+                <div class="form-alert error"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> {{ session('error') }}</div>
             @endif
 
             <div id="formWrap">
@@ -301,6 +332,11 @@
 
                 <form method="POST" action="{{ route('landing.contact.send') }}" id="contactForm" novalidate>
                     @csrf
+                    {{-- Anti-spam honeypot (hidden from humans) --}}
+                    <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+                        <label for="website_url">Website</label>
+                        <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+                    </div>
 
                     <div class="form-row">
                         <div class="form-group">
@@ -325,11 +361,11 @@
                         <label class="form-label" for="service">Service Needed</label>
                         <select id="service" name="service" class="form-select">
                             <option value="">Select a service…</option>
-                            <option value="Graphic Design"  {{ old('service') == 'Graphic Design'  ? 'selected' : '' }}>🎨 Graphic Design</option>
-                            <option value="Video Editing"   {{ old('service') == 'Video Editing'   ? 'selected' : '' }}>🎬 Video Editing</option>
-                            <option value="Motion Graphic"  {{ old('service') == 'Motion Graphic'  ? 'selected' : '' }}>✨ Motion Graphic</option>
-                            <option value="UI/UX Design"    {{ old('service') == 'UI/UX Design'    ? 'selected' : '' }}>🖥 UI/UX Design</option>
-                            <option value="Web Development" {{ old('service') == 'Web Development' ? 'selected' : '' }}>💻 Web Development</option>
+                            <option value="Graphic Design"  {{ old('service') == 'Graphic Design'  ? 'selected' : '' }}>Graphic Design</option>
+                            <option value="Video Editing"   {{ old('service') == 'Video Editing'   ? 'selected' : '' }}>Video Editing</option>
+                            <option value="Motion Graphic"  {{ old('service') == 'Motion Graphic'  ? 'selected' : '' }}>Motion Graphic</option>
+                            <option value="UI/UX Design"    {{ old('service') == 'UI/UX Design'    ? 'selected' : '' }}>UI/UX Design</option>
+                            <option value="Web Development" {{ old('service') == 'Web Development' ? 'selected' : '' }}>Web Development</option>
                             <option value="Other"           {{ old('service') == 'Other'           ? 'selected' : '' }}>Other</option>
                         </select>
                     </div>
@@ -382,21 +418,14 @@
 
         </div>
 
-        {{-- Footer --}}
-        <footer class="contact-footer">
-            <a href="{{ route('landing.index') }}" class="footer-logo">
-                <span class="footer-logo-grad">crea</span>tive
-            </a>
-            <span style="font-size:13px;color:var(--soft);">&copy; {{ date('Y') }}</span>
-            <a href="{{ route('admin.login') }}" style="font-size:12px;color:rgba(138,127,168,0.35);text-decoration:none;">Admin</a>
-        </footer>
-
     </div>
 
-    <script>
+    @include('components.landing.footer')
+
+<script>
     // Cursor
     const cur=document.getElementById('cur'),ring=document.getElementById('curRing');
-    let mx=0,my=0,rx=0,ry=0;
+    let mx=-120,my=-120,rx=-120,ry=-120;
     document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
     (function animRing(){rx+=(mx-rx)*0.13;ry+=(my-ry)*0.13;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
     document.querySelectorAll('a,button,.budget-opt').forEach(el=>{
@@ -411,7 +440,7 @@
         document.getElementById('budgetInput').value = val;
     }
     // Init from old() value
-    const oldBudget = '{{ old('budget') }}';
+    const oldBudget = @json(old('budget', ''));
     if (oldBudget) {
         document.querySelectorAll('.budget-opt').forEach(o => {
             if (o.textContent.trim() === oldBudget) o.classList.add('selected');
@@ -424,6 +453,26 @@
         document.getElementById('submitLabel').textContent = 'Sending…';
         btn.disabled = true;
     });
+    
+    // Lenis Smooth Momentum Scroll
+    if (typeof Lenis !== 'undefined') {
+        const lenis = new Lenis({
+            lerp: 0.088,
+            wheelMultiplier: 1.0,
+            touchMultiplier: 1.0,
+            smoothWheel: true,
+            syncTouch: false,
+        });
+        window.lenis = lenis;
+        window.addEventListener('load', () => { if (lenis) lenis.resize(); });
+        setTimeout(() => { if (lenis) lenis.resize(); }, 400);
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+    }
+
     </script>
 
 </body>

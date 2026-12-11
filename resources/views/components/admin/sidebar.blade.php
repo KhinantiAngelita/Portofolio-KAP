@@ -1,105 +1,155 @@
 {{-- resources/views/components/admin/sidebar.blade.php --}}
 
 <style>
-/* ── SIDEBAR ───────────────────────────────────────────────── */
+/* ── KAP STUDIO ADMIN GLOBAL THEME (Harmonized with Landing Page Soft-Blue Paper + Cobalt + Ink + Butter Yellow!) ── */
+:root {
+    --kap-bg: #F4F8FE;
+    --kap-ink: #1C1829;
+    --kap-cobalt: #2E67C8;
+    --kap-yellow: #FFE566;
+    --kap-jade: #39A975;
+    --purple: #2E67C8 !important;
+    --dark: #1C1829 !important;
+    --mid: #4A5268 !important;
+    --soft: #64708C !important;
+    --grad-main: linear-gradient(135deg, #2E67C8, #4A89EB) !important;
+}
+html, body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+body {
+    background-color: #EEF4FD !important;
+    background-image:
+        radial-gradient(rgba(46, 103, 200, 0.075) 1px, transparent 1px),
+        linear-gradient(180deg, #F4F8FE 0%, #E9F1FC 100%) !important;
+    background-size: 20px 20px, 100% 100% !important;
+    background-attachment: fixed !important;
+    color: #1C1829 !important;
+}
+.page-eyebrow {
+    color: #2E67C8 !important;
+    letter-spacing: 1.6px !important;
+}
+.settings-card, .card, .stat-card, .panel-card, .table-card, .form-card, .work-card, .msg-card {
+    border-color: rgba(28, 24, 41, 0.08) !important;
+    box-shadow: 0 8px 26px rgba(28, 24, 41, 0.045) !important;
+}
+.tab-btn.active {
+    background: #1C1829 !important;
+    color: #FFFFFF !important;
+    border-color: #1C1829 !important;
+}
+.btn-save, .btn-primary {
+    background: #1C1829 !important;
+    color: #FFFFFF !important;
+}
+.btn-save:hover, .btn-primary:hover {
+    background: #2E67C8 !important;
+    box-shadow: 0 8px 22px rgba(46, 103, 200, 0.25) !important;
+}
+.toggle-switch input:checked + .toggle-track {
+    background: #2E67C8 !important;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: #2E67C8 !important;
+    box-shadow: 0 0 0 3px rgba(46, 103, 200, 0.14) !important;
+}
+
+/* ── SIDEBAR (KAP STUDIO MIDNIGHT INK SHELL) ─────────────────── */
 .sidebar {
     position: fixed;
     top: 0; left: 0;
-    width: 260px;
+    width: 256px;
     height: 100vh;
-    background: #0F0C1A;
+    background: #121524;
+    border-right: 1px solid rgba(116, 185, 255, 0.10);
     display: flex;
     flex-direction: column;
     z-index: 200;
-    transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+    transition: width 0.28s cubic-bezier(0.16,1,0.3,1), transform 0.35s cubic-bezier(0.16,1,0.3,1);
     overflow: hidden;
 }
-.sidebar::before {
-    content: '';
-    position: absolute;
-    top: -80px; left: -80px;
-    width: 260px; height: 260px;
-    background: radial-gradient(circle, rgba(167,139,239,0.18) 0%, transparent 70%);
-    pointer-events: none;
-}
-.sidebar::after {
-    content: '';
-    position: absolute;
-    bottom: -60px; right: -60px;
-    width: 200px; height: 200px;
-    background: radial-gradient(circle, rgba(240,168,200,0.12) 0%, transparent 70%);
-    pointer-events: none;
-}
 
-/* ── BRAND ── */
-.sb-brand {
-    padding: 28px 24px 24px;
-    display: flex; align-items: center; gap: 10px;
-    text-decoration: none;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
+/* ── BRAND & COLLAPSE HEADER ── */
+.sb-header {
+    padding: 20px 18px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
     flex-shrink: 0;
+    min-height: 70px;
 }
-.sb-brand-icon {
-    width: 36px; height: 36px; border-radius: 10px;
-    background: linear-gradient(135deg, #9B7FE8, #EE9BC3, #FFA870);
-    background-size: 200%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 16px; flex-shrink: 0;
-    animation: sbGrad 5s ease infinite;
-}
-@keyframes sbGrad {
-    0%,100% { background-position: 0% 50%; }
-    50%      { background-position: 100% 50%; }
+.sb-brand {
+    display: flex; flex-direction: column;
+    text-decoration: none;
+    overflow: hidden;
+    white-space: nowrap;
 }
 .sb-brand-text {
     font-family: 'Syne', sans-serif;
-    font-weight: 800; font-size: 16px; letter-spacing: -0.5px; line-height: 1.1;
+    font-weight: 800; font-size: 16px; letter-spacing: -0.4px; line-height: 1.15;
 }
 .sb-brand-name {
-    background: linear-gradient(90deg, #DDD0FF, #FFD6EC);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    color: #F8F6FC;
 }
 .sb-brand-sub {
-    font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 400;
-    color: rgba(255,255,255,0.25); letter-spacing: 1.5px; text-transform: uppercase;
-    display: block; margin-top: 1px;
+    font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500;
+    color: rgba(255,255,255,0.38); letter-spacing: 1.4px; text-transform: uppercase;
+    display: block; margin-top: 2px;
+}
+.sb-collapse-btn {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.55);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
+    transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.25s;
+}
+.sb-collapse-btn:hover {
+    background: rgba(46, 103, 200, 0.22);
+    border-color: rgba(116, 185, 255, 0.42);
+    color: #FFE566;
+}
+body.sb-collapsed .sb-collapse-btn svg {
+    transform: rotate(180deg);
 }
 
 /* ── NAV ── */
-.sb-nav { flex: 1; overflow-y: auto; padding: 20px 16px; scrollbar-width: none; }
+.sb-nav { flex: 1; overflow-y: auto; padding: 16px 12px; scrollbar-width: none; }
 .sb-nav::-webkit-scrollbar { display: none; }
 
 .sb-section-label {
     font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600;
-    letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.2);
-    padding: 0 12px; margin: 20px 0 8px;
+    letter-spacing: 1.8px; text-transform: uppercase; color: rgba(255,255,255,0.28);
+    padding: 0 12px; margin: 18px 0 6px;
 }
 .sb-section-label:first-child { margin-top: 0; }
 
 .sb-item {
-    display: flex; align-items: center; gap: 12px;
-    padding: 11px 14px; border-radius: 12px; text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px; border-radius: 10px; text-decoration: none;
     font-family: 'DM Sans', sans-serif; font-size: 13.5px; font-weight: 500;
-    color: rgba(255,255,255,0.45);
-    transition: background 0.2s, color 0.2s, padding-left 0.2s;
+    color: rgba(255,255,255,0.58);
+    transition: background 0.18s ease, color 0.18s ease;
     position: relative; cursor: pointer;
     border: none; background: none; width: 100%; text-align: left;
 }
-.sb-item:hover { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.85); padding-left: 18px; }
-.sb-item.active { background: rgba(167,139,239,0.15); color: #DDD0FF; }
+.sb-item:hover { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.92); }
+.sb-item.active { background: rgba(46, 103, 200, 0.20); color: #F4F7FC; font-weight: 600; }
 .sb-item.active::before {
     content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-    width: 3px; height: 60%; border-radius: 0 4px 4px 0;
-    background: linear-gradient(180deg, #A78BEF, #F0A8C8);
+    width: 3px; height: 54%; border-radius: 0 3px 3px 0;
+    background: #FFE566;
 }
 .sb-item-icon {
-    width: 32px; height: 32px; border-radius: 9px;
+    width: 28px; height: 28px; border-radius: 7px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 15px; background: rgba(255,255,255,0.04); flex-shrink: 0;
-    transition: background 0.2s;
+    font-size: 14px; background: transparent; flex-shrink: 0;
+    color: inherit; opacity: 0.85;
 }
-.sb-item.active .sb-item-icon { background: rgba(167,139,239,0.2); }
-.sb-item:hover .sb-item-icon  { background: rgba(255,255,255,0.08); }
+.sb-item.active .sb-item-icon { color: #FFE566; opacity: 1; }
 .sb-item-label { flex: 1; }
 
 .sb-item-arrow { font-size: 10px; opacity: 0.4; transition: transform 0.25s; }
@@ -116,7 +166,7 @@
     transition: color 0.2s, background 0.2s;
 }
 .sb-sub-item:hover { color: rgba(255,255,255,0.75); background: rgba(255,255,255,0.04); }
-.sb-sub-item.active { color: #DDD0FF; background: rgba(167,139,239,0.08); }
+.sb-sub-item.active { color: #FFE566; background: rgba(46, 103, 200, 0.16); }
 
 .sb-divider { height: 1px; background: rgba(255,255,255,0.05); margin: 12px 16px; }
 
@@ -158,29 +208,84 @@
 }
 .sb-overlay.show { display: block; opacity: 1; }
 
+/* ── GLOBAL EDITORIAL ADMIN THEME POLISH (APPLIES SEAMLESSLY ACROSS ALL ADMIN PAGES) ── */
+:root { --sidebar-w: 256px; }
+body { background: #F7F5FB !important; -webkit-font-smoothing: antialiased; }
+.admin-content { width: 100%; margin-left: auto; margin-right: auto; }
+.page-eyebrow {
+    font-size: 11px !important; font-weight: 700 !important; letter-spacing: 2.4px !important;
+    text-transform: uppercase !important; color: #9B7FE8 !important;
+}
+.page-eyebrow::before { display: none !important; }
+.btn-primary, .btn-save {
+    background: #1A1528 !important; color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(26, 21, 40, 0.12) !important;
+    transition: background 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease !important;
+}
+.btn-primary::before, .btn-save::before { display: none !important; }
+.btn-primary:hover, .btn-save:hover {
+    background: #2C2344 !important; transform: translateY(-1px) !important;
+    box-shadow: 0 6px 18px rgba(26, 21, 40, 0.18) !important;
+}
+.card, .stat-card, .form-section, .filter-bar, .portfolio-card, .save-bar, .settings-card {
+    border-color: rgba(26, 21, 40, 0.075) !important;
+    box-shadow: 0 1px 3px rgba(26, 21, 40, 0.03), 0 4px 14px rgba(26, 21, 40, 0.025) !important;
+}
+
+/* ── COLLAPSED / MINIMIZED STATE (DESKTOP) ── */
+@media (min-width: 901px) {
+    .admin-main {
+        margin-left: 256px !important;
+        transition: margin-left 0.28s cubic-bezier(0.16,1,0.3,1);
+    }
+    body.sb-collapsed .sidebar { width: 72px; }
+    body.sb-collapsed .admin-main { margin-left: 72px !important; }
+    body.sb-collapsed .sb-header { padding: 20px 0 18px; justify-content: center; }
+    body.sb-collapsed .sb-brand { display: none; }
+    body.sb-collapsed .sb-nav { padding: 14px 10px; }
+    body.sb-collapsed .sb-section-label { display: none; }
+    body.sb-collapsed .sb-item { justify-content: center; padding: 10px 0; gap: 0; }
+    body.sb-collapsed .sb-item-label,
+    body.sb-collapsed .sb-item-arrow,
+    body.sb-collapsed .sb-submenu { display: none !important; }
+    body.sb-collapsed .sb-divider { margin: 10px 10px; }
+    body.sb-collapsed .sb-footer { padding: 12px 10px; }
+    body.sb-collapsed .sb-profile {
+        flex-direction: column; padding: 8px 6px; gap: 8px;
+        background: transparent; border-color: transparent;
+    }
+    body.sb-collapsed .sb-profile-info { display: none; }
+}
+
 @media (max-width: 900px) {
-    .sidebar { transform: translateX(-100%); }
+    .sidebar { transform: translateX(-100%); width: 256px !important; }
     .sidebar.mobile-open { transform: translateX(0); }
+    .sb-collapse-btn { display: none; }
 }
 </style>
 
 <aside class="sidebar" id="sidebar" role="navigation" aria-label="Admin navigation">
 
-    <a href="{{ route('landing.index') }}" class="sb-brand">
-        <div class="sb-brand-icon">✦</div>
-        <div class="sb-brand-text">
-            <span class="sb-brand-name">Creative</span>
-            <span class="sb-brand-sub">Admin Panel</span>
-        </div>
-    </a>
+    <div class="sb-header">
+        <a href="{{ route('landing.index') }}" class="sb-brand" style="flex-direction:row;align-items:center;gap:10px;">
+            <img src="{{ asset('images/kap-logo.png') }}" alt="Kap." style="height:28px;width:auto;display:block;flex-shrink:0;">
+            <div class="sb-brand-text">
+                <span class="sb-brand-sub" style="margin-top:0;color:rgba(244,247,252,0.52);">Studio Admin</span>
+            </div>
+        </a>
+        <button type="button" class="sb-collapse-btn" id="sbCollapseBtn" onclick="toggleSidebarCollapse()" title="Minimize sidebar" aria-label="Minimize sidebar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.25s;" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><polyline points="15 9 12 12 15 15"/></svg>
+        </button>
+    </div>
 
     <nav class="sb-nav">
 
         <div class="sb-section-label">Overview</div>
 
         <a href="{{ route('admin.dashboard') }}"
+           title="Dashboard"
            class="sb-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-            <span class="sb-item-icon">⊞</span>
+            <span class="sb-item-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
             <span class="sb-item-label">Dashboard</span>
         </a>
 
@@ -189,10 +294,11 @@
         {{-- Portfolio dengan submenu --}}
         <div class="sb-item {{ request()->routeIs('admin.portfolio*') ? 'active expanded' : '' }}"
              id="portfolioToggle"
+             title="Portfolio"
              onclick="toggleSbMenu('portfolioMenu', this)">
-            <span class="sb-item-icon">🖼</span>
+            <span class="sb-item-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
             <span class="sb-item-label">Portfolio</span>
-            <span class="sb-item-arrow">▶</span>
+            <span class="sb-item-arrow">›</span>
         </div>
         <div class="sb-submenu {{ request()->routeIs('admin.portfolio*') ? 'open' : '' }}"
              id="portfolioMenu">
@@ -202,48 +308,67 @@
             </a>
             <a href="{{ route('admin.portfolio.create') }}"
                class="sb-sub-item {{ request()->routeIs('admin.portfolio.create') ? 'active' : '' }}">
-                + Add New
+                Add New Work
+            </a>
+            <a href="{{ route('admin.portfolio.bulk') }}"
+               class="sb-sub-item {{ request()->routeIs('admin.portfolio.bulk') ? 'active' : '' }}">
+                Bulk Upload
             </a>
         </div>
 
         {{-- Categories --}}
         <a href="{{ route('admin.categories.index') }}"
+           title="Categories"
            class="sb-item {{ request()->routeIs('admin.categories*') ? 'active' : '' }}">
-            <span class="sb-item-icon">◈</span>
+            <span class="sb-item-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
             <span class="sb-item-label">Categories</span>
         </a>
 
+        {{-- Certificates --}}
+        <a href="{{ route('admin.certificates.index') }}"
+           title="Certificates"
+           class="sb-item {{ request()->routeIs('admin.certificates*') ? 'active' : '' }}">
+            <span class="sb-item-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></span>
+            <span class="sb-item-label">Certificates</span>
+        </a>
+
         {{-- Learning Tracker --}}
+        @if(Route::has('admin.learning.index'))
         <a href="{{ route('admin.learning.index') }}"
+           title="Learning Tracker"
            class="sb-item {{ request()->routeIs('admin.learning*') ? 'active' : '' }}">
-            <span class="sb-item-icon">📚</span>
+            <span class="sb-item-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
             <span class="sb-item-label">Learning Tracker</span>
         </a>
+        @else
+        <a href="{{ url('/admin/learning') }}"
+           title="Learning Tracker"
+           class="sb-item {{ request()->is('admin/learning*') ? 'active' : '' }}">
+            <span class="sb-item-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+            <span class="sb-item-label">Learning Tracker</span>
+        </a>
+        @endif
 
         <div class="sb-divider"></div>
 
         <div class="sb-section-label">Site</div>
 
-        <!-- <a href="{{ route('admin.settings') }}"
-           class="sb-item {{ request()->routeIs('admin.settings') ? 'active' : '' }}">
-            <span class="sb-item-icon">⚙</span>
-            <span class="sb-item-label">Settings</span>
-        </a> -->
-
         <a href="{{ route('admin.messages.index') }}"
-        class="sb-item {{ request()->routeIs('admin.messages*') ? 'active' : '' }}">
-            <span class="sb-item-icon">✉</span>
+           title="Messages"
+           class="sb-item {{ request()->routeIs('admin.messages*') ? 'active' : '' }}">
+            <span class="sb-item-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
             <span class="sb-item-label">Messages</span>
         </a>
 
         <a href="{{ route('admin.settings') }}"
-        class="sb-item {{ request()->routeIs('admin.settings') ? 'active' : '' }}">
-            <span class="sb-item-icon">⚙</span>
+           title="Settings"
+           class="sb-item {{ request()->routeIs('admin.settings') ? 'active' : '' }}">
+            <span class="sb-item-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
             <span class="sb-item-label">Settings</span>
         </a>
 
-        <a href="{{ route('landing.index') }}" target="_blank" class="sb-item">
-            <span class="sb-item-icon">↗</span>
+        <a href="{{ route('landing.index') }}" target="_blank" title="View Public Site" class="sb-item">
+            <span class="sb-item-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
             <span class="sb-item-label">View Public Site</span>
         </a>
 
@@ -251,8 +376,8 @@
 
     <div class="sb-footer">
         <div class="sb-profile">
-            <div class="sb-avatar">
-                {{ strtoupper(substr(Auth::user()->name ?? 'A', 0, 1)) }}
+            <div class="sb-avatar" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             </div>
             <div class="sb-profile-info">
                 <div class="sb-profile-name">{{ Auth::user()->name ?? 'Admin' }}</div>
@@ -260,7 +385,7 @@
             </div>
             <form method="POST" action="{{ route('admin.logout') }}" style="margin:0;">
                 @csrf
-                <button type="submit" class="sb-logout-btn" title="Logout">⏻</button>
+                <button type="submit" class="sb-logout-btn" title="Logout" aria-label="Logout"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
             </form>
         </div>
     </div>
@@ -270,7 +395,34 @@
 <div class="sb-overlay" id="sbOverlay" onclick="closeMobileSidebar()"></div>
 
 <script>
+(function() {
+    if (localStorage.getItem('kap_sb_collapsed') === '1') {
+        document.body.classList.add('sb-collapsed');
+        const btn = document.getElementById('sbCollapseBtn');
+        if (btn) {
+            btn.title = 'Expand sidebar';
+            btn.setAttribute('aria-label', 'Expand sidebar');
+        }
+    }
+})();
+
+function toggleSidebarCollapse() {
+    const collapsed = document.body.classList.toggle('sb-collapsed');
+    localStorage.setItem('kap_sb_collapsed', collapsed ? '1' : '0');
+    const btn = document.getElementById('sbCollapseBtn');
+    if (btn) {
+        btn.title = collapsed ? 'Expand sidebar' : 'Minimize sidebar';
+        btn.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Minimize sidebar');
+    }
+}
+
 function toggleSbMenu(menuId, trigger) {
+    if (document.body.classList.contains('sb-collapsed')) {
+        toggleSidebarCollapse();
+        const menu = document.getElementById(menuId);
+        if (menu) { menu.classList.add('open'); trigger.classList.add('expanded'); }
+        return;
+    }
     const menu   = document.getElementById(menuId);
     const isOpen = menu.classList.contains('open');
     document.querySelectorAll('.sb-submenu').forEach(m => m.classList.remove('open'));

@@ -12,9 +12,9 @@
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --blue:#C6DEFF; --purple:#DDD0FF; --pink:#FFD6EC; --orange:#FFE3C8;
+            --blue:#C6DEFF; --purple:#C6DEFF; --pink:#FFE566; --orange:#FFE3C8;
             --white:#FEFCFF; --dark:#1A1528; --mid:#4A4060; --soft:#8A7FA8;
-            --bg:#F7F5FC; --grad-main:linear-gradient(135deg,#9B7FE8,#EE9BC3,#FFA870);
+            --bg:#F4F8FE; --grad-main:linear-gradient(135deg,#2E67C8,#4A89EB);
             --sidebar-w:260px;
         }
         body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--dark); min-height:100vh; }
@@ -34,10 +34,10 @@
             display:inline-flex; align-items:center; gap:8px;
             font-size:13px; color:var(--soft); text-decoration:none;
             padding:8px 16px; border-radius:100px;
-            border:1.5px solid rgba(167,139,239,0.15); background:white;
+            border:1.5px solid rgba(46,103,200,0.15); background:white;
             transition:all 0.2s;
         }
-        .page-back:hover { color:var(--dark); border-color:rgba(167,139,239,0.35); background:rgba(167,139,239,0.05); }
+        .page-back:hover { color:var(--dark); border-color:rgba(46,103,200,0.35); background:rgba(46,103,200,0.05); }
         .page-back-arrow { transition:transform 0.2s; }
         .page-back:hover .page-back-arrow { transform:translateX(-3px); }
 
@@ -61,7 +61,7 @@
         /* ── SECTION CARD ── */
         .form-section {
             background:white; border-radius:20px;
-            border:1px solid rgba(167,139,239,0.1);
+            border:1px solid rgba(46,103,200,0.1);
             padding:28px; margin-bottom:16px;
             animation: fadeUp 0.45s cubic-bezier(0.16,1,0.3,1) 0.05s both;
         }
@@ -71,12 +71,12 @@
             font-family:'Syne',sans-serif; font-size:14px; font-weight:800;
             color:var(--dark); letter-spacing:-0.2px;
             padding-bottom:16px; margin-bottom:20px;
-            border-bottom:1px solid rgba(167,139,239,0.1);
+            border-bottom:1px solid rgba(46,103,200,0.1);
             display:flex; align-items:center; gap:8px;
         }
         .section-title-icon {
             width:28px; height:28px; border-radius:8px;
-            background:rgba(167,139,239,0.1);
+            background:rgba(46,103,200,0.1);
             display:flex; align-items:center; justify-content:center;
             font-size:13px;
         }
@@ -96,7 +96,7 @@
         .form-input, .form-textarea, .form-select {
             width:100%;
             font-family:'DM Sans',sans-serif; font-size:14px; color:var(--dark);
-            background:var(--bg); border:1.5px solid rgba(167,139,239,0.14);
+            background:var(--bg); border:1.5px solid rgba(46,103,200,0.14);
             border-radius:14px; outline:none;
             transition:border-color 0.25s, box-shadow 0.25s, background 0.2s;
         }
@@ -108,9 +108,9 @@
         .form-textarea::placeholder { color:rgba(138,127,168,0.45); }
 
         .form-input:focus, .form-textarea:focus, .form-select:focus {
-            border-color:rgba(167,139,239,0.5);
+            border-color:rgba(46,103,200,0.5);
             background:white;
-            box-shadow:0 0 0 4px rgba(167,139,239,0.07);
+            box-shadow:0 0 0 4px rgba(46,103,200,0.07);
         }
 
         .form-input.error, .form-textarea.error { border-color:rgba(255,100,120,0.5); }
@@ -120,18 +120,18 @@
         /* ── TAGS INPUT ── */
         .tags-wrap {
             min-height:46px; padding:8px 12px;
-            background:var(--bg); border:1.5px solid rgba(167,139,239,0.14);
+            background:var(--bg); border:1.5px solid rgba(46,103,200,0.14);
             border-radius:14px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;
             cursor:text; transition:border-color 0.25s, box-shadow 0.25s;
         }
         .tags-wrap:focus-within {
-            border-color:rgba(167,139,239,0.5);
+            border-color:rgba(46,103,200,0.5);
             background:white;
-            box-shadow:0 0 0 4px rgba(167,139,239,0.07);
+            box-shadow:0 0 0 4px rgba(46,103,200,0.07);
         }
         .tag-item {
             display:inline-flex; align-items:center; gap:5px;
-            background:rgba(167,139,239,0.12); color:var(--mid);
+            background:rgba(46,103,200,0.12); color:var(--mid);
             padding:4px 10px; border-radius:8px; font-size:12px; font-weight:600;
         }
         .tag-remove {
@@ -152,7 +152,7 @@
         .toggle-row {
             display:flex; align-items:center; justify-content:space-between;
             padding:14px 0;
-            border-bottom:1px solid rgba(167,139,239,0.07);
+            border-bottom:1px solid rgba(46,103,200,0.07);
         }
         .toggle-row:last-child { border-bottom:none; padding-bottom:0; }
         .toggle-row:first-child { padding-top:0; }
@@ -165,10 +165,10 @@
         .toggle-switch input { opacity:0; width:0; height:0; position:absolute; }
         .toggle-track {
             position:absolute; inset:0; border-radius:100px;
-            background:rgba(167,139,239,0.15); cursor:pointer;
+            background:rgba(46,103,200,0.15); cursor:pointer;
             transition:background 0.25s;
         }
-        .toggle-switch input:checked ~ .toggle-track { background:linear-gradient(90deg,#A78BEF,#EE9BC3); }
+        .toggle-switch input:checked ~ .toggle-track { background:linear-gradient(90deg,#2E67C8,#4A89EB); }
         .toggle-thumb {
             position:absolute; top:3px; left:3px;
             width:18px; height:18px; border-radius:50%; background:white;
@@ -180,16 +180,16 @@
 
         /* ── THUMBNAIL UPLOADER ── */
         .upload-zone {
-            border:2px dashed rgba(167,139,239,0.2);
+            border:2px dashed rgba(46,103,200,0.2);
             border-radius:16px; padding:32px 20px;
             text-align:center; cursor:pointer;
-            background:rgba(167,139,239,0.03);
+            background:rgba(46,103,200,0.03);
             transition:border-color 0.2s, background 0.2s;
             position:relative; overflow:hidden;
         }
         .upload-zone:hover, .upload-zone.drag-over {
-            border-color:rgba(167,139,239,0.45);
-            background:rgba(167,139,239,0.07);
+            border-color:rgba(46,103,200,0.45);
+            background:rgba(46,103,200,0.07);
         }
         .upload-zone input[type="file"] {
             position:absolute; inset:0; opacity:0; cursor:pointer; width:100%;
@@ -205,7 +205,7 @@
         /* ── SAVE BUTTONS ── */
         .save-bar {
             background:white; border-radius:20px;
-            border:1px solid rgba(167,139,239,0.1);
+            border:1px solid rgba(46,103,200,0.1);
             padding:20px 24px;
             display:flex; gap:10px; flex-direction:column;
             animation: fadeUp 0.45s cubic-bezier(0.16,1,0.3,1) 0.1s both;
@@ -233,11 +233,11 @@
 
         .btn-draft {
             width:100%; padding:13px; border-radius:14px;
-            border:1.5px solid rgba(167,139,239,0.2); background:none;
+            border:1.5px solid rgba(46,103,200,0.2); background:none;
             cursor:pointer; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600;
             color:var(--mid); transition:all 0.2s;
         }
-        .btn-draft:hover { border-color:rgba(167,139,239,0.4); background:rgba(167,139,239,0.05); color:var(--dark); }
+        .btn-draft:hover { border-color:rgba(46,103,200,0.4); background:rgba(46,103,200,0.05); color:var(--dark); }
 
         .btn-danger {
             width:100%; padding:11px; border-radius:14px;
@@ -279,6 +279,17 @@
                 </a>
             </div>
 
+            @if($errors->any())
+                <div style="background:rgba(255,90,110,0.08);border:1.5px solid rgba(255,90,110,0.28);color:#C03050;padding:14px 18px;border-radius:14px;margin-bottom:20px;font-size:13px;">
+                    <strong><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Please fix the following errors:</strong>
+                    <ul style="margin:6px 0 0 18px;">
+                        @foreach($errors->all() as $err)
+                            <li>{{ $err }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
             <form
                 method="POST"
                 action="{{ isset($portfolio) ? route('admin.portfolio.update', $portfolio->id) : route('admin.portfolio.store') }}"
@@ -296,7 +307,7 @@
                         {{-- Basic info --}}
                         <div class="form-section">
                             <div class="section-title">
-                                <span class="section-title-icon">✦</span>
+                                <span class="section-title-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
                                 Basic Information
                             </div>
 
@@ -317,11 +328,9 @@
                                     <label class="form-label" for="category_id">Category</label>
                                     <select id="category_id" name="category_id" class="form-select {{ $errors->has('category_id') ? 'error' : '' }}" required>
                                         <option value="">Select category…</option>
-                                        <option value="1" {{ old('category_id', $portfolio->category_id ?? '') == 1 ? 'selected' : '' }}>🎨 Graphic Design</option>
-                                        <option value="2" {{ old('category_id', $portfolio->category_id ?? '') == 2 ? 'selected' : '' }}>🎬 Video Editing</option>
-                                        <option value="3" {{ old('category_id', $portfolio->category_id ?? '') == 3 ? 'selected' : '' }}>✨ Motion Graphic</option>
-                                        <option value="4" {{ old('category_id', $portfolio->category_id ?? '') == 4 ? 'selected' : '' }}>🖥 UI/UX</option>
-                                        <option value="5" {{ old('category_id', $portfolio->category_id ?? '') == 5 ? 'selected' : '' }}>💻 Web Dev</option>
+                                        @foreach($categories as $cat)
+                                            <option value="{{ $cat->id }}" {{ old('category_id', $portfolio->category_id ?? '') == $cat->id ? 'selected' : '' }}>{{ $cat->name }}</option>
+                                        @endforeach
                                     </select>
                                     <div class="form-error {{ $errors->has('category_id') ? 'show' : '' }}">{{ $errors->first('category_id') }}</div>
                                 </div>
@@ -332,9 +341,24 @@
                                         class="form-input {{ $errors->has('year') ? 'error' : '' }}"
                                         placeholder="{{ date('Y') }}"
                                         value="{{ old('year', $portfolio->year ?? date('Y')) }}"
-                                        min="2000" max="{{ date('Y') }}" required>
+                                        min="2000" max="{{ date('Y') + 5 }}" required>
                                     <div class="form-error {{ $errors->has('year') ? 'show' : '' }}">{{ $errors->first('year') }}</div>
                                 </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="work_type">Type <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--soft);">(Feeds, Banner, Carousel, Poster, dll — bisa ketik sendiri)</span></label>
+                                <input type="text" id="work_type" name="work_type" list="workTypeOptions"
+                                    class="form-input {{ $errors->has('work_type') ? 'error' : '' }}"
+                                    placeholder="e.g. Feeds, Banner, Carousel, Poster…"
+                                    value="{{ old('work_type', $portfolio->work_type ?? '') }}"
+                                    maxlength="50">
+                                <datalist id="workTypeOptions">
+                                    @foreach(\App\Models\Portfolio::WORK_TYPES as $wt)
+                                        <option value="{{ $wt }}"></option>
+                                    @endforeach
+                                </datalist>
+                                <div class="form-error {{ $errors->has('work_type') ? 'show' : '' }}">{{ $errors->first('work_type') }}</div>
                             </div>
 
                             <div class="form-group">
@@ -344,7 +368,7 @@
                                     placeholder="Describe this project — what it was, your role, the challenge you solved…"
                                     maxlength="1000" rows="5"
                                     oninput="updateCharCount('description','descCount',1000)"
-                                    required>{{ old('description', $portfolio->description ?? '') }}</textarea>
+                                >{{ old('description', $portfolio->description ?? '') }}</textarea>
                                 <div class="char-count" id="descCount">0 / 1000</div>
                                 <div class="form-error {{ $errors->has('description') ? 'show' : '' }}">{{ $errors->first('description') }}</div>
                             </div>
@@ -354,9 +378,10 @@
                                     Live URL <span class="form-hint">optional</span>
                                 </label>
                                 <input type="url" id="live_url" name="live_url"
-                                    class="form-input"
+                                    class="form-input {{ $errors->has('live_url') ? 'error' : '' }}"
                                     placeholder="https://…"
                                     value="{{ old('live_url', $portfolio->live_url ?? '') }}">
+                                <div class="form-error {{ $errors->has('live_url') ? 'show' : '' }}">{{ $errors->first('live_url') }}</div>
                             </div>
                         </div>
 
@@ -382,22 +407,67 @@
                         {{-- Thumbnail --}}
                         <div class="form-section">
                             <div class="section-title">
-                                <span class="section-title-icon">🖼</span>
+                                <span class="section-title-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
                                 Thumbnail
                             </div>
                             <div class="upload-zone" id="uploadZone">
                                 <input type="file" name="thumbnail" accept="image/*" onchange="previewThumb(this)">
                                 <div id="uploadPlaceholder">
-                                    <div class="upload-icon">☁</div>
+                                    <div class="upload-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
                                     <div class="upload-title">Drop image here or click to browse</div>
-                                    <div class="upload-sub">PNG, JPG, WebP — max 4MB</div>
+                                    <div class="upload-sub">PNG, JPG, WebP — max 20MB</div>
                                 </div>
                                 <img id="thumbPreview" class="upload-preview" alt="Thumbnail preview">
                             </div>
                             @if(isset($portfolio) && $portfolio->thumbnail_url)
                                 <div style="margin-top:10px;">
-                                    <img src="{{ $portfolio->thumbnail_url }}" style="width:100%;border-radius:12px;max-height:160px;object-fit:cover;" alt="Current thumbnail">
-                                    <p style="font-size:11px;color:var(--soft);margin-top:6px;">Current thumbnail — upload new to replace.</p>
+                                    <img src="{{ str_starts_with($portfolio->thumbnail_url, 'http') ? $portfolio->thumbnail_url : Storage::url($portfolio->thumbnail_url) }}" style="width:100%;border-radius:12px;max-height:160px;object-fit:cover;" alt="Current thumbnail">
+                                    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px;">
+                                        <p style="font-size:11px;color:var(--soft);">Current thumbnail — upload new to replace.</p>
+                                        <a href="{{ route('admin.portfolio.download', $portfolio->id) }}" style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:100px;background:rgba(46,103,200,0.12);color:#5833B0;font-size:11.5px;font-weight:700;text-decoration:none;white-space:nowrap;">⬇ Download File</a>
+                                    </div>
+                                </div>
+                            @endif
+                            <div class="form-error {{ $errors->has('thumbnail') ? 'show' : '' }}">{{ $errors->first('thumbnail') }}</div>
+                        </div>
+
+                        {{-- Carousel Slides (Multiple Select -> 1 Output) --}}
+                        <div class="form-section">
+                            <div class="section-title">
+                                <span class="section-title-icon">❐</span>
+                                Carousel Slides <span class="form-hint" style="font-size:11px;font-weight:400;">optional · multiple select</span>
+                            </div>
+                            <p style="font-size:12px;color:var(--soft);margin:-8px 0 12px;">
+                                Pilih beberapa gambar sekaligus (misal <code>Slide 1</code>, <code>Slide 2</code>, <code>Slide 3</code>) untuk digabung menjadi <strong>1 karya Carousel</strong>. Jika Thumbnail kosong, Slide 1 otomatis jadi cover.
+                            </p>
+                            <div class="upload-zone" style="padding:24px 16px;">
+                                <input type="file" name="slides[]" accept="image/jpeg,image/png,image/webp" multiple onchange="previewSlides(this)">
+                                <div>
+                                    <div class="upload-icon" style="font-size:24px;">❐</div>
+                                    <div class="upload-title" style="font-size:13.5px;">Click or drop multiple slide images here</div>
+                                    <div class="upload-sub">PNG, JPG, WebP — max 30 slides · 20MB/file</div>
+                                </div>
+                            </div>
+                            <div id="newSlidesPreview" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px;margin-top:12px;"></div>
+
+                            @if(isset($portfolio) && $portfolio->media && $portfolio->media->count() > 0)
+                                <div style="margin-top:14px;">
+                                    <div style="font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--soft);margin-bottom:8px;">
+                                        Existing Carousel Slides ({{ $portfolio->media->count() }}) — centang untuk hapus
+                                    </div>
+                                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;">
+                                        @foreach($portfolio->media as $idx => $m)
+                                            @if($m->media_type === 'image')
+                                            <label style="position:relative;display:block;border-radius:10px;overflow:hidden;border:1.5px solid rgba(46,103,200,0.22);cursor:pointer;">
+                                                <img src="{{ Storage::url($m->media_url) }}" style="width:100%;height:88px;object-fit:cover;display:block;" alt="Slide {{ $idx + 2 }}">
+                                                <span style="position:absolute;top:4px;left:4px;background:rgba(26,21,40,0.75);color:white;font-size:9px;font-weight:700;padding:2px 6px;border-radius:100px;">#{{ $idx + 2 }}</span>
+                                                <span style="position:absolute;bottom:4px;right:4px;background:rgba(255,255,255,0.92);padding:2px 6px;border-radius:6px;font-size:10px;color:#C03050;font-weight:700;display:inline-flex;align-items:center;gap:3px;">
+                                                    <input type="checkbox" name="delete_media[]" value="{{ $m->id }}" style="accent-color:#E04060;"> Del
+                                                </span>
+                                            </label>
+                                            @endif
+                                        @endforeach
+                                    </div>
                                 </div>
                             @endif
                         </div>
@@ -416,7 +486,7 @@
                                 value="{{ old('status', $portfolio->status ?? 'published') }}">
 
                             <button type="submit" class="btn-save" onclick="document.getElementById('statusInput').value='published'">
-                                <span>{{ isset($portfolio) ? '✓ Save Changes' : '✦ Publish Work' }}</span>
+                                <span>{{ isset($portfolio) ? 'Save Changes' : 'Publish Work' }}</span>
                             </button>
                             <button type="submit" class="btn-draft" onclick="document.getElementById('statusInput').value='draft'">
                                 Save as Draft
@@ -502,11 +572,11 @@
 @if(isset($portfolio))
 <div class="modal-backdrop" id="deleteModal" style="position:fixed;inset:0;background:rgba(15,12,26,0.55);backdrop-filter:blur(6px);z-index:500;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.25s;">
     <div style="background:white;border-radius:24px;padding:40px 36px;max-width:420px;width:90%;text-align:center;transform:translateY(20px) scale(0.97);transition:transform 0.3s cubic-bezier(0.16,1,0.3,1);box-shadow:0 24px 64px rgba(26,21,40,0.14);" id="modalCard">
-        <div style="width:60px;height:60px;border-radius:50%;background:rgba(255,100,100,0.1);display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 20px;">🗑</div>
+        <div style="width:60px;height:60px;border-radius:50%;background:rgba(255,100,100,0.1);display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 20px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
         <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--dark);margin-bottom:10px;">Delete this work?</div>
         <p style="font-size:14px;color:var(--soft);line-height:1.6;margin-bottom:28px;">This action cannot be undone. "{{ $portfolio->title }}" will be permanently removed.</p>
         <div style="display:flex;gap:10px;">
-            <button style="flex:1;padding:13px;border-radius:14px;border:1.5px solid rgba(167,139,239,0.2);background:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;color:var(--mid);" onclick="closeDeleteModal()">Cancel</button>
+            <button style="flex:1;padding:13px;border-radius:14px;border:1.5px solid rgba(46,103,200,0.2);background:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;color:var(--mid);" onclick="closeDeleteModal()">Cancel</button>
             <form method="POST" action="{{ route('admin.portfolio.destroy', $portfolio->id) }}" style="flex:1;">
                 @csrf @method('DELETE')
                 <button type="submit" style="width:100%;padding:13px;border-radius:14px;border:none;background:#D0405A;color:white;cursor:pointer;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;">Delete</button>
@@ -560,6 +630,18 @@ function updateCharCount(inputId, countId, max) {
         }
     });
 
+    function flushPending() {
+        const val = input.value.trim().replace(/,/g, '');
+        if (val) {
+            tags.push(val);
+            input.value = '';
+            render();
+        }
+    }
+
+    input.addEventListener('blur', flushPending);
+    document.getElementById('portfolioForm')?.addEventListener('submit', flushPending);
+
     wrap.addEventListener('click', e => {
         if (e.target.classList.contains('tag-remove')) {
             tags.splice(+e.target.dataset.i, 1);
@@ -569,6 +651,26 @@ function updateCharCount(inputId, countId, max) {
 
     render();
 })();
+
+// ── Carousel Slides preview ──
+function previewSlides(input) {
+    const wrap = document.getElementById('newSlidesPreview');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    const files = Array.from(input.files || []);
+    files.forEach((f, idx) => {
+        const box = document.createElement('div');
+        box.style.cssText = 'position:relative;border-radius:10px;overflow:hidden;border:1.5px solid rgba(46,103,200,0.28);background:#F5F3FC;';
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(f);
+        img.style.cssText = 'width:100%;height:84px;object-fit:cover;display:block;';
+        const tag = document.createElement('span');
+        tag.textContent = `Slide ${idx + 1}`;
+        tag.style.cssText = 'position:absolute;top:4px;left:4px;background:rgba(26,21,40,0.78);color:white;font-size:9px;font-weight:700;padding:2px 6px;border-radius:100px;';
+        box.append(img, tag);
+        wrap.appendChild(box);
+    });
+}
 
 // ── Thumbnail preview ──
 function previewThumb(input) {

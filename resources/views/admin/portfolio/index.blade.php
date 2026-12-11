@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Portfolio — Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,9 +12,9 @@
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --blue: #C6DEFF; --purple: #DDD0FF; --pink: #FFD6EC; --orange: #FFE3C8;
+            --blue: #C6DEFF; --purple: #C6DEFF; --pink: #FFE566; --orange: #FFE3C8;
             --white: #FEFCFF; --dark: #1A1528; --mid: #4A4060; --soft: #8A7FA8;
-            --bg: #F7F5FC; --grad-main: linear-gradient(135deg,#9B7FE8,#EE9BC3,#FFA870);
+            --bg: #F4F8FE; --grad-main: linear-gradient(135deg,#2E67C8,#4A89EB);
             --sidebar-w: 260px;
         }
         html { scroll-behavior: smooth; }
@@ -39,7 +40,7 @@
             text-transform: uppercase; color: var(--soft);
             display: flex; align-items: center; gap: 8px; margin-bottom: 6px;
         }
-        .page-eyebrow::before { content:''; width:20px; height:1px; background:linear-gradient(90deg,#A78BEF,transparent); }
+        .page-eyebrow::before { content:''; width:20px; height:1px; background:linear-gradient(90deg,#2E67C8,transparent); }
         .page-title {
             font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800;
             letter-spacing: -1px; color: var(--dark);
@@ -68,17 +69,28 @@
         .btn-outline {
             display: inline-flex; align-items: center; gap: 7px;
             padding: 11px 22px; border-radius: 100px;
-            border: 1.5px solid rgba(167,139,239,0.25); background: white;
+            border: 1.5px solid rgba(46,103,200,0.25); background: white;
             cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 13px;
             font-weight: 500; color: var(--mid); text-decoration: none;
             transition: border-color 0.2s, background 0.2s, color 0.2s;
         }
-        .btn-outline:hover { border-color: rgba(167,139,239,0.5); background: rgba(167,139,239,0.05); color: var(--dark); }
+        .btn-outline:hover { border-color: rgba(46,103,200,0.5); background: rgba(46,103,200,0.05); color: var(--dark); }
+
+        .portfolio-card.is-hidden-work { opacity: 0.62; }
+        .portfolio-card.is-hidden-work .card-thumb img { filter: grayscale(0.45); }
+        .portfolio-card.is-hidden-work:hover { opacity: 0.95; }
+        .port-toast {
+            position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+            padding: 12px 20px; border-radius: 100px; background: #1A1528; color: white;
+            font-size: 13px; font-weight: 600; box-shadow: 0 12px 32px rgba(26,21,40,0.28);
+            opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.25s;
+        }
+        .port-toast.show { opacity: 1; transform: translateY(0); }
 
         /* ── FILTER BAR ── */
         .filter-bar {
             background: white; border-radius: 18px;
-            border: 1px solid rgba(167,139,239,0.1);
+            border: 1px solid rgba(46,103,200,0.1);
             padding: 16px 20px;
             display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
             margin-bottom: 20px;
@@ -91,13 +103,13 @@
         .filter-search input {
             width: 100%; height: 38px; padding: 0 14px 0 38px;
             font-family: 'DM Sans', sans-serif; font-size: 13px;
-            background: var(--bg); border: 1.5px solid rgba(167,139,239,0.12);
+            background: var(--bg); border: 1.5px solid rgba(46,103,200,0.12);
             border-radius: 100px; outline: none; color: var(--dark);
             transition: border-color 0.2s, box-shadow 0.2s;
         }
         .filter-search input:focus {
-            border-color: rgba(167,139,239,0.4);
-            box-shadow: 0 0 0 3px rgba(167,139,239,0.07);
+            border-color: rgba(46,103,200,0.4);
+            box-shadow: 0 0 0 3px rgba(46,103,200,0.07);
         }
         .filter-search input::placeholder { color: rgba(138,127,168,0.5); }
         .filter-search-icon {
@@ -113,35 +125,35 @@
             background: none; cursor: pointer;
             color: var(--soft); transition: all 0.2s;
         }
-        .filter-tab:hover { background: rgba(167,139,239,0.07); color: var(--mid); }
+        .filter-tab:hover { background: rgba(46,103,200,0.07); color: var(--mid); }
         .filter-tab.active {
-            background: rgba(167,139,239,0.12);
-            border-color: rgba(167,139,239,0.25);
+            background: rgba(46,103,200,0.12);
+            border-color: rgba(46,103,200,0.25);
             color: var(--dark);
         }
 
-        .filter-divider { width:1px; height:24px; background:rgba(167,139,239,0.12); }
+        .filter-divider { width:1px; height:24px; background:rgba(46,103,200,0.12); }
 
         .filter-select {
             height: 38px; padding: 0 14px; border-radius: 100px;
-            border: 1.5px solid rgba(167,139,239,0.12); background: var(--bg);
+            border: 1.5px solid rgba(46,103,200,0.12); background: var(--bg);
             font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--mid);
             outline: none; cursor: pointer;
             transition: border-color 0.2s;
         }
-        .filter-select:focus { border-color: rgba(167,139,239,0.4); }
+        .filter-select:focus { border-color: rgba(46,103,200,0.4); }
 
         /* View toggle */
         .view-toggle { display:flex; gap:4px; }
         .view-btn {
             width:34px; height:34px; border-radius:10px;
-            border: 1.5px solid rgba(167,139,239,0.12); background: none;
+            border: 1.5px solid rgba(46,103,200,0.12); background: none;
             cursor: pointer; display:flex; align-items:center; justify-content:center;
             font-size:14px; color:var(--soft); transition:all 0.2s;
         }
         .view-btn.active {
-            background: rgba(167,139,239,0.1);
-            border-color: rgba(167,139,239,0.3);
+            background: rgba(46,103,200,0.1);
+            border-color: rgba(46,103,200,0.3);
             color: var(--dark);
         }
 
@@ -155,14 +167,14 @@
 
         .portfolio-card {
             background: white; border-radius: 20px;
-            border: 1px solid rgba(167,139,239,0.1);
+            border: 1px solid rgba(46,103,200,0.1);
             overflow: hidden;
             transition: transform 0.25s, box-shadow 0.25s;
             position: relative;
         }
         .portfolio-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 16px 40px rgba(167,139,239,0.13);
+            box-shadow: 0 16px 40px rgba(46,103,200,0.13);
         }
 
         .card-thumb {
@@ -199,7 +211,7 @@
         .overlay-btn:hover { transform: scale(1.1); }
         .overlay-btn.edit { background: white; color: var(--dark); }
         .overlay-btn.del  { background: rgba(255,100,100,0.85); color: white; }
-        .overlay-btn.view { background: rgba(167,139,239,0.85); color: white; }
+        .overlay-btn.view { background: rgba(46,103,200,0.85); color: white; }
 
         /* Featured star */
         .card-featured-badge {
@@ -218,7 +230,7 @@
             backdrop-filter: blur(6px);
         }
         .card-status-badge.published { background:rgba(76,175,114,0.85); color:white; }
-        .card-status-badge.draft     { background:rgba(167,139,239,0.85); color:white; }
+        .card-status-badge.draft     { background:rgba(46,103,200,0.85); color:white; }
 
         .card-body { padding: 18px; }
         .card-cat {
@@ -244,7 +256,7 @@
 
         .card-footer {
             padding: 12px 18px;
-            border-top: 1px solid rgba(167,139,239,0.08);
+            border-top: 1px solid rgba(46,103,200,0.08);
             display: flex; align-items: center; justify-content: space-between;
         }
         .card-year { font-size: 12px; color: var(--soft); }
@@ -257,7 +269,7 @@
         /* ── TABLE VIEW ── */
         .portfolio-table-wrap {
             background: white; border-radius: 20px;
-            border: 1px solid rgba(167,139,239,0.1);
+            border: 1px solid rgba(46,103,200,0.1);
             overflow: hidden;
             display: none;
             animation: fadeUp 0.45s cubic-bezier(0.16,1,0.3,1) 0.1s both;
@@ -270,16 +282,16 @@
             font-size: 10px; font-weight: 600; letter-spacing: 1.5px;
             text-transform: uppercase; color: var(--soft);
             padding: 14px 20px; text-align: left;
-            border-bottom: 1px solid rgba(167,139,239,0.08);
-            background: rgba(167,139,239,0.03);
+            border-bottom: 1px solid rgba(46,103,200,0.08);
+            background: rgba(46,103,200,0.03);
         }
         .port-table td {
-            padding: 14px 20px; border-bottom: 1px solid rgba(167,139,239,0.06);
+            padding: 14px 20px; border-bottom: 1px solid rgba(46,103,200,0.06);
             font-size: 13.5px; color: var(--mid); vertical-align: middle;
         }
         .port-table tr:last-child td { border-bottom: none; }
         .port-table tbody tr { transition: background 0.15s; }
-        .port-table tbody tr:hover { background: rgba(167,139,239,0.03); }
+        .port-table tbody tr:hover { background: rgba(46,103,200,0.03); }
 
         .t-thumb {
             width: 44px; height: 44px; border-radius: 11px;
@@ -295,12 +307,12 @@
         .t-actions { display:flex; gap:6px; }
         .t-action-btn {
             width:32px; height:32px; border-radius:9px;
-            border: 1px solid rgba(167,139,239,0.14); background:none;
+            border: 1px solid rgba(46,103,200,0.14); background:none;
             cursor:pointer; display:flex; align-items:center; justify-content:center;
             font-size:13px; color:var(--mid); text-decoration:none;
             transition: background 0.15s, border-color 0.15s, color 0.15s;
         }
-        .t-action-btn:hover { background:rgba(167,139,239,0.08); border-color:rgba(167,139,239,0.3); color:var(--dark); }
+        .t-action-btn:hover { background:rgba(46,103,200,0.08); border-color:rgba(46,103,200,0.3); color:var(--dark); }
         .t-action-btn.del:hover { background:rgba(255,100,100,0.07); border-color:rgba(255,100,100,0.2); color:#D0405A; }
 
         /* Status + cat pills */
@@ -315,8 +327,8 @@
         .status-badge::before { content:''; width:5px; height:5px; border-radius:50%; }
         .status-badge.published { background:rgba(76,175,114,0.1); color:#3A8A5A; }
         .status-badge.published::before { background:#4CAF72; }
-        .status-badge.draft { background:rgba(167,139,239,0.1); color:#7A5ACC; }
-        .status-badge.draft::before { background:#A78BEF; }
+        .status-badge.draft { background:rgba(46,103,200,0.1); color:#7A5ACC; }
+        .status-badge.draft::before { background:#2E67C8; }
 
         /* ── PAGINATION ── */
         .pagination-wrap {
@@ -328,12 +340,12 @@
         .pagination-btns { display:flex; gap:4px; }
         .page-btn {
             width:36px; height:36px; border-radius:10px;
-            border: 1.5px solid rgba(167,139,239,0.15); background:white;
+            border: 1.5px solid rgba(46,103,200,0.15); background:white;
             cursor:pointer; font-size:13px; color:var(--mid);
             display:flex; align-items:center; justify-content:center;
             transition: all 0.2s; text-decoration: none;
         }
-        .page-btn:hover { border-color:rgba(167,139,239,0.35); color:var(--dark); }
+        .page-btn:hover { border-color:rgba(46,103,200,0.35); color:var(--dark); }
         .page-btn.active { background:var(--dark); color:white; border-color:var(--dark); }
         .page-btn:disabled, .page-btn[aria-disabled="true"] { opacity:0.35; cursor:default; pointer-events:none; }
 
@@ -374,7 +386,7 @@
             transition: transform 0.2s, box-shadow 0.2s;
         }
         .modal-btn:hover { transform:translateY(-1px); }
-        .modal-btn.cancel { background:var(--bg); color:var(--mid); border:1.5px solid rgba(167,139,239,0.15); }
+        .modal-btn.cancel { background:var(--bg); color:var(--mid); border:1.5px solid rgba(46,103,200,0.15); }
         .modal-btn.confirm { background:#D0405A; color:white; }
         .modal-btn.confirm:hover { box-shadow:0 6px 20px rgba(208,64,90,0.3); }
 
@@ -418,6 +430,9 @@
                     <p class="page-subtitle">{{ $portfolios->total() }} items across {{ $categories->count() }} categories</p>
                 </div>
                 <div class="header-actions">
+                    <a href="{{ route('admin.portfolio.bulk') }}" class="btn-outline">
+                        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><span>Bulk Upload</span>
+                    </a>
                     <a href="{{ route('admin.portfolio.create') }}" class="btn-primary">
                         <span>+</span><span>Add New Work</span>
                     </a>
@@ -477,15 +492,16 @@
                         ? $portfolio->tools_used
                         : json_decode($portfolio->tools_used ?? '[]', true);
                     $catEmojis = [
-                        'graphic-design' => ['emoji' => '🎨', 'bg' => 'rgba(198,222,255,0.3)'],
-                        'video-editing'  => ['emoji' => '🎬', 'bg' => 'rgba(255,214,236,0.3)'],
-                        'motion-graphic' => ['emoji' => '✨', 'bg' => 'rgba(221,208,255,0.3)'],
-                        'ui-ux'          => ['emoji' => '🖥', 'bg' => 'rgba(255,227,200,0.3)'],
-                        'web-dev'        => ['emoji' => '💻', 'bg' => 'rgba(200,245,220,0.3)'],
+                        'graphic-design' => ['emoji' => '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.43-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></svg>', 'bg' => 'rgba(198,222,255,0.3)'],
+                        'video-editing'  => ['emoji' => '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>', 'bg' => 'rgba(255,214,236,0.3)'],
+                        'motion-graphic' => ['emoji' => '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>', 'bg' => 'rgba(221,208,255,0.3)'],
+                        'ui-ux'          => ['emoji' => '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>', 'bg' => 'rgba(255,227,200,0.3)'],
+                        'web-dev'        => ['emoji' => '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>', 'bg' => 'rgba(200,245,220,0.3)'],
                     ];
-                    $thumb = $catEmojis[$slug] ?? ['emoji' => '📁', 'bg' => 'rgba(200,200,200,0.3)'];
+                    $thumb = $catEmojis[$slug] ?? ['emoji' => '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>', 'bg' => 'rgba(200,200,200,0.3)'];
                 @endphp
-                <div class="portfolio-card"
+                <div class="portfolio-card {{ $portfolio->status !== 'published' ? 'is-hidden-work' : '' }}"
+                     data-id="{{ $portfolio->id }}"
                      data-cat="{{ $slug }}"
                      data-status="{{ $portfolio->status }}"
                      data-title="{{ strtolower($portfolio->title) }}"
@@ -495,12 +511,24 @@
                         @if($portfolio->thumbnail_url)
                             <img src="{{ asset('storage/' . $portfolio->thumbnail_url) }}" alt="{{ $portfolio->title }}">
                         @else
-                            <span class="card-thumb-emoji">{{ $thumb['emoji'] }}</span>
+                            <span class="card-thumb-emoji">{!! $thumb['emoji'] !!}</span>
                         @endif
 
                         <div class="card-overlay">
-                            <a href="{{ route('admin.portfolio.show', $portfolio->id) }}" class="overlay-btn view" title="Preview">👁</a>
-                            <a href="{{ route('admin.portfolio.edit', $portfolio->id) }}" class="overlay-btn edit" title="Edit">✏</a>
+                            <a href="{{ route('admin.portfolio.show', $portfolio->id) }}" class="overlay-btn view" title="Preview"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></a>
+                            <button type="button" class="overlay-btn view js-hide-btn" data-id="{{ $portfolio->id }}"
+                                    title="{{ $portfolio->status === 'published' ? 'Hide dari halaman Works' : 'Tampilkan di halaman Works' }}"
+                                    onclick="toggleVisibility({{ $portfolio->id }})">
+                                @if($portfolio->status === 'published')
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                                @else
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                @endif
+                            </button>
+                            @if($portfolio->thumbnail_url)
+                                <a href="{{ route('admin.portfolio.download', $portfolio->id) }}" class="overlay-btn view" title="Download File"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
+                            @endif
+                            <a href="{{ route('admin.portfolio.edit', $portfolio->id) }}" class="overlay-btn edit" title="Edit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></a>
                             <button class="overlay-btn del" title="Delete" onclick="openDeleteModal({{ $portfolio->id }}, '{{ addslashes($portfolio->title) }}')">✕</button>
                         </div>
                     </div>
@@ -509,11 +537,20 @@
                         <div class="card-featured-badge">★ Featured</div>
                     @endif
                     <div class="card-status-badge {{ $portfolio->status }}">
-                        {{ ucfirst($portfolio->status) }}
+                        @if($portfolio->status === 'published')
+                            Published
+                        @else
+                            Hidden
+                        @endif
                     </div>
 
                     <div class="card-body">
-                        <span class="card-cat {{ $slug }}">{{ $portfolio->category->name ?? '—' }}</span>
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                            <span class="card-cat {{ $slug }}" style="margin-bottom:0;">{{ $portfolio->category->name ?? '—' }}</span>
+                            @if($portfolio->work_type)
+                                <span style="font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:100px;background:rgba(46,103,200,0.12);color:#7C5CE6;">{{ $portfolio->work_type }}</span>
+                            @endif
+                        </div>
                         <div class="card-title">{{ $portfolio->title }}</div>
                         <div class="card-desc">{{ $portfolio->description }}</div>
                     </div>
@@ -553,15 +590,16 @@
                                 ? $portfolio->tools_used
                                 : json_decode($portfolio->tools_used ?? '[]', true);
                             $catEmojis2 = [
-                                'graphic-design' => ['emoji' => '🎨', 'bg' => 'rgba(198,222,255,0.3)'],
-                                'video-editing'  => ['emoji' => '🎬', 'bg' => 'rgba(255,214,236,0.3)'],
-                                'motion-graphic' => ['emoji' => '✨', 'bg' => 'rgba(221,208,255,0.3)'],
-                                'ui-ux'          => ['emoji' => '🖥', 'bg' => 'rgba(255,227,200,0.3)'],
-                                'web-dev'        => ['emoji' => '💻', 'bg' => 'rgba(200,245,220,0.3)'],
+                                'graphic-design' => ['emoji' => '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.43-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></svg>', 'bg' => 'rgba(198,222,255,0.3)'],
+                                'video-editing'  => ['emoji' => '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>', 'bg' => 'rgba(255,214,236,0.3)'],
+                                'motion-graphic' => ['emoji' => '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>', 'bg' => 'rgba(221,208,255,0.3)'],
+                                'ui-ux'          => ['emoji' => '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>', 'bg' => 'rgba(255,227,200,0.3)'],
+                                'web-dev'        => ['emoji' => '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>', 'bg' => 'rgba(200,245,220,0.3)'],
                             ];
-                            $thumb2 = $catEmojis2[$slug] ?? ['emoji' => '📁', 'bg' => 'rgba(200,200,200,0.3)'];
+                            $thumb2 = $catEmojis2[$slug] ?? ['emoji' => '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>', 'bg' => 'rgba(200,200,200,0.3)'];
                         @endphp
-                        <tr data-cat="{{ $slug }}"
+                        <tr data-id="{{ $portfolio->id }}"
+                            data-cat="{{ $slug }}"
                             data-status="{{ $portfolio->status }}"
                             data-title="{{ strtolower($portfolio->title) }}">
                             <td>
@@ -570,7 +608,7 @@
                                         @if($portfolio->thumbnail_url)
                                             <img src="{{ asset('storage/' . $portfolio->thumbnail_url) }}" alt="">
                                         @else
-                                            {{ $thumb2['emoji'] }}
+                                            {!! $thumb2['emoji'] !!}
                                         @endif
                                     </div>
                                     <div>
@@ -579,12 +617,29 @@
                                     </div>
                                 </div>
                             </td>
-                            <td><span class="cat-pill {{ $slug }}">{{ $portfolio->category->name ?? '—' }}</span></td>
+                            <td>
+                                <span class="cat-pill {{ $slug }}">{{ $portfolio->category->name ?? '—' }}</span>
+                                @if($portfolio->work_type)
+                                    <span style="display:inline-block;margin-left:4px;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:100px;background:rgba(46,103,200,0.12);color:#7C5CE6;">{{ $portfolio->work_type }}</span>
+                                @endif
+                            </td>
                             <td>{{ $portfolio->year }}</td>
-                            <td><span class="status-badge {{ $portfolio->status }}">{{ ucfirst($portfolio->status) }}</span></td>
+                            <td><span class="status-badge {{ $portfolio->status }}">{{ $portfolio->status === 'published' ? 'Published' : 'Hidden' }}</span></td>
                             <td>
                                 <div class="t-actions">
-                                    <a href="{{ route('admin.portfolio.edit', $portfolio->id) }}" class="t-action-btn" title="Edit">✏</a>
+                                    <button type="button" class="t-action-btn js-hide-btn" data-id="{{ $portfolio->id }}"
+                                            title="{{ $portfolio->status === 'published' ? 'Hide dari halaman Works' : 'Tampilkan di halaman Works' }}"
+                                            onclick="toggleVisibility({{ $portfolio->id }})">
+                                        @if($portfolio->status === 'published')
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                                        @else
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                        @endif
+                                    </button>
+                                    @if($portfolio->thumbnail_url)
+                                        <a href="{{ route('admin.portfolio.download', $portfolio->id) }}" class="t-action-btn" title="Download File"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
+                                    @endif
+                                    <a href="{{ route('admin.portfolio.edit', $portfolio->id) }}" class="t-action-btn" title="Edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></a>
                                     <button class="t-action-btn del" title="Delete" onclick="openDeleteModal({{ $portfolio->id }}, '{{ addslashes($portfolio->title) }}')">✕</button>
                                 </div>
                             </td>
@@ -597,7 +652,7 @@
             {{-- Empty state --}}
             @if($portfolios->isEmpty())
             <div class="empty-state show">
-                <div class="empty-icon">🖼</div>
+                <div class="empty-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
                 <div class="empty-title">Belum ada karya</div>
                 <p class="empty-sub">Tambahkan karya pertama lo sekarang!</p>
                 <a href="{{ route('admin.portfolio.create') }}" class="btn-primary" style="margin-top:20px; display:inline-flex;">
@@ -606,7 +661,7 @@
             </div>
             @else
             <div class="empty-state" id="emptyState">
-                <div class="empty-icon">🔍</div>
+                <div class="empty-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
                 <div class="empty-title">No works found</div>
                 <p class="empty-sub">Try adjusting your filters or search.</p>
             </div>
@@ -649,7 +704,7 @@
 {{-- Delete confirmation modal --}}
 <div class="modal-backdrop" id="deleteModal">
     <div class="modal-card">
-        <div class="modal-icon">🗑</div>
+        <div class="modal-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
         <div class="modal-title">Delete this work?</div>
         <p class="modal-sub" id="deleteModalSub">This action cannot be undone.</p>
         <div class="modal-actions">
@@ -728,6 +783,75 @@ document.getElementById('deleteModal').addEventListener('click', function(e) {
     if (e.target === this) closeDeleteModal();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDeleteModal(); });
+
+// ── Quick 1-click Hide / Show toggle ──
+const CSRF_TOKEN = document.querySelector('meta[name="csrf-token"]')?.content || '';
+let toastTimer = null;
+
+function showToast(msg) {
+    let el = document.getElementById('portToast');
+    if (!el) {
+        el = document.createElement('div');
+        el.id = 'portToast';
+        el.className = 'port-toast';
+        document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+async function toggleVisibility(id) {
+    try {
+        const res = await fetch(`/admin/portfolio/${id}/toggle-status`, {
+            method: 'PATCH',
+            headers: {
+                'X-CSRF-TOKEN': CSRF_TOKEN,
+                'Accept': 'application/json',
+            },
+        });
+        if (!res.ok) throw new Error('Request failed');
+        const data = await res.json();
+        const isHidden = data.status !== 'published';
+
+        // Sync Grid Card
+        const card = document.querySelector(`#portfolioGrid .portfolio-card[data-id="${id}"]`);
+        if (card) {
+            card.dataset.status = data.status;
+            card.classList.toggle('is-hidden-work', isHidden);
+            const badge = card.querySelector('.card-status-badge');
+            if (badge) {
+                badge.className = `card-status-badge ${data.status}`;
+                badge.textContent = isHidden ? 'Hidden' : 'Published';
+            }
+        }
+
+        // Sync Table Row
+        const row = document.querySelector(`#portfolioTable tbody tr[data-id="${id}"]`);
+        if (row) {
+            row.dataset.status = data.status;
+            const badge = row.querySelector('.status-badge');
+            if (badge) {
+                badge.className = `status-badge ${data.status}`;
+                badge.textContent = isHidden ? 'Hidden' : 'Published';
+            }
+        }
+
+        // Sync all toggle buttons for this work
+        const eyeOffSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+        const eyeSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+        document.querySelectorAll(`.js-hide-btn[data-id="${id}"]`).forEach(btn => {
+            btn.innerHTML = isHidden ? eyeSvg : eyeOffSvg;
+            btn.title = isHidden ? 'Tampilkan di halaman Works' : 'Hide dari halaman Works';
+        });
+
+        applyFilters();
+        showToast(isHidden ? 'Disembunyikan dari halaman Works' : '✓ Ditampilkan di halaman Works');
+    } catch (e) {
+        showToast(' Gagal mengubah status');
+    }
+}
 </script>
 </body>
 </html>

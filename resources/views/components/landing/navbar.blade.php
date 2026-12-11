@@ -1,76 +1,111 @@
 {{-- resources/views/components/landing/navbar.blade.php --}}
 
 <style>
-    .nav-root {
-        position: sticky;
+        .nav-root {
+        position: absolute;
         top: 0;
+        left: 0;
+        right: 0;
         z-index: 100;
         display: flex;
         align-items: center;
         justify-content: space-between;
         padding: 0 48px;
-        height: 68px;
-        background: rgba(254, 252, 255, 0.82);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border-bottom: 1px solid rgba(167, 139, 239, 0.12);
-        transition: box-shadow 0.3s ease;
+        height: 72px;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border: none !important;
+        border-bottom: none !important;
+        box-shadow: none !important;
+        transition: background 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease;
     }
 
     .nav-root.scrolled {
-        box-shadow: 0 4px 40px rgba(167, 139, 239, 0.08);
+        position: fixed;
+        background: rgba(244, 248, 254, 0.84) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        border-bottom: 1.5px solid rgba(28, 24, 41, 0.10) !important;
+        box-shadow: 0 8px 28px rgba(46, 103, 200, 0.08) !important;
     }
 
-    /* Logo */
+    /* Logo — Pure Transparent Kap. Script Mark (zero pill background!) */
     .nav-logo {
-        font-family: 'Syne', sans-serif;
-        font-weight: 800;
-        font-size: 20px;
-        letter-spacing: -1px;
-        color: #1A1528;
         text-decoration: none;
         position: relative;
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 3px;
+        padding: 2px 0;
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
     }
 
-    .nav-logo-grad {
-        background: linear-gradient(90deg, #9B7FE8, #EE9BC3, #FFA870);
-        background-size: 200% 200%;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        animation: logoGrad 5s ease infinite;
+    .nav-logo:hover {
+        transform: translateY(-1px) scale(1.03);
     }
 
-    @keyframes logoGrad {
-        0%, 100% { background-position: 0% 50%; }
-        50%       { background-position: 100% 50%; }
+    .nav-logo-img {
+        height: 38px;
+        width: auto;
+        display: block;
+        object-fit: contain;
+        filter: brightness(0);
+        opacity: 0.92;
+        transition: filter 0.3s ease, opacity 0.3s ease;
     }
 
-    .nav-logo-dot {
-        display: inline-block;
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #A78BEF, #F0A8C8);
-        margin-left: 1px;
-        animation: dotPulse 2.5s ease-in-out infinite;
-        flex-shrink: 0;
+    /* Crisp white logo over blue 3D Hero pegboard & Night Mode */
+    .nav-root.is-hero-page:not(.scrolled) .nav-logo-img {
+        filter: drop-shadow(0 2px 10px rgba(18, 16, 42, 0.32));
+        opacity: 1;
     }
 
-    @keyframes dotPulse {
-        0%, 100% { transform: scale(1); opacity: 1; }
-        50%       { transform: scale(1.7); opacity: 0.6; }
-    }
-
-    /* Nav links */
+    /* Nav links — Consistent Frosted Glass Capsule Across All Pages */
     .nav-links {
         display: flex;
+        align-items: center;
         gap: 4px;
         list-style: none;
         margin: 0;
+        padding: 4px 6px;
+        border-radius: 100px;
+        background: rgba(255, 255, 255, 0.80);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(28, 24, 41, 0.10);
+        box-shadow: 0 8px 24px rgba(28, 24, 41, 0.08);
+        transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .nav-root.is-hero-page:not(.scrolled) .nav-links {
+        background: rgba(254, 252, 255, 0.78);
+        border-color: rgba(255, 255, 255, 0.75);
+        box-shadow: 0 8px 26px rgba(26, 21, 40, 0.12);
+    }
+
+    .nav-root.scrolled .nav-links {
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
+        padding: 0;
+    }
+
+    body.site-dark .nav-links,
+    body.hero-night-active .nav-links {
+        background: rgba(22, 27, 46, 0.78) !important;
+        border-color: rgba(255, 255, 255, 0.14) !important;
+        box-shadow: 0 8px 26px rgba(0, 0, 0, 0.36) !important;
+    }
+
+    body.site-dark .nav-root.scrolled .nav-links,
+    body.hero-night-active .nav-root.scrolled .nav-links {
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
         padding: 0;
     }
 
@@ -78,71 +113,101 @@
         text-decoration: none;
         font-family: 'DM Sans', sans-serif;
         font-size: 14px;
-        font-weight: 500;
-        color: #4A4060;
+        font-weight: 600;
+        color: #2D2545;
         padding: 8px 18px;
         border-radius: 100px;
         border: 1px solid transparent;
-        transition: background 0.2s, border-color 0.2s, color 0.2s;
+        transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
         display: flex;
         align-items: center;
         gap: 6px;
         position: relative;
     }
 
-    .nav-links a::after {
-        content: '';
-        position: absolute;
-        bottom: 6px;
-        left: 50%;
-        transform: translateX(-50%) scaleX(0);
-        width: 16px;
-        height: 2px;
-        border-radius: 4px;
-        background: linear-gradient(90deg, #A78BEF, #F0A8C8);
-        transition: transform 0.25s ease;
-    }
-
     .nav-links a:hover,
     .nav-links a.active {
-        background: rgba(167, 139, 239, 0.08);
-        border-color: rgba(167, 139, 239, 0.2);
-        color: #1A1528;
+        color: #FFFFFF !important;
+        background: rgba(26, 21, 40, 0.90) !important;
+        border-color: rgba(255, 255, 255, 0.18) !important;
+        box-shadow: 0 4px 14px rgba(26, 21, 40, 0.18) !important;
     }
 
-    .nav-links a:hover::after,
-    .nav-links a.active::after {
-        transform: translateX(-50%) scaleX(1);
-    }
-
-    /* Availability badge */
-    .nav-avail {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        font-family: 'DM Sans', sans-serif;
-        font-size: 12px;
-        font-weight: 500;
-        color: #5A7A50;
-        background: rgba(90, 180, 100, 0.1);
-        border: 1px solid rgba(90, 180, 100, 0.2);
-        padding: 5px 14px 5px 10px;
-        border-radius: 100px;
-        cursor: default;
-    }
-
-    .nav-avail-dot {
-        width: 7px;
-        height: 7px;
+    /* Theme Toggle Button (Sun / Moon) in Topbar */
+    .nav-theme-btn {
+        width: 40px;
+        height: 40px;
         border-radius: 50%;
-        background: #4CAF72;
-        animation: availPulse 2s ease-in-out infinite;
-        flex-shrink: 0;
+        border: 1px solid rgba(28, 24, 41, 0.14);
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        color: #1C1829;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
     }
+    .nav-theme-btn:hover {
+        transform: translateY(-1px) scale(1.06);
+        background: #FFE566;
+        border-color: #1C1829;
+        color: #1C1829;
+    }
+    .nav-theme-btn .icon-sun { display: none; }
+    .nav-theme-btn .icon-moon { display: block; }
+    body.site-dark .nav-theme-btn .icon-sun { display: block; }
+    body.site-dark .nav-theme-btn .icon-moon { display: none; }
 
-    @keyframes availPulse {
-        0%, 100% { box-shadow: 0 0 0 0 rgba(76, 175, 114, 0.5); }
-        50%       { box-shadow: 0 0 0 5px rgba(76, 175, 114, 0); }
+    /* Global Site Dark Mode Navbar Overrides */
+    body.site-dark .nav-root.scrolled {
+        background: rgba(18, 21, 36, 0.84) !important;
+        border-bottom: 1.5px solid rgba(255, 255, 255, 0.10) !important;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35) !important;
+    }
+    body.site-dark .nav-logo-img {
+        filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35)) !important;
+        opacity: 1 !important;
+    }
+    body.site-dark .nav-links a {
+        color: #D6DEEE !important;
+    }
+    body.site-dark .nav-links a:hover,
+    body.site-dark .nav-links a.active {
+        background: rgba(255, 255, 255, 0.15) !important;
+        color: #FFFFFF !important;
+        border-color: rgba(255, 255, 255, 0.20) !important;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+    }
+    body.site-dark .nav-theme-btn {
+        background: rgba(255, 255, 255, 0.10);
+        border-color: rgba(255, 255, 255, 0.18);
+        color: #FFE566;
+    }
+    body.site-dark .nav-theme-btn:hover {
+        background: #FFE566;
+        color: #141220;
+        border-color: #FFE566;
+    }
+    body.site-dark .nav-cta {
+        background: #F4F7FC !important;
+        color: #141220 !important;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
+    }
+    body.site-dark .nav-cta:hover {
+        background: #FFE566 !important;
+        color: #141220 !important;
+    }
+    body.site-dark .ham-line {
+        background: #F4F7FC !important;
+    }
+    body.site-dark .nav-drawer {
+        background: rgba(18, 21, 36, 0.96) !important;
+        border-color: rgba(255, 255, 255, 0.10) !important;
+    }
+    body.site-dark .drawer-links a {
+        color: #F4F7FC !important;
     }
 
     /* CTA button */
@@ -188,6 +253,31 @@
     }
 
     .nav-cta:hover .nav-cta-arrow { transform: translate(2px, -2px); }
+
+    /* Automatic crisp light contrast when 3D Hero is in Night Mode (before scrolling) */
+    body.hero-night-active .nav-root:not(.scrolled) .nav-links a {
+        color: rgba(244, 247, 252, 0.90) !important;
+        text-shadow: 0 1px 8px rgba(10, 8, 24, 0.45);
+    }
+    body.hero-night-active .nav-root:not(.scrolled) .nav-links a:hover,
+    body.hero-night-active .nav-root:not(.scrolled) .nav-links a.active {
+        color: #FFFFFF !important;
+        background: rgba(255, 255, 255, 0.14) !important;
+        border-color: rgba(255, 255, 255, 0.22) !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+    }
+    body.hero-night-active .nav-root:not(.scrolled) .nav-cta {
+        background: #F4F7FC;
+        color: #141220;
+        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
+    }
+    body.hero-night-active .nav-root:not(.scrolled) .nav-cta:hover {
+        background: #FFE566;
+        color: #141220;
+    }
+    body.hero-night-active .nav-root:not(.scrolled) .nav-hamburger span {
+        background: #F8F6FC;
+    }
 
     /* Mobile hamburger */
     .nav-hamburger {
@@ -258,8 +348,12 @@
         transition: background 0.2s, padding-left 0.2s;
     }
 
-    .drawer-links a:hover {
-        background: rgba(167, 139, 239, 0.08);
+    .drawer-links a:hover,
+    .drawer-links a.active {
+        background: rgba(26, 21, 40, 0.88);
+        color: #FFFFFF !important;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
         padding-left: 24px;
     }
 
@@ -274,55 +368,46 @@
     /* Responsive */
     @media (max-width: 900px) {
         .nav-root { padding: 0 24px; }
-        .nav-links, .nav-avail { display: none; }
+        .nav-links { display: none; }
         .nav-hamburger { display: flex; }
         .nav-drawer { display: block; }
     }
 
     @media (max-width: 480px) {
-        .nav-cta { padding: 9px 18px; font-size: 12px; }
+        .nav-root { padding: 0 16px; height: 64px; }
+        .nav-logo-img { height: 32px; }
+        .nav-theme-btn { width: 36px; height: 36px; }
+        .nav-cta { padding: 8px 14px; font-size: 12px; }
     }
 </style>
 
-<nav class="nav-root" id="mainNav" role="navigation" aria-label="Main navigation">
+<nav class="nav-root {{ request()->routeIs('landing.index') ? 'is-hero-page' : '' }}" id="mainNav" role="navigation" aria-label="Main navigation">
 
     {{-- Logo --}}
-    <a href="{{ route('landing.index') }}" class="nav-logo" aria-label="Go to homepage">
-        <span class="nav-logo-grad">crea</span>tive
-        <span class="nav-logo-dot" aria-hidden="true"></span>
+    <a href="{{ route('landing.index') }}" class="nav-logo" aria-label="Kap. Home">
+        <img src="{{ asset('images/kap-logo.png') }}" alt="Kap." class="nav-logo-img">
     </a>
 
     {{-- Desktop links --}}
     <ul class="nav-links" role="list">
-        <li>
-            <a href="{{ route('landing.index') }}" class="{{ request()->routeIs('landing.index') ? 'active' : '' }}">
-                Work
-            </a>
-        </li>
-        <li>
-            <a href="{{ route('landing.about') }}" class="{{ request()->routeIs('landing.about') ? 'active' : '' }}">
-                About
-            </a>
-        </li>
-        <li>
-            <a href="{{ route('landing.portfolio') }}" class="{{ request()->routeIs('landing.portfolio') ? 'active' : '' }}">
-                Portfolio
-            </a>
-        </li>
-        <li>
-            <a href="{{ route('landing.contact') }}" class="{{ request()->routeIs('landing.contact') ? 'active' : '' }}">
-                Contact
-            </a>
-        </li>
+        <li><a href="{{ route('landing.index') }}#fanSection">Works</a></li>
+        <li><a href="{{ route('landing.index') }}#hangarSection">Discipline</a></li>
+        <li><a href="{{ route('landing.portfolio') }}" class="{{ request()->routeIs('landing.portfolio*') ? 'active' : '' }}">Archive</a></li>
+        <li><a href="{{ route('landing.about') }}" class="{{ request()->routeIs('landing.about') ? 'active' : '' }}">About</a></li>
+        <li><a href="{{ route('landing.contact') }}" class="{{ request()->routeIs('landing.contact') ? 'active' : '' }}">Contact</a></li>
     </ul>
 
     {{-- Right side --}}
-    <div style="display: flex; align-items: center; gap: 14px;">
-        {{-- Availability badge --}}
-        <div class="nav-avail" aria-label="Currently available for work">
-            <span class="nav-avail-dot" aria-hidden="true"></span>
-            Available
-        </div>
+    <div style="display: flex; align-items: center; gap: 10px;">
+        {{-- Dark / Light Mode Toggle --}}
+        <button type="button" class="nav-theme-btn" id="kapThemeToggle" aria-label="Toggle dark mode" title="Toggle Dark / Light Mode">
+            <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+        </button>
 
         {{-- CTA --}}
         <a href="{{ route('landing.contact') }}" class="nav-cta">
@@ -342,16 +427,13 @@
 {{-- Mobile drawer --}}
 <div class="nav-drawer" id="mobileDrawer" role="dialog" aria-label="Mobile navigation">
     <ul class="drawer-links" role="list">
-        <li><a href="{{ route('landing.index') }}">Work</a></li>
+        <li><a href="{{ route('landing.index') }}#fanSection">Works</a></li>
+        <li><a href="{{ route('landing.index') }}#hangarSection">Discipline</a></li>
+        <li><a href="{{ route('landing.portfolio') }}">Archive</a></li>
         <li><a href="{{ route('landing.about') }}">About</a></li>
-        <li><a href="{{ route('landing.portfolio') }}">Portfolio</a></li>
         <li><a href="{{ route('landing.contact') }}">Contact</a></li>
     </ul>
-    <div class="drawer-bottom">
-        <div class="nav-avail">
-            <span class="nav-avail-dot"></span>
-            Available for work
-        </div>
+    <div class="drawer-bottom" style="justify-content: flex-end;">
         <a href="{{ route('landing.contact') }}" class="nav-cta">
             Hire Me <span class="nav-cta-arrow">↗</span>
         </a>
@@ -363,7 +445,37 @@
     const nav       = document.getElementById('mainNav');
     const burger    = document.getElementById('hamburger');
     const drawer    = document.getElementById('mobileDrawer');
+    const themeBtn  = document.getElementById('kapThemeToggle');
     let   menuOpen  = false;
+
+    // Global Dark / Light Mode Controller (Synced with 3D Hero Desk Lamp + Persisted!)
+    window.kapSetDarkMode = function (isDark, persist) {
+        const dark = !!isDark;
+        document.documentElement.classList.toggle('site-dark', dark);
+        document.body.classList.toggle('site-dark', dark);
+        document.body.classList.toggle('hero-night-active', dark);
+        if (themeBtn) {
+            themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+        if (persist !== false) {
+            try { localStorage.setItem('kap_theme', dark ? 'dark' : 'light'); } catch (e) {}
+        }
+        window.dispatchEvent(new CustomEvent('kap:theme-change', { detail: { dark } }));
+    };
+
+    // Restore saved theme immediately
+    try {
+        if (localStorage.getItem('kap_theme') === 'dark') {
+            window.kapSetDarkMode(true, false);
+        }
+    } catch (e) {}
+
+    if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+            const next = !document.body.classList.contains('site-dark');
+            window.kapSetDarkMode(next, true);
+        });
+    }
 
     // Scroll shadow
     window.addEventListener('scroll', () => {
@@ -400,5 +512,8 @@
             document.body.style.overflow = '';
         }
     });
+
+    // Safe no-op for any legacy callers
+    window.playSfx = function() {};
 })();
 </script>

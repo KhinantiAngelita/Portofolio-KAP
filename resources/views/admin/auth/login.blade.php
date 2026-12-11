@@ -4,7 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login — Portfolio</title>
+    <title>Admin Login — Kap.</title>
+    <link rel="icon" type="image/png" sizes="256x256" href="{{ asset('images/kap-favicon.png') }}?v=2">
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=2">
+    <script>
+        (function(){
+            try {
+                if (localStorage.getItem('kap_theme') === 'dark') {
+                    document.documentElement.classList.add('site-dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,105 +26,49 @@
 
         :root {
             --blue:   #C6DEFF;
-            --purple: #DDD0FF;
-            --pink:   #FFD6EC;
-            --orange: #FFE3C8;
-            --white:  #FEFCFF;
-            --dark:   #1A1528;
-            --mid:    #4A4060;
-            --soft:   #8A7FA8;
-            --grad-main: linear-gradient(135deg, #9B7FE8, #EE9BC3, #FFA870);
+            --purple: #2E67C8;
+            --pink:   #FFE566;
+            --orange: #39A975;
+            --white:  #F4F8FE;
+            --dark:   #1C1829;
+            --mid:    #4A5268;
+            --soft:   #64708C;
+            --grad-main: linear-gradient(135deg, #2E67C8, #4A89EB);
         }
 
         html { scroll-behavior: smooth; }
 
         body {
             font-family: 'DM Sans', sans-serif;
-            background: var(--white);
+            background: #F4F8FE;
             color: var(--dark);
             overflow: hidden;
             height: 100vh;
-            cursor: none;
         }
 
-        /* ── CUSTOM CURSOR ── */
-        .cursor {
-            position: fixed;
-            width: 10px; height: 10px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #A78BEF, #F0A8C8);
-            pointer-events: none;
-            z-index: 9999;
-            transform: translate(-50%, -50%);
-            mix-blend-mode: multiply;
-            transition: transform 0.1s;
-        }
-        .cursor-ring {
-            position: fixed;
-            width: 32px; height: 32px;
-            border-radius: 50%;
-            border: 1.5px solid rgba(167,139,239,0.45);
-            pointer-events: none;
-            z-index: 9998;
-            transform: translate(-50%, -50%);
-            transition: left 0.13s ease, top 0.13s ease,
-                        width 0.2s, height 0.2s, border-color 0.2s;
-        }
-
-        /* ── BACKGROUND ── */
+        /* ── BACKGROUND (Matches Kap Studio Landing Paper + Cobalt Dot Grid!) ── */
         .bg-wrap {
             position: fixed;
             inset: 0;
             overflow: hidden;
             z-index: 0;
+            background-color: #F4F8FE;
+            background-image:
+                radial-gradient(rgba(46, 103, 200, 0.085) 1px, transparent 1px),
+                radial-gradient(ellipse 64% 54% at 14% 18%, rgba(46, 103, 200, 0.14), transparent 62%),
+                radial-gradient(ellipse 56% 50% at 88% 82%, rgba(255, 229, 102, 0.20), transparent 60%),
+                linear-gradient(180deg, #F4F8FE 0%, #E9F1FC 100%);
+            background-size: 20px 20px, 100% 100%, 100% 100%, 100% 100%;
         }
 
-        /* Soft noise texture overlay */
+        /* Soft paper grain overlay */
         .bg-wrap::before {
             content: '';
             position: absolute;
             inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
             pointer-events: none;
             z-index: 2;
-        }
-
-        .blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.55;
-            animation: blobDrift 14s ease-in-out infinite;
-        }
-        .blob-1 {
-            width: 560px; height: 560px;
-            background: var(--purple);
-            top: -180px; left: -140px;
-            animation-delay: 0s;
-        }
-        .blob-2 {
-            width: 420px; height: 420px;
-            background: var(--pink);
-            bottom: -100px; right: -80px;
-            animation-delay: -5s;
-        }
-        .blob-3 {
-            width: 320px; height: 320px;
-            background: var(--blue);
-            top: 40%; left: 55%;
-            animation-delay: -9s;
-        }
-        .blob-4 {
-            width: 260px; height: 260px;
-            background: var(--orange);
-            top: 20%; right: 20%;
-            animation-delay: -3s;
-        }
-
-        @keyframes blobDrift {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            33%       { transform: translate(30px, -20px) scale(1.06); }
-            66%       { transform: translate(-20px, 25px) scale(0.94); }
         }
 
         /* ── LAYOUT ── */
@@ -134,41 +89,24 @@
         }
 
         .brand-logo {
-            font-family: 'Syne', sans-serif;
-            font-weight: 800;
-            font-size: 22px;
-            letter-spacing: -1px;
-            color: var(--dark);
-            text-decoration: none;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 4px;
+            text-decoration: none;
+            width: fit-content;
+            transition: opacity 0.2s ease, transform 0.2s ease;
         }
-        .brand-logo-grad {
-            background: var(--grad-main);
-            background-size: 200% 200%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradShift 5s ease infinite;
+        .brand-logo:hover {
+            opacity: 0.82;
+            transform: translateY(-1px);
         }
-        @keyframes gradShift {
-            0%,100% { background-position: 0% 50%; }
-            50%      { background-position: 100% 50%; }
-        }
-        .brand-dot {
-            width: 6px; height: 6px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #A78BEF, #F0A8C8);
-            animation: dotPulse 2.5s ease-in-out infinite;
-            flex-shrink: 0;
-        }
-        @keyframes dotPulse {
-            0%,100% { transform: scale(1); opacity: 1; }
-            50%      { transform: scale(1.7); opacity: 0.6; }
+        .brand-logo-img {
+            height: 36px;
+            width: auto;
+            display: block;
+            filter: brightness(0);
         }
 
-        /* Left decorative content */
+        /* Left content */
         .left-content {
             flex: 1;
             display: flex;
@@ -178,75 +116,58 @@
         }
 
         .admin-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
             font-family: 'DM Sans', sans-serif;
             font-size: 11px;
             font-weight: 600;
-            letter-spacing: 2px;
+            letter-spacing: 0.22em;
             text-transform: uppercase;
-            color: var(--soft);
-            margin-bottom: 28px;
-        }
-        .eyebrow-line {
-            width: 28px; height: 1px;
-            background: linear-gradient(90deg, #A78BEF, transparent);
+            color: #2E67C8;
+            margin-bottom: 20px;
         }
 
         .left-headline {
             font-family: 'Syne', sans-serif;
             font-weight: 800;
-            font-size: clamp(40px, 5vw, 64px);
-            line-height: 1.05;
-            letter-spacing: -2.5px;
+            font-size: clamp(38px, 4.6vw, 58px);
+            line-height: 1.04;
+            letter-spacing: -2px;
             color: var(--dark);
             margin-bottom: 20px;
         }
         .left-headline em {
             font-style: italic;
-            background: var(--grad-main);
-            background-size: 200%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradShift 5s ease infinite;
+            color: #2E67C8;
         }
 
         .left-sub {
             font-size: 15px;
             color: var(--soft);
             line-height: 1.65;
-            max-width: 340px;
-            margin-bottom: 44px;
+            max-width: 360px;
+            margin-bottom: 36px;
         }
 
-        /* Floating category pills */
+        /* Subtle static category tags */
         .category-pills {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
         }
         .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             font-size: 12px;
             font-weight: 500;
             color: var(--mid);
-            padding: 7px 16px;
-            border-radius: 100px;
-            border: 1px solid rgba(167,139,239,0.2);
-            background: rgba(255,255,255,0.6);
-            backdrop-filter: blur(8px);
-            animation: pillFloat 6s ease-in-out infinite;
-            transition: transform 0.2s, border-color 0.2s;
+            padding: 6px 13px;
+            border-radius: 10px;
+            border: 1px solid rgba(46, 103, 200, 0.14);
+            background: rgba(255, 255, 255, 0.78);
+            box-shadow: 0 2px 6px rgba(28, 24, 41, 0.03);
         }
-        .pill:nth-child(1) { animation-delay: 0s; }
-        .pill:nth-child(2) { animation-delay: -1.2s; }
-        .pill:nth-child(3) { animation-delay: -2.4s; }
-        .pill:nth-child(4) { animation-delay: -3.6s; }
-        .pill:nth-child(5) { animation-delay: -4.8s; }
-        @keyframes pillFloat {
-            0%,100% { transform: translateY(0); }
-            50%      { transform: translateY(-4px); }
+        .pill svg {
+            color: #2E67C8;
         }
 
         .left-footer {
@@ -266,17 +187,14 @@
         .login-card {
             width: 100%;
             max-width: 420px;
-            background: rgba(255, 255, 255, 0.72);
-            backdrop-filter: blur(32px);
-            -webkit-backdrop-filter: blur(32px);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            border-radius: 28px;
-            padding: 48px 44px;
+            background: #FFFFFF;
+            border: 1px solid rgba(26, 21, 40, 0.08);
+            border-radius: 20px;
+            padding: 44px 40px;
             box-shadow:
-                0 8px 40px rgba(167, 139, 239, 0.12),
-                0 2px 8px rgba(167, 139, 239, 0.06),
-                inset 0 1px 0 rgba(255,255,255,0.9);
-            animation: cardIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+                0 12px 36px rgba(26, 21, 40, 0.06),
+                0 1px 3px rgba(26, 21, 40, 0.03);
+            animation: cardIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
 
         @keyframes cardIn {
@@ -291,8 +209,9 @@
         .card-icon {
             width: 52px; height: 52px;
             border-radius: 16px;
-            background: linear-gradient(135deg, rgba(167,139,239,0.15), rgba(240,168,200,0.15));
-            border: 1px solid rgba(167,139,239,0.2);
+            background: linear-gradient(135deg, rgba(46, 103, 200, 0.11), rgba(255, 229, 102, 0.20));
+            border: 1px solid rgba(46, 103, 200, 0.18);
+            color: #2E67C8;
             display: flex; align-items: center; justify-content: center;
             font-size: 22px;
             margin-bottom: 20px;
@@ -348,25 +267,26 @@
             font-family: 'DM Sans', sans-serif;
             font-size: 14px;
             color: var(--dark);
-            background: rgba(255, 255, 255, 0.7);
-            border: 1.5px solid rgba(167, 139, 239, 0.15);
+            background: rgba(244, 248, 254, 0.55);
+            border: 1.5px solid rgba(46, 103, 200, 0.16);
             border-radius: 14px;
             outline: none;
             transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
             -webkit-appearance: none;
         }
 
-        .form-input::placeholder { color: rgba(138,127,168,0.5); }
+        .form-input::placeholder { color: rgba(100, 112, 140, 0.55); }
 
         .form-input:focus {
-            border-color: rgba(167, 139, 239, 0.5);
-            background: rgba(255, 255, 255, 0.95);
-            box-shadow: 0 0 0 4px rgba(167, 139, 239, 0.08);
+            border-color: #2E67C8;
+            background: #FFFFFF;
+            box-shadow: 0 0 0 4px rgba(46, 103, 200, 0.10);
         }
 
         .form-input:focus + .input-icon,
         .input-wrap:focus-within .input-icon {
-            opacity: 0.7;
+            opacity: 0.9;
+            color: #2E67C8;
         }
 
         /* Toggle password */
@@ -443,8 +363,8 @@
         .custom-check {
             width: 18px; height: 18px;
             border-radius: 6px;
-            border: 1.5px solid rgba(167,139,239,0.3);
-            background: rgba(255,255,255,0.7);
+            border: 1.5px solid rgba(46, 103, 200, 0.28);
+            background: rgba(255,255,255,0.85);
             display: flex; align-items: center; justify-content: center;
             flex-shrink: 0;
             transition: border-color 0.2s, background 0.2s;
@@ -459,7 +379,7 @@
         }
         #remember { display: none; }
         #remember:checked ~ .remember-wrap .custom-check {
-            background: linear-gradient(135deg, #A78BEF, #F0A8C8);
+            background: linear-gradient(135deg, #2E67C8, #4A89EB);
             border-color: transparent;
         }
         #remember:checked ~ .remember-wrap .custom-check::after { opacity: 1; }
@@ -471,7 +391,7 @@
 
         .forgot-link {
             font-size: 13px;
-            color: #A78BEF;
+            color: #2E67C8;
             text-decoration: none;
             font-weight: 500;
             transition: opacity 0.2s;
@@ -481,39 +401,23 @@
         /* Submit button */
         .btn-login {
             width: 100%;
-            padding: 15px;
-            border-radius: 14px;
+            padding: 14px;
+            border-radius: 12px;
             border: none;
             cursor: pointer;
             font-family: 'Syne', sans-serif;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 700;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.2px;
             color: white;
             background: var(--dark);
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .btn-login::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: var(--grad-main);
-            background-size: 200%;
-            opacity: 0;
-            transition: opacity 0.35s;
-            animation: gradShift 4s ease infinite paused;
+            transition: background 0.2s, transform 0.18s, box-shadow 0.2s;
         }
 
         .btn-login:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 28px rgba(26,21,40,0.22);
-        }
-        .btn-login:hover::before {
-            opacity: 1;
-            animation-play-state: running;
+            background: #2E67C8;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(46, 103, 200, 0.28);
         }
 
         .btn-login:active { transform: translateY(0); }
@@ -556,7 +460,7 @@
         .divider-line {
             flex: 1;
             height: 1px;
-            background: rgba(167,139,239,0.15);
+            background: rgba(46, 103, 200, 0.14);
         }
         .divider-text {
             font-size: 11px;
@@ -583,37 +487,78 @@
         .back-arrow { transition: transform 0.2s; }
         .back-link:hover .back-arrow { transform: translateX(-3px); }
 
-        /* ── FLOATING DECORATIVE SHAPES ── */
-        .deco-shape {
-            position: fixed;
-            pointer-events: none;
-            z-index: 0;
+        /* ── DARK MODE (Synced with Kap Studio localStorage.kap_theme) ── */
+        html.site-dark body {
+            background: #0E111E;
+            color: #F4F7FC;
         }
-        .deco-ring {
-            width: 280px; height: 280px;
-            border-radius: 50%;
-            border: 1px dashed rgba(167,139,239,0.18);
-            top: -60px; right: -60px;
-            animation: spin 30s linear infinite;
+        html.site-dark .bg-wrap {
+            background-color: #0E111E;
+            background-image:
+                radial-gradient(rgba(148, 185, 255, 0.08) 1px, transparent 1px),
+                radial-gradient(ellipse 60% 50% at 14% 18%, rgba(46, 103, 200, 0.22), transparent 62%),
+                radial-gradient(ellipse 52% 48% at 88% 82%, rgba(255, 229, 102, 0.10), transparent 60%),
+                linear-gradient(180deg, #0E111E 0%, #121728 100%);
         }
-        .deco-ring-2 {
-            width: 180px; height: 180px;
-            border-radius: 50%;
-            border: 1px dashed rgba(240,168,200,0.18);
-            bottom: 60px; left: 80px;
-            animation: spin 20s linear infinite reverse;
+        html.site-dark .brand-logo-img { filter: none; }
+        html.site-dark .admin-eyebrow { color: #7CB4FF; }
+        html.site-dark .left-headline { color: #F4F7FC; }
+        html.site-dark .left-headline em { color: #FFE566; }
+        html.site-dark .left-sub,
+        html.site-dark .left-footer { color: #94A3B8; }
+        html.site-dark .pill {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.10);
+            color: #CBD5E1;
         }
-        .deco-dot-grid {
-            bottom: 40px; right: 48px;
-            display: grid;
-            grid-template-columns: repeat(5, 10px);
-            gap: 8px;
+        html.site-dark .pill svg { color: #7CB4FF; }
+        html.site-dark .login-card {
+            background: rgba(22, 27, 46, 0.88);
+            border-color: rgba(255, 255, 255, 0.10);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(18px);
         }
-        .deco-dot {
-            width: 3px; height: 3px;
-            border-radius: 50%;
-            background: rgba(167,139,239,0.25);
+        html.site-dark .card-icon {
+            background: linear-gradient(135deg, rgba(46, 103, 200, 0.22), rgba(255, 229, 102, 0.14));
+            border-color: rgba(124, 180, 255, 0.24);
+            color: #FFE566;
         }
+        html.site-dark .card-title { color: #F4F7FC; }
+        html.site-dark .card-sub,
+        html.site-dark .remember-label,
+        html.site-dark .back-link { color: #94A3B8; }
+        html.site-dark .back-link:hover { color: #F4F7FC; }
+        html.site-dark .form-label { color: #CBD5E1; }
+        html.site-dark .form-input {
+            background: rgba(14, 17, 30, 0.72);
+            border-color: rgba(255, 255, 255, 0.12);
+            color: #F4F7FC;
+        }
+        html.site-dark .form-input::placeholder { color: rgba(148, 163, 184, 0.5); }
+        html.site-dark .form-input:focus {
+            border-color: #7CB4FF;
+            background: rgba(14, 17, 30, 0.92);
+            box-shadow: 0 0 0 4px rgba(124, 180, 255, 0.14);
+        }
+        html.site-dark .input-icon,
+        html.site-dark .toggle-pw { color: #94A3B8; }
+        html.site-dark .custom-check {
+            background: rgba(14, 17, 30, 0.7);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        html.site-dark .btn-login {
+            background: #FFE566;
+            color: #121524;
+        }
+        html.site-dark .btn-login:hover {
+            background: #FFF099;
+            box-shadow: 0 10px 24px rgba(255, 229, 102, 0.26);
+        }
+        html.site-dark .btn-spinner {
+            border-color: rgba(18, 21, 36, 0.25);
+            border-top-color: #121524;
+        }
+        html.site-dark .divider-line { background: rgba(255, 255, 255, 0.10); }
 
         /* ── RESPONSIVE ── */
         @media (max-width: 820px) {
@@ -626,59 +571,37 @@
 </head>
 <body>
 
-    <!-- Custom cursor -->
-    <div class="cursor"  id="cur"></div>
-    <div class="cursor-ring" id="curRing"></div>
-
-    <!-- Background blobs -->
-    <div class="bg-wrap">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-        <div class="blob blob-4"></div>
-    </div>
-
-    <!-- Decorative shapes -->
-    <div class="deco-shape deco-ring"></div>
-    <div class="deco-shape deco-ring-2"></div>
-    <div class="deco-shape deco-dot-grid">
-        @for ($i = 0; $i < 25; $i++)
-            <div class="deco-dot"></div>
-        @endfor
-    </div>
+    <!-- Background -->
+    <div class="bg-wrap"></div>
 
     <!-- Page layout -->
     <div class="page">
 
         <!-- ── LEFT PANEL ── -->
         <div class="left-panel">
-            <a href="{{ route('landing.index') }}" class="brand-logo">
-                <span class="brand-logo-grad">crea</span>tive
-                <span class="brand-dot"></span>
+            <a href="{{ route('landing.index') }}" class="brand-logo" aria-label="Kap. Home">
+                <img src="{{ asset('images/kap-logo.png') }}" alt="Kap." class="brand-logo-img">
             </a>
 
             <div class="left-content">
-                <div class="admin-eyebrow">
-                    <span class="eyebrow-line"></span>
-                    Admin Area
-                </div>
+                <div class="admin-eyebrow">Admin Workspace</div>
                 <h1 class="left-headline">
-                    Your<br>creative<br><em>command</em><br>center.
+                    Manage your<br>creative <em>studio</em><br>in one place.
                 </h1>
                 <p class="left-sub">
                     Manage your portfolio, add new work, and keep your creative story updated — all from one place.
                 </p>
                 <div class="category-pills">
-                    <span class="pill">🎨 Graphic Design</span>
-                    <span class="pill">🎬 Video Editing</span>
-                    <span class="pill">✨ Motion Graphic</span>
-                    <span class="pill">🖥 UI/UX</span>
-                    <span class="pill">💻 Web Dev</span>
+                    <span class="pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.43-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></svg> Graphic Design</span>
+                    <span class="pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg> Video Editing</span>
+                    <span class="pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg> Motion Graphic</span>
+                    <span class="pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> UI/UX</span>
+                    <span class="pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Web Dev</span>
                 </div>
             </div>
 
             <div class="left-footer">
-                &copy; {{ date('Y') }} Creative Portfolio. All rights reserved.
+                &copy; {{ date('Y') }} Kap. All rights reserved.
             </div>
         </div>
 
@@ -687,7 +610,7 @@
             <div class="login-card">
 
                 <div class="card-header">
-                    <div class="card-icon">🔐</div>
+                    <div class="card-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
                     <h2 class="card-title">Welcome back</h2>
                     <p class="card-sub">Sign in to manage your portfolio</p>
                 </div>
@@ -695,13 +618,13 @@
                 {{-- Laravel validation error --}}
                 @if ($errors->any())
                     <div class="alert error">
-                        ⚠ {{ $errors->first() }}
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> {{ $errors->first() }}
                     </div>
                 @endif
 
                 @if (session('error'))
                     <div class="alert error">
-                        ⚠ {{ session('error') }}
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> {{ session('error') }}
                     </div>
                 @endif
 
@@ -722,10 +645,10 @@
                                 autocomplete="email"
                                 required
                             >
-                            <span class="input-icon">✉</span>
+                            <span class="input-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
                         </div>
                         <div class="form-error {{ $errors->has('email') ? 'show' : '' }}">
-                            ⚠ {{ $errors->first('email') }}
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> {{ $errors->first('email') }}
                         </div>
                     </div>
 
@@ -742,17 +665,17 @@
                                 autocomplete="current-password"
                                 required
                             >
-                            <span class="input-icon">🔑</span>
+                            <span class="input-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
                             <button type="button" class="toggle-pw" id="togglePw" aria-label="Toggle password visibility">
-                                👁
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                             </button>
                         </div>
                         <div class="form-error {{ $errors->has('password') ? 'show' : '' }}">
-                            ⚠ {{ $errors->first('password') }}
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> {{ $errors->first('password') }}
                         </div>
                     </div>
 
-                    <!-- Remember + Forgot -->
+                    <!-- Remember -->
                     <div class="form-row">
                         <div style="display:flex; align-items:center; gap:8px;">
                             <input type="checkbox" id="remember" name="remember">
@@ -761,7 +684,6 @@
                                 <span class="remember-label">Remember me</span>
                             </label>
                         </div>
-                        <a href="#" class="forgot-link">Forgot password?</a>
                     </div>
 
                     <!-- Submit -->
@@ -791,47 +713,15 @@
 
     <script>
     (function () {
-        // ── Custom cursor ──
-        const cur     = document.getElementById('cur');
-        const curRing = document.getElementById('curRing');
-        let   mx = 0, my = 0, rx = 0, ry = 0;
-
-        document.addEventListener('mousemove', e => {
-            mx = e.clientX; my = e.clientY;
-            cur.style.left = mx + 'px';
-            cur.style.top  = my + 'px';
-        });
-
-        (function animRing() {
-            rx += (mx - rx) * 0.13;
-            ry += (my - ry) * 0.13;
-            curRing.style.left = rx + 'px';
-            curRing.style.top  = ry + 'px';
-            requestAnimationFrame(animRing);
-        })();
-
-        document.querySelectorAll('a, button, input, label').forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                curRing.style.width  = '48px';
-                curRing.style.height = '48px';
-                curRing.style.borderColor = 'rgba(167,139,239,0.6)';
-                cur.style.transform = 'translate(-50%,-50%) scale(1.5)';
-            });
-            el.addEventListener('mouseleave', () => {
-                curRing.style.width  = '32px';
-                curRing.style.height = '32px';
-                curRing.style.borderColor = 'rgba(167,139,239,0.45)';
-                cur.style.transform = 'translate(-50%,-50%) scale(1)';
-            });
-        });
-
         // ── Toggle password ──
         const pwInput  = document.getElementById('password');
         const togglePw = document.getElementById('togglePw');
+        const eyeSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+        const eyeOffSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
         togglePw.addEventListener('click', () => {
             const isText = pwInput.type === 'text';
             pwInput.type = isText ? 'password' : 'text';
-            togglePw.textContent = isText ? '👁' : '🙈';
+            togglePw.innerHTML = isText ? eyeSvg : eyeOffSvg;
         });
 
         // ── Form loading state ──
@@ -839,12 +729,6 @@
             const btn = document.getElementById('loginBtn');
             btn.classList.add('loading');
             setTimeout(() => { btn.disabled = true; }, 150);
-        });
-
-        // ── Remember checkbox fix (custom style) ──
-        const remCheck = document.getElementById('remember');
-        remCheck.addEventListener('change', () => {
-            // CSS :checked handles the visual, this is just insurance
         });
     })();
     </script>

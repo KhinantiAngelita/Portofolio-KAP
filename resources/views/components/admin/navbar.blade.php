@@ -5,20 +5,20 @@
 .admin-topbar {
     position: sticky;
     top: 0;
-    height: 64px;
-    background: rgba(254,252,255,0.88);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(167,139,239,0.1);
+    height: 62px;
+    background: rgba(244, 248, 254, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(28, 24, 41, 0.08);
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 32px;
     z-index: 100;
-    transition: box-shadow 0.3s;
+    transition: box-shadow 0.25s ease;
 }
 .admin-topbar.scrolled {
-    box-shadow: 0 4px 32px rgba(167,139,239,0.08);
+    box-shadow: 0 4px 20px rgba(26, 21, 40, 0.05);
 }
 
 /* ── LEFT: breadcrumb + mobile toggle ── */
@@ -75,22 +75,22 @@
 }
 .topbar-search-input {
     width: 100%;
-    height: 38px;
-    padding: 0 16px 0 40px;
+    height: 36px;
+    padding: 0 14px 0 36px;
     font-family: 'DM Sans', sans-serif;
     font-size: 13px;
-    background: rgba(167,139,239,0.06);
-    border: 1.5px solid rgba(167,139,239,0.12);
-    border-radius: 100px;
+    background: #FFFFFF;
+    border: 1px solid rgba(26, 21, 40, 0.09);
+    border-radius: 10px;
     outline: none;
     color: #1A1528;
-    transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
-.topbar-search-input::placeholder { color: rgba(138,127,168,0.5); }
+.topbar-search-input::placeholder { color: rgba(138,127,168,0.65); }
 .topbar-search-input:focus {
-    background: rgba(255,255,255,0.95);
-    border-color: rgba(167,139,239,0.4);
-    box-shadow: 0 0 0 4px rgba(167,139,239,0.07);
+    background: #FFFFFF;
+    border-color: #2E67C8;
+    box-shadow: 0 0 0 3px rgba(46, 103, 200, 0.14);
 }
 .topbar-search-icon {
     position: absolute;
@@ -163,34 +163,24 @@
 .topbar-add-btn {
     display: flex;
     align-items: center;
-    gap: 7px;
-    padding: 9px 18px;
-    border-radius: 100px;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 10px;
     border: none;
     cursor: pointer;
     font-family: 'Syne', sans-serif;
     font-size: 12px;
     font-weight: 700;
     color: white;
-    background: #0F0C1A;
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.2s, box-shadow 0.2s;
+    background: #1A1528;
+    transition: background 0.2s, transform 0.18s, box-shadow 0.2s;
     text-decoration: none;
 }
-.topbar-add-btn::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(167,139,239,0.6), rgba(240,168,200,0.6));
-    opacity: 0;
-    transition: opacity 0.3s;
-}
 .topbar-add-btn:hover {
+    background: #2E2646;
     transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(15,12,26,0.2);
+    box-shadow: 0 4px 12px rgba(26,21,40,0.16);
 }
-.topbar-add-btn:hover::before { opacity: 1; }
 .topbar-add-btn span { position: relative; z-index: 1; }
 
 /* Avatar dropdown */
@@ -198,18 +188,21 @@
     position: relative;
 }
 .topbar-avatar {
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #9B7FE8, #EE9BC3);
-    border: 2px solid rgba(167,139,239,0.25);
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: #1A1528;
+    border: 1px solid rgba(155,127,232,0.28);
     display: flex; align-items: center; justify-content: center;
-    font-size: 14px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: #FFFFFF;
     cursor: pointer;
-    transition: border-color 0.2s, transform 0.2s;
+    transition: border-color 0.2s, background 0.2s;
 }
 .topbar-avatar:hover {
-    border-color: rgba(167,139,239,0.6);
-    transform: scale(1.05);
+    background: #2E2646;
+    border-color: rgba(155,127,232,0.55);
 }
 
 /* Dropdown */
@@ -319,63 +312,68 @@
     </div>
 
     {{-- Center search --}}
-    <div class="topbar-search">
-        <span class="topbar-search-icon">⌕</span>
+    <form class="topbar-search" method="GET" action="{{ route('admin.portfolio.index') }}">
+        <span class="topbar-search-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
         <input
             type="search"
+            name="search"
+            value="{{ request('search') }}"
             class="topbar-search-input"
             placeholder="Search portfolio, categories…"
             aria-label="Search"
         >
         <span class="topbar-search-kbd">⌘K</span>
-    </div>
+    </form>
 
     {{-- Right --}}
     <div class="topbar-right">
 
         {{-- Notifications --}}
-        <button class="topbar-icon-btn" title="Notifications" aria-label="Notifications">
-            🔔
-            <span class="notif-badge"></span>
-        </button>
+        @php $navUnreadCount = \App\Models\ContactMessage::unread()->count(); @endphp
+        <a href="{{ route('admin.messages.index', ['status' => 'unread']) }}" class="topbar-icon-btn" title="{{ $navUnreadCount > 0 ? $navUnreadCount . ' unread messages' : 'Messages' }}" aria-label="Notifications">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            @if($navUnreadCount > 0)
+                <span class="notif-badge"></span>
+            @endif
+        </a>
 
         {{-- Preview site --}}
-        <a href="{{ route('landing.index') }}" target="_blank" class="topbar-icon-btn" title="Preview public site">
-            ↗
+        <a href="{{ route('landing.index') }}" target="_blank" class="topbar-icon-btn" title="Preview public site" aria-label="Preview public site">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
         </a>
 
         <div class="topbar-divider"></div>
 
         {{-- Quick add --}}
-        <a href="#" class="topbar-add-btn">
-            <span>+</span>
+        <a href="{{ route('admin.portfolio.create') }}" class="topbar-add-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             <span class="add-label">New Work</span>
         </a>
 
         {{-- Avatar --}}
         <div class="topbar-avatar-wrap">
-            <div class="topbar-avatar" id="avatarBtn" onclick="toggleAvatarDropdown()" aria-haspopup="true" aria-expanded="false">
-                ✦
+            <div class="topbar-avatar" id="avatarBtn" onclick="toggleAvatarDropdown()" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             </div>
             <div class="avatar-dropdown" id="avatarDropdown" role="menu">
                 <div class="dd-header">
                     <div class="dd-name">{{ Auth::user()->name ?? 'Admin' }}</div>
                     <div class="dd-email">{{ Auth::user()->email ?? '' }}</div>
                 </div>
-                <a href="#" class="dd-item">
-                    <span class="dd-item-icon">◉</span> Profile
+                <a href="{{ route('admin.settings') }}" class="dd-item">
+                    <span class="dd-item-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> Profile
                 </a>
-                <a href="#" class="dd-item">
-                    <span class="dd-item-icon">⚙</span> Settings
+                <a href="{{ route('admin.settings') }}" class="dd-item">
+                    <span class="dd-item-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> Settings
                 </a>
                 <a href="{{ route('landing.index') }}" target="_blank" class="dd-item">
-                    <span class="dd-item-icon">↗</span> View Site
+                    <span class="dd-item-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span> View Site
                 </a>
                 <div class="dd-divider"></div>
                 <form method="POST" action="{{ route('admin.logout') }}" style="margin:0;">
                     @csrf
                     <button type="submit" class="dd-item danger">
-                        <span class="dd-item-icon">⏻</span> Logout
+                        <span class="dd-item-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span> Logout
                     </button>
                 </form>
             </div>
