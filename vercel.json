@@ -1,6 +1,7 @@
 {
   "version": 2,
   "framework": null,
+  "outputDirectory": "public",
   "functions": {
     "api/index.php": {
       "runtime": "vercel-php@0.7.4",
@@ -9,12 +10,12 @@
   },
   "routes": [
     {
-      "src": "/(images|fonts|build|css|js|favicon\\.ico|robots\\.txt)/(.*)",
-      "dest": "/public/$1/$2"
+      "src": "/(images|fonts|build|css|js)/(.*)",
+      "dest": "/$1/$2"
     },
     {
       "src": "/(favicon\\.ico|robots\\.txt)",
-      "dest": "/public/$1"
+      "dest": "/$1"
     },
     {
       "src": "/(.*)",
