@@ -307,14 +307,21 @@
                         @foreach($pinSlots as $idx => $slot)
                             @php
                                 $selectedId  = (string) old($slot['key'], $settings[$slot['key']] ?? '');
-                                $activeWork  = ($selectedId !== '' && $portfoliosById->has((int)$selectedId))
+                                $isCustom    = $selectedId !== '' && $portfoliosById->has((int)$selectedId);
+                                $activeWork  = $isCustom
                                     ? $portfoliosById->get((int)$selectedId)
                                     : ($autoPool[$idx] ?? null);
                                 $previewUrl  = ($activeWork && $activeWork->thumbnail_url)
                                     ? Storage::disk('public')->url($activeWork->thumbnail_url)
                                     : '';
+                                $autoUrl     = (isset($autoPool[$idx]) && $autoPool[$idx]->thumbnail_url)
+                                    ? Storage::disk('public')->url($autoPool[$idx]->thumbnail_url)
+                                    : '';
+                                $activeTitle = $isCustom
+                                    ? Str::limit($activeWork->title, 28)
+                                    : 'Auto (Default #' . $slot['num'] . ')';
                             @endphp
-                            <div style="border:1px solid #E4E7EC;border-radius:10px;padding:14px;background:#FAFAFB;display:flex;flex-direction:column;gap:10px;">
+                            <div class="hero-pin-card" style="border:1px solid #E4E7EC;border-radius:10px;padding:14px;background:#FAFAFB;display:flex;flex-direction:column;gap:10px;">
                                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
                                     <span style="font-size:12.5px;font-weight:700;color:var(--ink);">{{ $slot['label'] }}</span>
                                     <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--soft);">
@@ -323,7 +330,17 @@
                                     </span>
                                 </div>
 
-                                <div id="heroPinPrev{{ $slot['num'] }}" style="width:100%;aspect-ratio:4/5;border-radius:8px;overflow:hidden;border:1px solid #E4E7EC;background:#EEF0F3;display:flex;align-items:center;justify-content:center;">
+                                <input type="hidden"
+                                       name="{{ $slot['key'] }}"
+                                       id="heroPinInput{{ $slot['num'] }}"
+                                       value="{{ $isCustom ? $selectedId : '' }}"
+                                       data-auto-url="{{ $autoUrl }}"
+                                       data-slot-label="{{ $slot['label'] }}">
+
+                                <div id="heroPinPrev{{ $slot['num'] }}"
+                                     onclick="openHeroPinPicker({{ $slot['num'] }})"
+                                     title="Click to choose artwork"
+                                     style="width:100%;aspect-ratio:4/5;border-radius:8px;overflow:hidden;border:1px solid #E4E7EC;background:#EEF0F3;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;">
                                     @if($previewUrl)
                                         <img src="{{ $previewUrl }}" alt="{{ $slot['label'] }}" style="width:100%;height:100%;object-fit:cover;display:block;">
                                     @else
@@ -331,18 +348,23 @@
                                     @endif
                                 </div>
 
-                                <select name="{{ $slot['key'] }}" class="form-select" style="font-size:12.5px;padding:8px 10px;" onchange="updateHeroPinPreview({{ $slot['num'] }}, this)">
-                                    <option value="" data-img="{{ isset($autoPool[$idx]) && $autoPool[$idx]->thumbnail_url ? Storage::disk('public')->url($autoPool[$idx]->thumbnail_url) : '' }}">
-                                        Auto (Default #{{ $slot['num'] }})
-                                    </option>
-                                    @foreach($portfolios ?? [] as $p)
-                                        <option value="{{ $p->id }}"
-                                                data-img="{{ Storage::disk('public')->url($p->thumbnail_url) }}"
-                                                {{ $selectedId === (string)$p->id ? 'selected' : '' }}>
-                                            {{ Str::limit($p->title, 34) }} ({{ $p->year }})
-                                        </option>
-                                    @endforeach
-                                </select>
+                                <div id="heroPinTitle{{ $slot['num'] }}" style="font-size:12px;font-weight:600;color:var(--mid);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                                    {{ $activeTitle }}
+                                </div>
+
+                                <div style="display:flex;gap:6px;">
+                                    <button type="button"
+                                            onclick="openHeroPinPicker({{ $slot['num'] }})"
+                                            style="flex:1;padding:7px 10px;border-radius:8px;border:1px solid #D4D8E1;background:#FFFFFF;color:#18181B;font-size:12px;font-weight:600;cursor:pointer;">
+                                        Choose Photo
+                                    </button>
+                                    <button type="button"
+                                            onclick="selectHeroPinPhoto('', '', 'Auto (Default #{{ $slot['num'] }})', {{ $slot['num'] }})"
+                                            title="Reset to Auto"
+                                            style="padding:7px 10px;border-radius:8px;border:1px solid #E4E7EC;background:transparent;color:var(--soft);font-size:12px;font-weight:600;cursor:pointer;">
+                                        Auto
+                                    </button>
+                                </div>
                             </div>
                         @endforeach
                     </div>
@@ -608,17 +630,95 @@ function updateCount(inputId, countId, max) {
     el.textContent = len + ' / ' + max;
     el.style.color = len > max * 0.9 ? '#E0A040' : 'var(--soft)';
 }
-function updateHeroPinPreview(slotNum, selectEl) {
-    const opt = selectEl.options[selectEl.selectedIndex];
-    const url = opt ? opt.getAttribute('data-img') : '';
-    const box = document.getElementById('heroPinPrev' + slotNum);
-    if (!box) return;
-    if (url) {
-        box.innerHTML = `<img src="${url}" alt="Hero Slot ${slotNum}" style="width:100%;height:100%;object-fit:cover;display:block;">`;
-    } else {
-        box.innerHTML = '<span style="font-size:11.5px;color:var(--soft);">No image</span>';
-    }
+</script>
+
+{{-- Visual Photo Picker Modal for Hero Studio Pegboard Pins --}}
+<div id="heroPinModal" onclick="if(event.target===this) closeHeroPinPicker()" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,17,26,0.62);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:24px;">
+    <div style="width:100%;max-width:860px;max-height:85vh;background:#FFFFFF;border:1px solid #E4E7EC;border-radius:12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.22);">
+        <div style="padding:16px 20px;border-bottom:1px solid #E4E7EC;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+                <div id="heroPinModalTitle" style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:#18181B;">Choose Artwork</div>
+                <div style="font-size:12px;color:#71717A;margin-top:2px;">Click any artwork thumbnail below to pin it on the 3D Hero pegboard.</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <input type="text" id="heroPinSearch" placeholder="Filter by title…" oninput="filterHeroPinGrid(this.value)" style="padding:7px 12px;border-radius:8px;border:1px solid #E4E7EC;font-size:12.5px;width:190px;outline:none;">
+                <button type="button" onclick="closeHeroPinPicker()" style="width:32px;height:32px;border-radius:8px;border:1px solid #E4E7EC;background:#FAFAFB;color:#18181B;font-size:15px;cursor:pointer;">✕</button>
+            </div>
+        </div>
+        <div id="heroPinGrid" style="padding:16px 20px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:12px;">
+            @foreach($portfolios ?? [] as $p)
+                @php $pUrl = Storage::disk('public')->url($p->thumbnail_url); @endphp
+                <button type="button"
+                        class="hero-pin-option"
+                        data-id="{{ $p->id }}"
+                        data-title="{{ strtolower($p->title) }}"
+                        onclick="selectHeroPinPhoto('{{ $p->id }}', '{{ $pUrl }}', '{{ addslashes(Str::limit($p->title, 28)) }}')"
+                        style="text-align:left;padding:6px;border-radius:9px;border:1.5px solid #E4E7EC;background:#FFFFFF;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:border-color 0.14s;">
+                    <div style="width:100%;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#F4F4F5;">
+                        <img src="{{ $pUrl }}" alt="{{ $p->title }}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;">
+                    </div>
+                    <div style="font-size:11.5px;font-weight:600;color:#18181B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px;">
+                        {{ Str::limit($p->title, 22) }}
+                    </div>
+                </button>
+            @endforeach
+        </div>
+    </div>
+</div>
+
+<script>
+let activeHeroPinSlot = 1;
+
+function openHeroPinPicker(slotNum) {
+    activeHeroPinSlot = slotNum;
+    const inp = document.getElementById('heroPinInput' + slotNum);
+    const currentId = inp ? inp.value : '';
+    const slotLabel = inp ? (inp.getAttribute('data-slot-label') || ('Slot ' + slotNum)) : ('Slot ' + slotNum);
+    const titleEl = document.getElementById('heroPinModalTitle');
+    if (titleEl) titleEl.textContent = 'Choose Photo — ' + slotLabel;
+    const searchEl = document.getElementById('heroPinSearch');
+    if (searchEl) { searchEl.value = ''; filterHeroPinGrid(''); }
+    document.querySelectorAll('#heroPinGrid .hero-pin-option').forEach(btn => {
+        const isSel = currentId !== '' && btn.getAttribute('data-id') === currentId;
+        btn.style.borderColor = isSel ? '#2E67C8' : '#E4E7EC';
+        btn.style.boxShadow   = isSel ? '0 0 0 2px rgba(46,103,200,0.22)' : 'none';
+    });
+    const modal = document.getElementById('heroPinModal');
+    if (modal) modal.style.display = 'flex';
 }
+
+function closeHeroPinPicker() {
+    const modal = document.getElementById('heroPinModal');
+    if (modal) modal.style.display = 'none';
+}
+
+function filterHeroPinGrid(q) {
+    const needle = (q || '').trim().toLowerCase();
+    document.querySelectorAll('#heroPinGrid .hero-pin-option').forEach(btn => {
+        const hay = btn.getAttribute('data-title') || '';
+        btn.style.display = (!needle || hay.includes(needle)) ? 'flex' : 'none';
+    });
+}
+
+function selectHeroPinPhoto(id, url, label, explicitSlot) {
+    const slotNum = explicitSlot || activeHeroPinSlot;
+    const inp   = document.getElementById('heroPinInput' + slotNum);
+    const box   = document.getElementById('heroPinPrev' + slotNum);
+    const title = document.getElementById('heroPinTitle' + slotNum);
+    if (inp) inp.value = id;
+    const finalUrl = url || (inp ? inp.getAttribute('data-auto-url') : '');
+    if (box) {
+        box.innerHTML = finalUrl
+            ? `<img src="${finalUrl}" alt="Hero Slot ${slotNum}" style="width:100%;height:100%;object-fit:cover;display:block;">`
+            : '<span style="font-size:11.5px;color:var(--soft);">No image</span>';
+    }
+    if (title) title.textContent = label;
+    if (!explicitSlot) closeHeroPinPicker();
+}
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeHeroPinPicker();
+});
 </script>
 </body>
 </html>
