@@ -1943,12 +1943,6 @@
         paper.castShadow = true; paper.receiveShadow = true; cardG.add(paper);
 
         let artMat = fallbackArtMats[i];
-        if (ART_URLS[i]) {
-            const t = texLoader.load(ART_URLS[i]);
-            t.colorSpace = THREE.SRGBColorSpace;
-            t.anisotropy = maxPrintAniso;
-            artMat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.36, metalness: 0.02 });
-        }
         const img = new THREE.Mesh(new THREE.PlaneGeometry(0.98, 1.16), artMat);
         img.position.set(0, 0.045, 0.012); cardG.add(img);
 
@@ -1967,6 +1961,44 @@
         pinHead.rotation.x = Math.PI / 2;
         pinHead.position.set(0, 0.635, 0.024);
         pinHead.castShadow = true; cardG.add(pinHead);
+
+        // Adapt print frame, shadow, artwork, tape & pushpin dynamically to the project's natural aspect ratio
+        const maxArtW = 1.06, maxArtH = 1.24;
+        function applyPrintAspect(natW, natH) {
+            if (!natW || !natH) return;
+            const aspect = Math.max(0.56, Math.min(1.85, natW / natH));
+            let artW, artH;
+            if (aspect >= maxArtW / maxArtH) {
+                artW = maxArtW;
+                artH = artW / aspect;
+            } else {
+                artH = maxArtH;
+                artW = artH * aspect;
+            }
+            const padX = 0.085, padTop = 0.085, padBot = 0.145;
+            const pW = artW + padX * 2;
+            const pH = artH + padTop + padBot;
+            const imgOffsetY = (padBot - padTop) / 2;
+
+            paper.scale.set(pW / 1.16, pH / 1.42, 1);
+            shPlane.scale.set((pW + 0.20) / 1.36, (pH + 0.20) / 1.62, 1);
+            img.scale.set(artW / 0.98, artH / 1.16, 1);
+            img.position.set(0, imgOffsetY, 0.012);
+            tape.position.set(0, pH / 2 - 0.025, 0.016);
+            pinNeedle.position.set(0, pH / 2 - 0.065, 0.018);
+            pinHead.position.set(0, pH / 2 - 0.065, 0.024);
+        }
+
+        if (ART_URLS[i]) {
+            const t = texLoader.load(ART_URLS[i], (loadedTex) => {
+                if (loadedTex.image) {
+                    applyPrintAspect(loadedTex.image.naturalWidth || loadedTex.image.width, loadedTex.image.naturalHeight || loadedTex.image.height);
+                }
+            });
+            t.colorSpace = THREE.SRGBColorSpace;
+            t.anisotropy = maxPrintAniso;
+            img.material = new THREE.MeshStandardMaterial({ map: t, roughness: 0.36, metalness: 0.02 });
+        }
     });
     tagInteractive(pegGalleryGroup, 'pegboard', 'Click: Inspect Pinned Works');
 

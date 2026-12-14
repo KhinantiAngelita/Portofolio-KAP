@@ -340,9 +340,9 @@
                                 <div id="heroPinPrev{{ $slot['num'] }}"
                                      onclick="openHeroPinPicker({{ $slot['num'] }})"
                                      title="Click to choose artwork"
-                                     style="width:100%;aspect-ratio:4/5;border-radius:8px;overflow:hidden;border:1px solid #E4E7EC;background:#EEF0F3;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;">
+                                     style="width:100%;height:210px;border-radius:8px;overflow:hidden;border:1px solid #E4E7EC;background:#F1F3F5;padding:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;">
                                     @if($previewUrl)
-                                        <img src="{{ $previewUrl }}" alt="{{ $slot['label'] }}" style="width:100%;height:100%;object-fit:cover;display:block;">
+                                        <img src="{{ $previewUrl }}" alt="{{ $slot['label'] }}" style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:4px;display:block;">
                                     @else
                                         <span style="font-size:11.5px;color:var(--soft);">No image</span>
                                     @endif
@@ -654,8 +654,8 @@ function updateCount(inputId, countId, max) {
                         data-title="{{ strtolower($p->title) }}"
                         onclick="selectHeroPinPhoto('{{ $p->id }}', '{{ $pUrl }}', '{{ addslashes(Str::limit($p->title, 28)) }}')"
                         style="text-align:left;padding:6px;border-radius:9px;border:1.5px solid #E4E7EC;background:#FFFFFF;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:border-color 0.14s;">
-                    <div style="width:100%;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#F4F4F5;">
-                        <img src="{{ $pUrl }}" alt="{{ $p->title }}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;">
+                    <div style="width:100%;height:132px;border-radius:6px;overflow:hidden;background:#F4F4F5;padding:4px;display:flex;align-items:center;justify-content:center;">
+                        <img src="{{ $pUrl }}" alt="{{ $p->title }}" loading="lazy" decoding="async" style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:4px;display:block;">
                     </div>
                     <div style="font-size:11.5px;font-weight:600;color:#18181B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px;">
                         {{ Str::limit($p->title, 22) }}
@@ -709,7 +709,7 @@ function selectHeroPinPhoto(id, url, label, explicitSlot) {
     const finalUrl = url || (inp ? inp.getAttribute('data-auto-url') : '');
     if (box) {
         box.innerHTML = finalUrl
-            ? `<img src="${finalUrl}" alt="Hero Slot ${slotNum}" style="width:100%;height:100%;object-fit:cover;display:block;">`
+            ? `<img src="${finalUrl}" alt="Hero Slot ${slotNum}" style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:4px;display:block;">`
             : '<span style="font-size:11.5px;color:var(--soft);">No image</span>';
     }
     if (title) title.textContent = label;
