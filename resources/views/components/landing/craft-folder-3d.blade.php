@@ -2645,7 +2645,7 @@ document.addEventListener('DOMContentLoaded', function () {
         gSl.fillText('04', 770, 336);
 
         gSl.font = '700 40px "DM Sans", sans-serif';
-        gSl.fillText('K. Amgelita', 58, 468);
+        gSl.fillText('K. Angelita', 58, 468);
         gSl.fillText('FX3 · 35mm', 534, 468);
 
         gSl.font = '700 32px monospace';
