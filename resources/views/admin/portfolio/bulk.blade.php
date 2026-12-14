@@ -169,7 +169,7 @@
             <div class="page-header">
                 <div>
                     <div class="page-eyebrow">Portfolio · Fast Batch Mode</div>
-                    <h1 class="page-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Bulk Upload Works</h1>
+                    <h1 class="page-title">Bulk Upload Works</h1>
                     <p class="page-subtitle">Upload banyak karya sekaligus (cocok untuk Pinterest board Design Graphic) — judul terisi otomatis dari nama file.</p>
                 </div>
                 <a href="{{ route('admin.portfolio.index') }}" class="btn-outline">← Back to Portfolio</a>
@@ -271,7 +271,7 @@
                 <div style="display:flex;gap:10px;align-items:center;">
                     <button type="button" class="btn-outline" onclick="clearAll()">Clear All</button>
                     <button type="button" class="btn-primary" id="uploadBtn" onclick="startBulkUpload()">
-                        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Upload All Works</span>
+                        <span>Upload All Works</span>
                     </button>
                 </div>
             </div>

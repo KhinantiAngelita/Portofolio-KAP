@@ -51,7 +51,8 @@
         .stat-note  { font-size:12px; color:var(--soft); margin-top:6px; }
 
         /* ── MAIN 2-COL GRID ── */
-        .main-grid { display:grid; grid-template-columns:1fr 330px; gap:16px; margin-bottom:16px; align-items:start; }
+        .main-grid { display:grid; grid-template-columns:1fr 330px; gap:16px; margin-bottom:16px; align-items:stretch; }
+        .main-grid > .section-card { display:flex; flex-direction:column; height:100%; }
         .section-card { background:var(--surface); border-radius:10px; border:1px solid var(--border); overflow:hidden; }
         .section-head { padding:14px 20px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); }
         .section-title  { font-size:13.5px; font-weight:700; color:var(--ink); }
@@ -104,7 +105,8 @@
         .quick-btn-sub   { font-size:11.5px; color:var(--soft); }
 
         /* ── 3 FEATURE SUMMARY CARDS ── */
-        .summary-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+        .summary-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; align-items:stretch; }
+        .summary-grid > .section-card { display:flex; flex-direction:column; height:100%; }
         .summary-row {
             display:flex; flex-direction:column; gap:5px; padding:10px 0;
             border-bottom:1px solid #F1F3F5; text-decoration:none; color:inherit;
@@ -181,7 +183,7 @@
                     <table class="works-table">
                         <thead><tr><th>Work</th><th>Category</th><th>Year</th><th>Status</th><th></th></tr></thead>
                         <tbody>
-                            @forelse($recentWorks->take(5) as $work)
+                            @forelse($recentWorks->take(7) as $work)
                             <tr>
                                 <td>
                                     <div class="work-name-wrap">

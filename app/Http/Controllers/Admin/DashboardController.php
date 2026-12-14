@@ -28,7 +28,7 @@ class DashboardController extends Controller
         $recentWorks = Portfolio::with(['category'])
             ->withCount('media')
             ->latest()
-            ->take(6)
+            ->take(7)
             ->get();
 
         $categoryStats = Category::withCount([
