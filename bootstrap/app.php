@@ -12,6 +12,7 @@ $app = Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');
+        $middleware->prepend(\App\Http\Middleware\EdgeCachePublic::class);
         $middleware->redirectTo(
             guests: '/admin/login',
             users: '/admin/dashboard'
