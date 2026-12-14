@@ -1813,14 +1813,103 @@
     mouseGroup.add(dpiBtn);
 
     // ═══════════════════════════════════════════════════════════════
-    // 3. PEGBOARD GALLERY (3 REAL PORTFOLIO PRINTS + WASHI TAPE + PINS + CHROME RACK)
+    // 3. PEGBOARD GALLERY (3 ARCHIVAL PORTFOLIO PRINTS + TORN CREPE WASHI TAPE + 3D HOURGLASS PUSHPINS)
     // ═══════════════════════════════════════════════════════════════
     const pegGalleryGroup = new THREE.Group();
     room.add(pegGalleryGroup);
     const texLoader = new THREE.TextureLoader();
+    const maxPrintAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const fallbackArtMats = [matPink, matLavender, matSky];
     const pinColors = [matCoral, matYellow, matLavender];
-    const tapeMat = new THREE.MeshPhysicalMaterial({ color: 0xFFE5B8, transparent: true, opacity: 0.72, roughness: 0.6 });
+
+    // Procedural Hand-Torn Translucent Crepe Washi Tape Texture
+    function makeWashiTapeTex(tintRgba) {
+        const c = document.createElement('canvas'); c.width = 512; c.height = 128;
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, 512, 128);
+        ctx.beginPath();
+        // Jagged hand-torn left edge
+        ctx.moveTo(18, 8);
+        for (let y = 16; y <= 120; y += 12) ctx.lineTo(10 + ((y * 17) % 14), y);
+        // Bottom edge
+        ctx.lineTo(494, 120);
+        // Jagged hand-torn right edge
+        for (let y = 112; y >= 8; y -= 12) ctx.lineTo(492 + ((y * 13) % 14), y);
+        ctx.closePath();
+        ctx.fillStyle = tintRgba;
+        ctx.fill();
+        ctx.save();
+        ctx.clip();
+        // Subtle diagonal crepe-paper fibers
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1.5;
+        for (let x = -128; x < 640; x += 9) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 48, 128); ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(130,104,70,0.08)'; ctx.lineWidth = 1;
+        for (let y = 10; y < 124; y += 6) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(512, y); ctx.stroke();
+        }
+        ctx.restore();
+        const t = new THREE.CanvasTexture(c);
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = maxPrintAniso;
+        return t;
+    }
+
+    // Soft ambient paper contact shadow texture behind each pinned print
+    const printShadowTex = (() => {
+        const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, 256, 256);
+        ctx.filter = 'blur(16px)';
+        ctx.fillStyle = 'rgba(14, 16, 32, 0.34)';
+        ctx.fillRect(34, 34, 188, 188);
+        return new THREE.CanvasTexture(c);
+    })();
+    const printShadowMat = new THREE.MeshBasicMaterial({ map: printShadowTex, transparent: true, depthWrite: false });
+
+    // Archival Cotton-Paper Border Texture with Subtle Edition Stamp
+    function makeArchivalPaperTex(editionLabel) {
+        const c = document.createElement('canvas'); c.width = 512; c.height = 640;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#FCF9F4';
+        ctx.fillRect(0, 0, 512, 640);
+        // Tactile matte cotton-paper fiber speckles
+        for (let i = 0; i < 3600; i++) {
+            ctx.fillStyle = i % 2 === 0 ? 'rgba(135,118,98,0.036)' : 'rgba(255,255,255,0.07)';
+            ctx.fillRect(Math.random() * 512, Math.random() * 640, 2, 2);
+        }
+        // Subtle recessed blind-deboss frame line around artwork window
+        ctx.strokeStyle = 'rgba(28,24,41,0.10)'; ctx.lineWidth = 2;
+        ctx.strokeRect(36, 36, 440, 528);
+        // Clean archival studio edition footer
+        ctx.fillStyle = 'rgba(28,24,41,0.42)';
+        ctx.font = '700 13px "DM Sans", sans-serif';
+        ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillText(editionLabel, 38, 602);
+        ctx.textAlign = 'right';
+        ctx.fillText("KAP STUDIO '26", 474, 602);
+        const t = new THREE.CanvasTexture(c);
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = maxPrintAniso;
+        return t;
+    }
+
+    // Sculpted 3D Hourglass Pushpin Geometry (Lathe Profile: Collar -> Tapered Waist -> Glossy Dome Cap)
+    const pushpinGeo = new THREE.LatheGeometry([
+        new THREE.Vector2(0.004, 0.000),
+        new THREE.Vector2(0.044, 0.002),
+        new THREE.Vector2(0.046, 0.014),
+        new THREE.Vector2(0.022, 0.024),
+        new THREE.Vector2(0.020, 0.044),
+        new THREE.Vector2(0.042, 0.056),
+        new THREE.Vector2(0.044, 0.068),
+        new THREE.Vector2(0.032, 0.078),
+        new THREE.Vector2(0.000, 0.082),
+    ], 22);
+
+    const tapeTints = ['rgba(255,229,182,0.78)', 'rgba(250,235,198,0.78)', 'rgba(255,222,175,0.78)'];
+    const editionLabels = ['ARCHIVE · 01', 'ARCHIVE · 02', 'ARCHIVE · 03'];
 
     // 3 Real Uploaded Portfolio Prints pinned neatly on Pegboard (zero hidden cards behind monitor!)
     const printSpecs = [
@@ -1833,24 +1922,45 @@
         cardG.position.set(ps.x, ps.y, -1.66); cardG.rotation.z = ps.rz;
         pegGalleryGroup.add(cardG);
 
-        const paper = new THREE.Mesh(new THREE.BoxGeometry(1.16, 1.42, 0.022), matWhite);
+        // Soft ambient shadow plane floating behind the archival print
+        const shPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 1.62), printShadowMat);
+        shPlane.position.set(0.03, -0.04, -0.016);
+        cardG.add(shPlane);
+
+        const paperEdgeMat = new THREE.MeshStandardMaterial({ color: 0xECE5D8, roughness: 0.85 });
+        const paperFaceMat = new THREE.MeshStandardMaterial({
+            map: makeArchivalPaperTex(editionLabels[i]), bumpMap: grainBump, bumpScale: 0.006, roughness: 0.68,
+        });
+        const paper = new THREE.Mesh(new THREE.BoxGeometry(1.16, 1.42, 0.020), [
+            paperEdgeMat, paperEdgeMat, paperEdgeMat, paperEdgeMat, paperFaceMat, paperEdgeMat,
+        ]);
         paper.castShadow = true; paper.receiveShadow = true; cardG.add(paper);
 
         let artMat = fallbackArtMats[i];
         if (ART_URLS[i]) {
-            const t = texLoader.load(ART_URLS[i]); t.colorSpace = THREE.SRGBColorSpace;
-            artMat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.40 });
+            const t = texLoader.load(ART_URLS[i]);
+            t.colorSpace = THREE.SRGBColorSpace;
+            t.anisotropy = maxPrintAniso;
+            artMat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.36, metalness: 0.02 });
         }
-        const img = new THREE.Mesh(new THREE.PlaneGeometry(0.98, 1.18), artMat);
-        img.position.set(0, 0.04, 0.014); cardG.add(img);
+        const img = new THREE.Mesh(new THREE.PlaneGeometry(0.98, 1.16), artMat);
+        img.position.set(0, 0.045, 0.012); cardG.add(img);
 
-        // Translucent Washi Tape Strip + Glossy 3D Pushpin
-        const tape = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.11), tapeMat);
-        tape.position.set(0, 0.67, 0.018); tape.rotation.z = (i % 2 === 0 ? -0.08 : 0.09);
+        // Hand-Torn Translucent Crepe Washi Tape Strip
+        const tapeMat = new THREE.MeshPhysicalMaterial({
+            map: makeWashiTapeTex(tapeTints[i % 3]), transparent: true, roughness: 0.72, depthWrite: false,
+        });
+        const tape = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.12), tapeMat);
+        tape.position.set(0, 0.68, 0.016); tape.rotation.z = (i % 2 === 0 ? -0.07 : 0.08);
         cardG.add(tape);
 
-        const pinHead = new THREE.Mesh(new THREE.SphereGeometry(0.055, 18, 16), pinColors[i % 3]);
-        pinHead.position.set(0, 0.63, 0.042); pinHead.castShadow = true; cardG.add(pinHead);
+        // Sculpted 3D Hourglass Pushpin + Metal Needle Collar
+        const pinNeedle = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.024, 10), matMetal);
+        pinNeedle.rotation.x = Math.PI / 2; pinNeedle.position.set(0, 0.635, 0.018); cardG.add(pinNeedle);
+        const pinHead = new THREE.Mesh(pushpinGeo, pinColors[i % 3]);
+        pinHead.rotation.x = Math.PI / 2;
+        pinHead.position.set(0, 0.635, 0.024);
+        pinHead.castShadow = true; cardG.add(pinHead);
     });
     tagInteractive(pegGalleryGroup, 'pegboard', 'Click: Inspect Pinned Works');
 
@@ -1894,29 +2004,211 @@
     leftZone.add(leftShelf);
     addContactAO(room, -2.64, 0.225, -0.82, 1.88, 1.16, 0.62);
 
-    // Pastel Ring Binders with Metallic Spine Finger-Rings
-    [
-        { x: -0.45, mat: matYellow }, { x: -0.25, mat: matPeach },
-        { x: -0.05, mat: matPink },   { x:  0.15, mat: matLavender },
-    ].forEach(b => {
-        const binder = roundedBox(0.16, 0.62, 0.58, 0.02, b.mat, 0.01);
-        binder.position.set(b.x, 0.08, 0); leftShelf.add(binder);
-        const hole = new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.008, 8, 16), matMetal);
-        hole.position.set(b.x, 0.24, 0.305); leftShelf.add(hole);
-    });
+    // Archival Linen Ring Binders with Index Spine Labels & Recessed Metallic Finger-Pull Grommets
+    {
+        const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        function makeBinderSpineTex(baseHex, accentHex, code, title, vol) {
+            const c = document.createElement('canvas'); c.width = 256; c.height = 512;
+            const ctx = c.getContext('2d');
+            // Base linen bookcloth
+            ctx.fillStyle = baseHex;
+            ctx.fillRect(0, 0, 256, 512);
+            // Subtle vertical cylindrical edge shading
+            const edgeG = ctx.createLinearGradient(0, 0, 256, 0);
+            edgeG.addColorStop(0.0, 'rgba(18,14,32,0.22)');
+            edgeG.addColorStop(0.14, 'rgba(255,255,255,0.10)');
+            edgeG.addColorStop(0.5, 'rgba(255,255,255,0.03)');
+            edgeG.addColorStop(0.86, 'rgba(255,255,255,0.08)');
+            edgeG.addColorStop(1.0, 'rgba(18,14,32,0.24)');
+            ctx.fillStyle = edgeG;
+            ctx.fillRect(0, 0, 256, 512);
+            // Woven linen crosshatch grain
+            ctx.fillStyle = 'rgba(255,255,255,0.055)';
+            for (let y = 0; y < 512; y += 4) ctx.fillRect(0, y, 256, 1);
+            ctx.fillStyle = 'rgba(18,14,32,0.045)';
+            for (let x = 0; x < 256; x += 4) ctx.fillRect(x, 0, 1, 512);
+            // Embossed top & bottom archival rules
+            ctx.fillStyle = 'rgba(255,255,255,0.34)';
+            ctx.fillRect(26, 26, 204, 4);
+            ctx.fillRect(26, 480, 204, 4);
+            // Recessed metallic label frame holder
+            ctx.fillStyle = 'rgba(28,24,41,0.18)';
+            ctx.fillRect(30, 68, 196, 214);
+            ctx.fillStyle = '#FDFBF7';
+            ctx.fillRect(36, 74, 184, 202);
+            // Top color tab inside label
+            ctx.fillStyle = accentHex;
+            ctx.fillRect(36, 74, 184, 34);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '800 18px "DM Sans", sans-serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(code, 128, 92);
+            // Main archive title
+            ctx.fillStyle = '#1C1829';
+            ctx.font = '800 24px "Syne", sans-serif';
+            ctx.fillText(title, 128, 152);
+            // Hairline divider + subtle ruled notes lines
+            ctx.fillStyle = 'rgba(28,24,41,0.16)';
+            ctx.fillRect(54, 180, 148, 2);
+            ctx.fillStyle = 'rgba(28,24,41,0.10)';
+            ctx.fillRect(62, 200, 132, 3);
+            ctx.fillRect(74, 214, 108, 3);
+            // Volume stamp
+            ctx.fillStyle = '#6A6280';
+            ctx.font = '700 15px "DM Sans", sans-serif';
+            ctx.fillText(vol, 128, 250);
+            // Subtle micro-barcode bars at bottom
+            ctx.fillStyle = 'rgba(28,24,41,0.32)';
+            [56,64,70,80,86,96,104,116,124,136,144,154,162,174,182,190].forEach((bx, idx) => {
+                ctx.fillRect(bx, 444, idx % 3 === 0 ? 4 : 2, 20);
+            });
+            const t = new THREE.CanvasTexture(c);
+            t.colorSpace = THREE.SRGBColorSpace;
+            t.anisotropy = maxAniso;
+            return t;
+        }
 
-    // Coral Flip Desk Calendar with Metallic Spiral Wire Rings!
-    const calTex = makeSimpleCardTex(['DEC 2026', '08', 'STUDIO'], '#FEFCFF', '#1A1528', '#F06A58', 220, 220);
-    const calMesh = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.68, 0.055), [
-        matCoral, matCoral, matCoral, matCoral,
-        new THREE.MeshStandardMaterial({ map: calTex, roughness: 0.45 }),
-        matCoral,
-    ]);
-    calMesh.position.set(0.14, 1.12, 0.48); calMesh.castShadow = true; leftShelf.add(calMesh);
-    for (let r = 0; r < 5; r++) {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.036, 0.009, 8, 16), matMetal);
-        ring.rotation.y = Math.PI / 2; ring.position.set(-0.10 + r * 0.12, 1.47, 0.48);
-        leftShelf.add(ring);
+        const holeInnerMat = new THREE.MeshStandardMaterial({ color: 0x1A1626, roughness: 0.9, metalness: 0.1 });
+        [
+            { x: -0.45, mat: matYellow,   hex: '#F2C94C', acc: '#C28B18', code: 'KAP · 01', title: 'BRAND',  vol: 'VOL. I' },
+            { x: -0.25, mat: matPeach,    hex: '#EB8258', acc: '#B84B24', code: 'KAP · 02', title: 'MOTION', vol: 'VOL. II' },
+            { x: -0.05, mat: matPink,     hex: '#E882B2', acc: '#B4457B', code: 'KAP · 03', title: 'UI / UX',vol: 'VOL. III' },
+            { x:  0.15, mat: matLavender, hex: '#886EE8', acc: '#553CC2', code: 'KAP · 04', title: 'PRINT',  vol: 'VOL. IV' },
+        ].forEach(b => {
+            const binder = roundedBox(0.16, 0.62, 0.58, 0.018, b.mat, 0.008);
+            binder.position.set(b.x, 0.08, 0); leftShelf.add(binder);
+            // Crisp textured linen & index label spine overlay on front face
+            const spineTex = makeBinderSpineTex(b.hex, b.acc, b.code, b.title, b.vol);
+            const spinePlane = new THREE.Mesh(
+                new THREE.PlaneGeometry(0.144, 0.595),
+                new THREE.MeshStandardMaterial({ map: spineTex, bumpMap: grainBump, bumpScale: 0.008, roughness: 0.62, metalness: 0.04 })
+            );
+            spinePlane.position.set(b.x, 0.39, 0.293);
+            leftShelf.add(spinePlane);
+            // Recessed dark finger-pull hole + brushed metal grommet eyelet
+            const holeRecess = new THREE.Mesh(new THREE.CircleGeometry(0.023, 18), holeInnerMat);
+            holeRecess.position.set(b.x, 0.21, 0.296); leftShelf.add(holeRecess);
+            const hole = new THREE.Mesh(new THREE.TorusGeometry(0.025, 0.007, 10, 20), matMetal);
+            hole.position.set(b.x, 0.21, 0.299); leftShelf.add(hole);
+        });
+    }
+
+    // Swiss-Editorial Multi-Page Flip Desk Calendar with Live Date, Paper Grain & Spiral Binding!
+    {
+        const now = new Date();
+        const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+        const days   = ['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
+        const monthStr = months[now.getMonth()] + ' ' + now.getFullYear();
+        const dayNum   = String(now.getDate()).padStart(2, '0');
+        const weekday  = days[now.getDay()];
+
+        const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        // Warm matte archival cardstock background
+        ctx.fillStyle = '#FCF9F3';
+        ctx.fillRect(0, 0, 512, 512);
+        // Subtle tactile cotton-paper grain
+        for (let i = 0; i < 3200; i++) {
+            ctx.fillStyle = i % 2 === 0 ? 'rgba(130,112,92,0.032)' : 'rgba(255,255,255,0.06)';
+            ctx.fillRect(Math.random() * 512, Math.random() * 512, 2, 2);
+        }
+        // Rich Coral Header Band
+        const hdrG = ctx.createLinearGradient(0, 0, 0, 128);
+        hdrG.addColorStop(0, '#F4715C');
+        hdrG.addColorStop(1, '#E25542');
+        ctx.fillStyle = hdrG;
+        ctx.fillRect(0, 0, 512, 128);
+        // Subtle bottom lip shadow under header band
+        ctx.fillStyle = 'rgba(28,24,41,0.08)';
+        ctx.fillRect(0, 128, 512, 4);
+        // 5 dark punched binder holes aligned with spiral wire rings
+        for (let r = 0; r < 5; r++) {
+            const hx = 74 + r * 91;
+            ctx.beginPath(); ctx.arc(hx, 26, 11, 0, Math.PI * 2);
+            ctx.fillStyle = '#2B1814'; ctx.fill();
+            ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.stroke();
+        }
+        // Header Month + Year & Studio Tag
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 32px "Syne", sans-serif';
+        ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillText(monthStr, 36, 86);
+        ctx.fillStyle = 'rgba(255,255,255,0.82)';
+        ctx.font = '700 18px "DM Sans", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('KAP STUDIO', 476, 86);
+
+        // Crisp Un-Squashed Oversized Day Numeral (left-aligned Swiss editorial layout)
+        ctx.fillStyle = '#181524';
+        ctx.font = '800 176px "DM Sans", sans-serif';
+        ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+        ctx.fillText(dayNum, 32, 324);
+
+        // Weekday pill + mini 7-day calendar dots on the right
+        ctx.fillStyle = '#181524';
+        ctx.fillRect(284, 174, 190, 34);
+        ctx.fillStyle = '#FCF9F3';
+        ctx.font = '700 16px "DM Sans", sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(weekday, 379, 192);
+
+        // Mini month grid (clean Swiss dots)
+        const dLetters = ['S','M','T','W','T','F','S'];
+        ctx.font = '700 13px "DM Sans", sans-serif';
+        dLetters.forEach((dl, idx) => {
+            ctx.fillStyle = idx === 0 ? '#E25542' : '#7D748E';
+            ctx.fillText(dl, 294 + idx * 28, 232);
+        });
+        for (let row = 0; row < 4; row++) {
+            for (let col = 0; col < 7; col++) {
+                const isToday = (row === 1 && col === now.getDay());
+                ctx.beginPath();
+                ctx.arc(294 + col * 28, 256 + row * 22, isToday ? 6 : 3.2, 0, Math.PI * 2);
+                ctx.fillStyle = isToday ? '#E25542' : 'rgba(28,24,41,0.22)';
+                ctx.fill();
+            }
+        }
+
+        // Bottom hairline + ruled studio notes strip
+        ctx.fillStyle = 'rgba(28,24,41,0.12)';
+        ctx.fillRect(36, 368, 440, 2);
+        ctx.fillStyle = '#7D748E';
+        ctx.font = '700 15px "DM Sans", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('NOTES / SCHEDULE', 36, 396);
+        ctx.fillStyle = 'rgba(28,24,41,0.14)';
+        ctx.fillRect(36, 424, 340, 4);
+        ctx.fillRect(36, 446, 260, 4);
+        ctx.fillStyle = '#E25542';
+        ctx.fillRect(36, 472, 64, 5);
+        // Subtle bottom page-curl ambient shadow
+        const curlG = ctx.createLinearGradient(0, 480, 0, 512);
+        curlG.addColorStop(0, 'rgba(28,24,41,0)');
+        curlG.addColorStop(1, 'rgba(28,24,41,0.09)');
+        ctx.fillStyle = curlG;
+        ctx.fillRect(0, 480, 512, 32);
+
+        const calTex = new THREE.CanvasTexture(c);
+        calTex.colorSpace = THREE.SRGBColorSpace;
+        calTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+
+        const calPaperEdge = new THREE.MeshStandardMaterial({ color: 0xEDE5D8, roughness: 0.85 });
+        const calMesh = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.68, 0.052), [
+            calPaperEdge, calPaperEdge, matCoral, calPaperEdge,
+            new THREE.MeshStandardMaterial({ map: calTex, bumpMap: grainBump, bumpScale: 0.006, roughness: 0.56 }),
+            matCoral,
+        ]);
+        calMesh.position.set(0.14, 1.12, 0.48); calMesh.castShadow = true; calMesh.receiveShadow = true;
+        leftShelf.add(calMesh);
+        // Subtle A-frame easel backing stand behind calendar
+        const calStand = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.64, 0.022), matCoral);
+        calStand.position.set(0.14, 1.11, 0.36); calStand.rotation.x = -0.24; calStand.castShadow = true;
+        leftShelf.add(calStand);
+        for (let r = 0; r < 5; r++) {
+            const ring = new THREE.Mesh(new THREE.TorusGeometry(0.036, 0.0085, 10, 20), matMetal);
+            ring.rotation.y = Math.PI / 2; ring.position.set(-0.10 + r * 0.12, 1.47, 0.48);
+            leftShelf.add(ring);
+        }
     }
 
     // Refined Ceramic Ribbed Pot + Variegated Snake Plant (Natural Sword Leaves!)
@@ -2262,82 +2554,132 @@
     rightZone.add(rightShelf);
     addContactAO(room, 2.68, 0.225, -0.78, 2.12, 1.16, 0.62);
 
-    // ── SCULPTED HARDCOVER DESIGN BOOKS (Patterned Cloth Covers + Rounded Foil Spines + Lined Page Blocks + Sticky Tabs & Bookmarks!) ──
+    // ── SCULPTED HARDCOVER DESIGN BOOKS (Woven Buckram Cloth Covers + High-DPI Foil Spines + Fine Layered Pages + Sticky Tabs & Ribbon!) ──
     {
+        const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
         function makeBookPagesTex() {
-            const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+            const c = document.createElement('canvas'); c.width = 512; c.height = 256;
             const ctx = c.getContext('2d');
-            ctx.fillStyle = '#F2EAD9'; ctx.fillRect(0, 0, 256, 128);
-            for (let y = 0; y < 128; y += 4) {
-                ctx.fillStyle = y % 8 === 0 ? 'rgba(130, 108, 82, 0.34)' : 'rgba(255, 255, 255, 0.38)';
-                ctx.fillRect(0, y, 256, 1.6);
+            // Warm ivory archival paper block with top/bottom hardcover overhang shading
+            const bg = ctx.createLinearGradient(0, 0, 0, 256);
+            bg.addColorStop(0.00, '#DDD2BF');
+            bg.addColorStop(0.08, '#F6EFE2');
+            bg.addColorStop(0.92, '#F4ECDD');
+            bg.addColorStop(1.00, '#D8CCB8');
+            ctx.fillStyle = bg; ctx.fillRect(0, 0, 512, 256);
+            // Fine realistic layered page striations
+            for (let y = 0; y < 256; y += 3) {
+                const shade = (y % 9 === 0) ? 0.28 : (y % 6 === 0 ? 0.16 : 0.08);
+                ctx.fillStyle = `rgba(116, 96, 72, ${shade})`;
+                ctx.fillRect(0, y, 512, 1.2);
+                ctx.fillStyle = 'rgba(255, 253, 248, 0.34)';
+                ctx.fillRect(0, y + 1.2, 512, 1.0);
             }
-            const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+            const t = new THREE.CanvasTexture(c);
+            t.colorSpace = THREE.SRGBColorSpace;
+            t.anisotropy = maxAniso;
             return t;
         }
         function makeBookCoverTex(baseHex, patternType) {
             const c = document.createElement('canvas'); c.width = 512; c.height = 512;
             const ctx = c.getContext('2d');
             ctx.fillStyle = baseHex; ctx.fillRect(0, 0, 512, 512);
-            for (let i = 0; i < 2400; i++) {
-                ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(20,16,38,0.05)';
+            // Authentic woven buckram/linen bookcloth texture (fine cross-threads)
+            ctx.fillStyle = 'rgba(255,255,255,0.055)';
+            for (let y = 0; y < 512; y += 3) ctx.fillRect(0, y, 512, 1);
+            ctx.fillStyle = 'rgba(18,14,32,0.05)';
+            for (let x = 0; x < 512; x += 3) ctx.fillRect(x, 0, 1, 512);
+            // Subtle tactile fiber speckle
+            for (let i = 0; i < 2200; i++) {
+                ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.05)' : 'rgba(20,16,38,0.045)';
                 ctx.fillRect(Math.random() * 512, Math.random() * 512, 2, 2);
             }
+            // Refined blind-debossed editorial cover border + subtle pattern
+            ctx.strokeStyle = 'rgba(255,250,240,0.28)'; ctx.lineWidth = 3;
+            ctx.strokeRect(26, 26, 460, 460);
             if (patternType === 'dots') {
-                ctx.fillStyle = 'rgba(255,255,255,0.30)';
-                for (let y = 18; y < 512; y += 30) {
-                    for (let x = 18; x < 512; x += 30) {
-                        ctx.beginPath(); ctx.arc(x + ((y / 30) % 2 ? 15 : 0), y, 6, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = 'rgba(255,255,255,0.16)';
+                for (let y = 48; y < 470; y += 32) {
+                    for (let x = 48; x < 470; x += 32) {
+                        ctx.beginPath(); ctx.arc(x + ((y / 32) % 2 ? 16 : 0), y, 3.2, 0, Math.PI * 2); ctx.fill();
                     }
                 }
             } else if (patternType === 'stripes') {
-                ctx.fillStyle = 'rgba(255,255,255,0.22)';
-                for (let y = 0; y < 512; y += 16) ctx.fillRect(0, y, 512, 4.5);
+                ctx.fillStyle = 'rgba(255,255,255,0.12)';
+                for (let y = 42; y < 470; y += 22) ctx.fillRect(36, y, 440, 3);
             } else if (patternType === 'grid') {
-                ctx.strokeStyle = 'rgba(255,255,255,0.20)'; ctx.lineWidth = 2;
-                for (let p = 0; p < 512; p += 26) {
-                    ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, 512); ctx.stroke();
-                    ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(512, p); ctx.stroke();
+                ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1.5;
+                for (let p = 48; p < 470; p += 32) {
+                    ctx.beginPath(); ctx.moveTo(p, 36); ctx.lineTo(p, 476); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(36, p); ctx.lineTo(476, p); ctx.stroke();
                 }
             }
-            const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+            const t = new THREE.CanvasTexture(c);
+            t.colorSpace = THREE.SRGBColorSpace;
+            t.anisotropy = maxAniso;
             return t;
         }
-        function makeBookSpineTex(baseHex, label, foilHex = '#FFF8EC') {
-            const c = document.createElement('canvas'); c.width = 512; c.height = 128;
+        function makeBookSpineTex(baseHex, label, foilHex = '#FFF5DF') {
+            const c = document.createElement('canvas'); c.width = 1024; c.height = 256;
             const ctx = c.getContext('2d');
-            ctx.fillStyle = baseHex; ctx.fillRect(0, 0, 512, 128);
-            ctx.fillStyle = 'rgba(255,255,255,0.28)';
-            ctx.fillRect(34, 0, 10, 128); ctx.fillRect(52, 0, 4, 128);
-            ctx.fillRect(468, 0, 10, 128); ctx.fillRect(456, 0, 4, 128);
-            ctx.fillStyle = foilHex; ctx.font = '800 34px Syne, sans-serif';
+            ctx.fillStyle = baseHex; ctx.fillRect(0, 0, 1024, 256);
+            // Woven linen cloth grain on spine
+            ctx.fillStyle = 'rgba(255,255,255,0.06)';
+            for (let y = 0; y < 256; y += 4) ctx.fillRect(0, y, 1024, 1);
+            ctx.fillStyle = 'rgba(18,14,32,0.06)';
+            for (let x = 0; x < 1024; x += 4) ctx.fillRect(x, 0, 1, 256);
+            // Subtle cylindrical depth shading across spine height
+            const sg = ctx.createLinearGradient(0, 0, 0, 256);
+            sg.addColorStop(0.0, 'rgba(18,14,32,0.22)');
+            sg.addColorStop(0.22, 'rgba(255,255,255,0.08)');
+            sg.addColorStop(0.50, 'rgba(255,255,255,0.02)');
+            sg.addColorStop(0.78, 'rgba(18,14,32,0.06)');
+            sg.addColorStop(1.0, 'rgba(18,14,32,0.26)');
+            ctx.fillStyle = sg; ctx.fillRect(0, 0, 1024, 256);
+            // Gold/ivory foil-stamped double bands at head & tail
+            ctx.fillStyle = foilHex;
+            ctx.globalAlpha = 0.72;
+            ctx.fillRect(72, 0, 14, 256); ctx.fillRect(98, 0, 5, 256);
+            ctx.fillRect(938, 0, 14, 256); ctx.fillRect(921, 0, 5, 256);
+            ctx.globalAlpha = 1.0;
+            // Small publisher colophon diamond emblem
+            ctx.save(); ctx.translate(152, 128); ctx.rotate(Math.PI / 4);
+            ctx.fillStyle = foilHex; ctx.fillRect(-10, -10, 20, 20);
+            ctx.restore();
+            // Crisp un-stretched foil-stamped title
+            ctx.fillStyle = foilHex;
+            ctx.font = '800 54px "Syne", sans-serif';
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            ctx.fillText(label, 256, 66);
-            const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+            ctx.fillText(label, 520, 132);
+            const t = new THREE.CanvasTexture(c);
+            t.colorSpace = THREE.SRGBColorSpace;
+            t.anisotropy = maxAniso;
             t.center.set(0.5, 0.5); t.rotation = -Math.PI / 2;
             return t;
         }
 
+        const bookPageTex  = makeBookPagesTex();
         const matBookPages = new THREE.MeshStandardMaterial({
-            map: makeBookPagesTex(), bumpMap: makeBookPagesTex(), bumpScale: 0.015, roughness: 0.85, metalness: 0.0,
+            map: bookPageTex, bumpMap: bookPageTex, bumpScale: 0.018, roughness: 0.86, metalness: 0.0,
         });
+        const matHeadband = new THREE.MeshStandardMaterial({ color: 0xFFF3D6, roughness: 0.75 });
 
         function buildDetailedBook(w, h, d, baseHex, pattern, spineLabel, showPagesFront = false) {
             const bg = new THREE.Group();
             const covTex = makeBookCoverTex(baseHex, pattern);
             const covMat = new THREE.MeshPhysicalMaterial({
-                map: covTex, bumpMap: grainBump, bumpScale: 0.014, roughness: 0.56, metalness: 0.02, clearcoat: 0.14,
+                map: covTex, bumpMap: grainBump, bumpScale: 0.016, roughness: 0.62, metalness: 0.02, clearcoat: 0.12,
             });
             const spineMat = new THREE.MeshPhysicalMaterial({
-                map: makeBookSpineTex(baseHex, spineLabel), bumpMap: grainBump, bumpScale: 0.012, roughness: 0.50, clearcoat: 0.18,
+                map: makeBookSpineTex(baseHex, spineLabel), bumpMap: grainBump, bumpScale: 0.014, roughness: 0.54, clearcoat: 0.16,
             });
 
             const boardT = 0.018;
             const pageH  = h - boardT * 2;
             // Bottom & Top Overhanging Hardcover Boards
-            const botCov = roundedBox(w, boardT, d, 0.018, covMat, 0.004);
+            const botCov = roundedBox(w, boardT, d, 0.016, covMat, 0.004);
             botCov.position.y = 0; bg.add(botCov);
-            const topCov = roundedBox(w, boardT, d, 0.018, covMat, 0.004);
+            const topCov = roundedBox(w, boardT, d, 0.016, covMat, 0.004);
             topCov.position.y = h - boardT; bg.add(topCov);
 
             // Recessed Lined Ivory Page Block (slightly inset so hardcover overhangs realistically!)
@@ -2347,9 +2689,9 @@
             bg.add(pageBlock);
 
             if (!showPagesFront) {
-                // Rounded Hardcover Spine facing front (with foil-stamped title!)
+                // Rounded Hardcover Spine facing front (with crisp foil-stamped title!)
                 const spineCyl = new THREE.Mesh(
-                    new THREE.CylinderGeometry(h * 0.52, h * 0.52, w, 18, 1, false, 0, Math.PI),
+                    new THREE.CylinderGeometry(h * 0.52, h * 0.52, w, 22, 1, false, 0, Math.PI),
                     spineMat
                 );
                 spineCyl.rotation.z = Math.PI / 2;
@@ -2358,9 +2700,9 @@
                 spineCyl.castShadow = true;
                 bg.add(spineCyl);
             } else {
-                // Spine on the left side, showing rich stacked horizontal pages facing front!
+                // Spine on the left side + woven cloth headband strip at front edge of spine
                 const spineL = new THREE.Mesh(
-                    new THREE.CylinderGeometry(h * 0.52, h * 0.52, d, 18, 1, false, 0, Math.PI),
+                    new THREE.CylinderGeometry(h * 0.52, h * 0.52, d, 22, 1, false, 0, Math.PI),
                     spineMat
                 );
                 spineL.rotation.x = Math.PI / 2;
@@ -2368,6 +2710,9 @@
                 spineL.position.set(-w / 2 + 0.006, h / 2, 0);
                 spineL.castShadow = true;
                 bg.add(spineL);
+                const hb = new THREE.Mesh(new THREE.BoxGeometry(0.014, pageH * 0.92, 0.014), matHeadband);
+                hb.position.set(-w / 2 + 0.016, h / 2, d / 2 - 0.018);
+                bg.add(hb);
             }
             return bg;
         }
@@ -2376,32 +2721,39 @@
         bookStack.position.set(0.24, 0.70, 0.04);
         rightShelf.add(bookStack);
 
-        // Book 1 (Bottom): Polka-Dot Teal/Emerald Book with Lined Pages Facing Front + 2 Translucent Sticky Tabs!
-        const b1 = buildDetailedBook(0.86, 0.145, 0.56, '#2E9E78', 'dots', 'DESIGN', true);
+        // Book 1 (Bottom): Buckram Teal/Emerald Book with Fine Lined Pages Facing Front + 2 Frosted Sticky Tabs
+        const b1 = buildDetailedBook(0.86, 0.145, 0.56, '#228765', 'dots', 'DESIGN', true);
         b1.position.set(0, 0, 0); b1.rotation.y = 0.04;
         bookStack.add(b1);
-        // Two Translucent Pastel Index Tabs peeking out of front page edge (like Reference #1!)
-        const tab1 = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.010, 0.08), new THREE.MeshPhysicalMaterial({ color: 0xFFE394, transparent: true, opacity: 0.85, roughness: 0.25 }));
+        const tab1 = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.009, 0.08), new THREE.MeshPhysicalMaterial({ color: 0xFFE394, transparent: true, opacity: 0.88, roughness: 0.25 }));
         tab1.position.set(-0.22, 0.072, 0.285); b1.add(tab1);
-        const tab2 = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.010, 0.08), new THREE.MeshPhysicalMaterial({ color: 0x9BC4FF, transparent: true, opacity: 0.85, roughness: 0.25 }));
+        const tab2 = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.009, 0.08), new THREE.MeshPhysicalMaterial({ color: 0x9BC4FF, transparent: true, opacity: 0.88, roughness: 0.25 }));
         tab2.position.set(-0.04, 0.092, 0.285); b1.add(tab2);
 
-        // Book 2 (Middle): Striped Cobalt-Sky Hardcover Book with Foil Spine + Ripped Lined Paper Bookmark!
-        const b2 = buildDetailedBook(0.76, 0.125, 0.52, '#4A82DB', 'stripes', 'UI CRAFT', false);
+        // Book 2 (Middle): Cobalt-Indigo Linen Hardcover with Gold-Foil Spine + Lined Paper Bookmark
+        const b2 = buildDetailedBook(0.76, 0.125, 0.52, '#3469C4', 'stripes', 'UI CRAFT', false);
         b2.position.set(-0.02, 0.148, -0.01); b2.rotation.y = -0.05;
         bookStack.add(b2);
-        // Lined Cream Note Bookmark peeking out from right side of pages (like Reference #1 & #2!)
-        const bmStrip = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.008, 0.12), matBookPages);
+        const bmStrip = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.007, 0.12), matBookPages);
         bmStrip.position.set(0.41, 0.06, 0.05); bmStrip.rotation.set(0, 0.14, -0.18);
         b2.add(bmStrip);
 
-        // Book 3 (Top): Coral-Peach Grid Sketchbook slightly angled with Cute White Sticker & Silk Ribbon Bookmark!
-        const b3 = buildDetailedBook(0.66, 0.105, 0.48, '#EB6E58', 'grid', 'STUDIO', true);
+        // Book 3 (Top): Terracotta-Coral Sketchbook with Swallowtail Silk Ribbon Bookmark
+        const b3 = buildDetailedBook(0.66, 0.105, 0.48, '#D95B46', 'grid', 'STUDIO', true);
         b3.position.set(0.02, 0.275, 0.01); b3.rotation.y = 0.09;
         bookStack.add(b3);
-        // Cute Pastel Ribbon Bookmark draping over the front edge
-        const ribbon = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.085, 0.008), matYellow);
-        ribbon.position.set(0.16, 0.032, 0.248); ribbon.rotation.x = -0.15;
+        const ribbonShape = new THREE.Shape();
+        ribbonShape.moveTo(-0.021, 0.046);
+        ribbonShape.lineTo(0.021, 0.046);
+        ribbonShape.lineTo(0.021, -0.046);
+        ribbonShape.lineTo(0, -0.028);
+        ribbonShape.lineTo(-0.021, -0.046);
+        ribbonShape.closePath();
+        const ribbon = new THREE.Mesh(
+            new THREE.ExtrudeGeometry(ribbonShape, { depth: 0.005, bevelEnabled: false }),
+            new THREE.MeshPhysicalMaterial({ color: 0xF5C84B, roughness: 0.42, sheen: 0.7, sheenColor: new THREE.Color(0xFFF3C4) })
+        );
+        ribbon.position.set(0.16, 0.032, 0.246); ribbon.rotation.x = -0.15;
         b3.add(ribbon);
     }
 
@@ -2479,15 +2831,90 @@
         });
     }
 
-    // Yellow Mini Studio Speaker with Acoustic Grille & Glossy Cone (unobstructed!)
+    // Retro-Modern Braun / Teenage-Engineering Inspired Studio Speaker (Perforated Acoustic Mesh + Dust Cap + Volume Dial + LED!)
     const speakerGroup = new THREE.Group();
     speakerGroup.position.set(2.68, 0.30, -0.62);
     room.add(speakerGroup);
-    speakerGroup.add(roundedBox(0.52, 0.52, 0.44, 0.09, matYellow, 0.028));
-    const spCone = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.07, 0.05, 26), matCreamDark);
-    spCone.rotation.x = Math.PI / 2; spCone.position.set(0, 0.28, 0.225); speakerGroup.add(spCone);
-    const wooferRing = new THREE.Mesh(new THREE.TorusGeometry(0.155, 0.028, 16, 32), matCeramic);
-    wooferRing.position.set(0, 0.28, 0.245); speakerGroup.add(wooferRing);
+
+    // Matte micro-textured mustard-yellow enclosure
+    const spBodyMat = new THREE.MeshPhysicalMaterial({
+        color: 0xF2BE36, bumpMap: grainBump, bumpScale: 0.010, roughness: 0.42, metalness: 0.04, clearcoat: 0.16,
+    });
+    const spBody = roundedBox(0.52, 0.52, 0.44, 0.085, spBodyMat, 0.024);
+    speakerGroup.add(spBody);
+
+    // 4 Rubber isolation feet
+    const footMat = new THREE.MeshStandardMaterial({ color: 0x22202A, roughness: 0.9 });
+    [[-0.17, -0.14], [0.17, -0.14], [-0.17, 0.14], [0.17, 0.14]].forEach(([fx, fz]) => {
+        const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.036, 0.022, 12), footMat);
+        foot.position.set(fx, -0.008, fz); speakerGroup.add(foot);
+    });
+
+    // Procedural High-DPI Woven Kevlar / Perforated Acoustic Woofer Texture
+    const spC = document.createElement('canvas'); spC.width = 512; spC.height = 512;
+    const spCtx = spC.getContext('2d');
+    const rg = spCtx.createRadialGradient(256, 256, 28, 256, 256, 256);
+    rg.addColorStop(0.00, '#181620');
+    rg.addColorStop(0.24, '#2A2634');
+    rg.addColorStop(0.76, '#3D384A');
+    rg.addColorStop(0.92, '#1E1B26');
+    rg.addColorStop(1.00, '#121018');
+    spCtx.fillStyle = rg; spCtx.fillRect(0, 0, 512, 512);
+    // Concentric acoustic perforation rings
+    for (let rad = 58; rad <= 228; rad += 18) {
+        const count = Math.round((2 * Math.PI * rad) / 14);
+        for (let k = 0; k < count; k++) {
+            const a = (k / count) * Math.PI * 2;
+            spCtx.beginPath();
+            spCtx.arc(256 + Math.cos(a) * rad, 256 + Math.sin(a) * rad, 3.6, 0, Math.PI * 2);
+            spCtx.fillStyle = 'rgba(10, 9, 14, 0.72)';
+            spCtx.fill();
+            spCtx.beginPath();
+            spCtx.arc(256 + Math.cos(a) * rad - 0.8, 256 + Math.sin(a) * rad - 0.8, 1.4, 0, Math.PI * 2);
+            spCtx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+            spCtx.fill();
+        }
+    }
+    const spTex = new THREE.CanvasTexture(spC);
+    spTex.colorSpace = THREE.SRGBColorSpace;
+    spTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+
+    // Recessed acoustic woofer cone + central sculpted metallic dust cap dome
+    const spCone = new THREE.Mesh(
+        new THREE.CircleGeometry(0.152, 36),
+        new THREE.MeshStandardMaterial({ map: spTex, bumpMap: spTex, bumpScale: 0.015, roughness: 0.55, metalness: 0.25 })
+    );
+    spCone.position.set(0, 0.265, 0.226); speakerGroup.add(spCone);
+    const spDustCap = new THREE.Mesh(
+        new THREE.SphereGeometry(0.052, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.48),
+        new THREE.MeshPhysicalMaterial({ color: 0x262330, roughness: 0.32, metalness: 0.45, clearcoat: 0.35 })
+    );
+    spDustCap.rotation.x = Math.PI / 2; spDustCap.position.set(0, 0.265, 0.220); speakerGroup.add(spDustCap);
+
+    // Sculpted ceramic-white acoustic surround bezel + 4 micro hex mounting screws
+    const wooferRing = new THREE.Mesh(new THREE.TorusGeometry(0.158, 0.024, 18, 36), matCeramic);
+    wooferRing.position.set(0, 0.265, 0.232); speakerGroup.add(wooferRing);
+    const screwGeo = new THREE.CylinderGeometry(0.011, 0.011, 0.012, 6);
+    [[-0.175, 0.44], [0.175, 0.44], [-0.175, 0.09], [0.175, 0.09]].forEach(([sx, sy]) => {
+        const sc = new THREE.Mesh(screwGeo, matMetal);
+        sc.rotation.x = Math.PI / 2; sc.position.set(sx, sy, 0.223); speakerGroup.add(sc);
+    });
+
+    // Warm Amber Power LED Dot + Tiny Bass-Reflex Port Slot on front face
+    const spLed = new THREE.Mesh(
+        new THREE.SphereGeometry(0.012, 12, 12),
+        new THREE.MeshStandardMaterial({ color: 0xFF9F43, emissive: 0xFF7B29, emissiveIntensity: 1.6, roughness: 0.2 })
+    );
+    spLed.position.set(-0.185, 0.445, 0.224); speakerGroup.add(spLed);
+
+    // Top Control Deck: Knurled Aluminum Volume Dial + Mini Brass Power Toggle
+    const volKnob = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.052, 0.042, 24), matMetal);
+    volKnob.position.set(0.12, 0.54, 0.04); volKnob.castShadow = true; speakerGroup.add(volKnob);
+    const volCap = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.008, 20), footMat);
+    volCap.position.set(0.12, 0.562, 0.04); speakerGroup.add(volCap);
+    const pwrToggle = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.034, 12), matBrass);
+    pwrToggle.position.set(-0.12, 0.535, 0.04); pwrToggle.rotation.z = -0.25; speakerGroup.add(pwrToggle);
+
     let bassPulse = 0;
     tagInteractive(speakerGroup, 'speaker', 'Click: Bass Pulse');
 
