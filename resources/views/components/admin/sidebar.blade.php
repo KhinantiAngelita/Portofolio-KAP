@@ -180,7 +180,7 @@ body.sb-collapsed .sb-collapse-btn svg {
 }
 .sb-avatar {
     width: 34px; height: 34px; border-radius: 50%;
-    background: linear-gradient(135deg, #9B7FE8, #EE9BC3);
+    background: linear-gradient(135deg, #2E67C8, #4A89EB);
     display: flex; align-items: center; justify-content: center;
     font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 800;
     color: white; flex-shrink: 0;
@@ -214,7 +214,7 @@ body { background: #F7F5FB !important; -webkit-font-smoothing: antialiased; }
 .admin-content { width: 100%; margin-left: auto; margin-right: auto; }
 .page-eyebrow {
     font-size: 11px !important; font-weight: 700 !important; letter-spacing: 2.4px !important;
-    text-transform: uppercase !important; color: #9B7FE8 !important;
+    text-transform: uppercase !important; color: #2E67C8 !important;
 }
 .page-eyebrow::before { display: none !important; }
 .btn-primary, .btn-save {

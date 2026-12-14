@@ -148,7 +148,7 @@
     top: 6px; right: 6px;
     width: 7px; height: 7px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #A78BEF, #F0A8C8);
+    background: linear-gradient(135deg, #2E67C8, #4A89EB);
     border: 1.5px solid white;
 }
 
@@ -190,8 +190,8 @@
 .topbar-avatar {
     width: 34px; height: 34px;
     border-radius: 10px;
-    background: #1A1528;
-    border: 1px solid rgba(155,127,232,0.28);
+    background: #1C1829;
+    border: 1px solid rgba(46, 103, 200, 0.28);
     display: flex; align-items: center; justify-content: center;
     font-family: 'Syne', sans-serif;
     font-size: 13px;
@@ -201,8 +201,8 @@
     transition: border-color 0.2s, background 0.2s;
 }
 .topbar-avatar:hover {
-    background: #2E2646;
-    border-color: rgba(155,127,232,0.55);
+    background: #2E67C8;
+    border-color: rgba(46, 103, 200, 0.55);
 }
 
 /* Dropdown */
