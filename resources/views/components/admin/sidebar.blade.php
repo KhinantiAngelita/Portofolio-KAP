@@ -208,57 +208,50 @@ body.sb-collapsed .sb-collapse-btn svg {
 }
 .sb-overlay.show { display: block; opacity: 1; }
 
-/* ── GLOBAL SWISS-EDITORIAL KAP STUDIO ADMIN THEME (DE-AI + FULL DARK MODE!) ── */
+/* ── GLOBAL CLEAN STUDIO ADMIN SURFACE (ZERO DOT-GRID NOISE, ZERO AI BOUNCE) ── */
 :root { --sidebar-w: 256px; }
 body {
-    background-color: #F4F8FE !important;
-    background-image: radial-gradient(rgba(46, 103, 200, 0.06) 1px, transparent 1px) !important;
-    background-size: 20px 20px !important;
+    background: #F6F7F9 !important;
+    background-image: none !important;
     -webkit-font-smoothing: antialiased;
 }
 .admin-content { width: 100%; margin-left: auto; margin-right: auto; }
-.page-eyebrow {
-    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace !important;
-    font-size: 11px !important; font-weight: 700 !important; letter-spacing: 0.14em !important;
-    text-transform: uppercase !important; color: #2E67C8 !important;
-}
-.page-eyebrow::before { display: none !important; }
+.page-eyebrow { display: none !important; }
 .btn-primary, .btn-save {
-    background: #1C1829 !important; color: #FFFFFF !important;
-    border-radius: 10px !important;
-    box-shadow: 0 2px 6px rgba(28, 24, 41, 0.12) !important;
-    transition: background 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease !important;
+    background: #18181B !important; color: #FFFFFF !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    transition: background 0.15s ease !important;
 }
 .btn-primary::before, .btn-save::before { display: none !important; }
 .btn-primary:hover, .btn-save:hover {
-    background: #2E67C8 !important; transform: translateY(-1px) !important;
-    box-shadow: 0 6px 16px rgba(46, 103, 200, 0.24) !important;
+    background: #2E67C8 !important; transform: none !important;
+    box-shadow: none !important;
 }
-/* Crisp architectural cards — zero bubbly AI glow or pastel rainbow top bars */
 .card, .stat-card, .section-card, .form-section, .filter-bar, .portfolio-card, .save-bar, .settings-card, .cat-card, .msg-card, .plan-card, .cert-card {
-    border-radius: 12px !important;
-    border: 1px solid rgba(28, 24, 41, 0.10) !important;
-    box-shadow: 0 1px 2px rgba(28, 24, 41, 0.04) !important;
+    border-radius: 10px !important;
+    border: 1px solid #E4E7EC !important;
+    box-shadow: none !important;
 }
 .stat-card::before { display: none !important; }
 .stat-card:hover {
-    transform: translateY(-1px) !important;
-    border-color: rgba(46, 103, 200, 0.28) !important;
-    box-shadow: 0 6px 18px rgba(28, 24, 41, 0.06) !important;
+    transform: none !important;
+    border-color: #CBD2DF !important;
+    box-shadow: none !important;
 }
 .stat-icon-wrap {
-    width: 38px !important; height: 38px !important; border-radius: 9px !important;
-    background: #F4F8FE !important; border: 1px solid rgba(28, 24, 41, 0.09) !important;
-    color: #1C1829 !important;
+    width: 34px !important; height: 34px !important; border-radius: 8px !important;
+    background: #F6F7F9 !important; border: 1px solid #E4E7EC !important;
+    color: #18181B !important;
 }
 .quick-btn {
     border-style: solid !important; border-width: 1px !important;
-    border-color: rgba(28, 24, 41, 0.10) !important;
-    background: #F8FAFE !important; border-radius: 10px !important;
+    border-color: #E4E7EC !important;
+    background: #FAFAFB !important; border-radius: 8px !important;
 }
 .quick-btn:hover {
-    background: #FFFFFF !important; border-color: #2E67C8 !important;
-    transform: translateY(-1px) !important;
+    background: #FFFFFF !important; border-color: #18181B !important;
+    transform: none !important;
 }
 
 /* ── ADMIN DARK MODE (Synced with Landing Page localStorage.kap_theme) ── */
