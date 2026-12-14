@@ -2908,12 +2908,12 @@
     spLed.position.set(-0.185, 0.445, 0.224); speakerGroup.add(spLed);
 
     // Top Control Deck: Knurled Aluminum Volume Dial + Mini Brass Power Toggle
-    const volKnob = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.052, 0.042, 24), matMetal);
-    volKnob.position.set(0.12, 0.54, 0.04); volKnob.castShadow = true; speakerGroup.add(volKnob);
-    const volCap = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.008, 20), footMat);
-    volCap.position.set(0.12, 0.562, 0.04); speakerGroup.add(volCap);
-    const pwrToggle = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.034, 12), matBrass);
-    pwrToggle.position.set(-0.12, 0.535, 0.04); pwrToggle.rotation.z = -0.25; speakerGroup.add(pwrToggle);
+    const spVolKnob = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.052, 0.042, 24), matMetal);
+    spVolKnob.position.set(0.12, 0.54, 0.04); spVolKnob.castShadow = true; speakerGroup.add(spVolKnob);
+    const spVolCap = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.008, 20), footMat);
+    spVolCap.position.set(0.12, 0.562, 0.04); speakerGroup.add(spVolCap);
+    const spPwrToggle = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.034, 12), matBrass);
+    spPwrToggle.position.set(-0.12, 0.535, 0.04); spPwrToggle.rotation.z = -0.25; speakerGroup.add(spPwrToggle);
 
     let bassPulse = 0;
     tagInteractive(speakerGroup, 'speaker', 'Click: Bass Pulse');
