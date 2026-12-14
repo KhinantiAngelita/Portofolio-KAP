@@ -53,4 +53,33 @@ class SettingsTest extends TestCase
         $this->assertEquals('1', SiteSetting::get('available'));
         $this->assertEquals('Bali, Indonesia', SiteSetting::get('location'));
     }
+
+    public function test_hero_pegboard_pins_can_be_configured_dynamically(): void
+    {
+        $cat = \App\Models\Category::create(['name' => 'Graphic', 'slug' => 'graphic', 'order' => 1]);
+        $p1  = \App\Models\Portfolio::create([
+            'category_id' => $cat->id, 'title' => 'Hero Poster A', 'description' => 'Desc',
+            'thumbnail_url' => 'portfolio/thumbnails/hero-a.jpg', 'year' => 2026, 'status' => 'published',
+        ]);
+        $p2  = \App\Models\Portfolio::create([
+            'category_id' => $cat->id, 'title' => 'Hero Poster B', 'description' => 'Desc',
+            'thumbnail_url' => 'portfolio/thumbnails/hero-b.jpg', 'year' => 2026, 'status' => 'published',
+        ]);
+
+        $response = $this->actingAs($this->admin)->put(route('admin.settings.update'), [
+            'name'       => 'Kap.',
+            'hero_pin_1' => $p2->id,
+            'hero_pin_2' => $p1->id,
+            'hero_pin_3' => '',
+        ]);
+
+        $response->assertRedirect();
+        $this->assertEquals((string) $p2->id, SiteSetting::get('hero_pin_1'));
+        $this->assertEquals((string) $p1->id, SiteSetting::get('hero_pin_2'));
+
+        $landing = $this->get(route('landing.index'));
+        $landing->assertStatus(200);
+        $landing->assertSee('hero-b.jpg');
+        $landing->assertSee('hero-a.jpg');
+    }
 }

@@ -42,10 +42,34 @@ class LandingController extends Controller
         if ($featuredWorks->isEmpty()) {
             $featuredWorks = $visualShots->take(6)->values();
         }
-        $categories    = Category::withCount('publishedPortfolios')->orderBy('order')->get();
-        $settings      = $this->settings();
+        $categories = Category::withCount('publishedPortfolios')->orderBy('order')->get();
+        $settings   = $this->settings();
 
-        return $this->edgeView('landing.index', compact('featuredWorks', 'visualShots', 'categories', 'settings'));
+        // Resolve 3 dynamic Hero Pegboard Pinned Works (custom admin selection with auto-fallback)
+        $pinKeys      = ['hero_pin_1', 'hero_pin_2', 'hero_pin_3'];
+        $customPinIds = array_values(array_filter(array_map(fn($k) => (int) ($settings[$k] ?? 0), $pinKeys)));
+        $customPins   = !empty($customPinIds)
+            ? Portfolio::published()->whereIn('id', $customPinIds)->select(['id', 'title', 'thumbnail_url'])->get()->keyBy('id')
+            : collect();
+
+        $fallbackPool    = $visualShots->filter(fn($w) => !empty($w->thumbnail_url))->values();
+        $heroPinnedWorks = [];
+        $fallbackIdx     = 0;
+        foreach ($pinKeys as $k) {
+            $pid = (int) ($settings[$k] ?? 0);
+            if ($pid > 0 && $customPins->has($pid) && !empty($customPins[$pid]->thumbnail_url)) {
+                $heroPinnedWorks[] = $customPins[$pid];
+            } else {
+                // Pick next fallback that isn't already pinned if possible
+                $picked = $fallbackPool[$fallbackIdx] ?? null;
+                $fallbackIdx++;
+                if ($picked) {
+                    $heroPinnedWorks[] = $picked;
+                }
+            }
+        }
+
+        return $this->edgeView('landing.index', compact('featuredWorks', 'visualShots', 'categories', 'settings', 'heroPinnedWorks'));
     }
 
     public function portfolio()

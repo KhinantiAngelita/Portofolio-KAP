@@ -2,7 +2,13 @@
 {{-- Blender-Grade Interactive First-Person 3D Creative Desk & Studio Room (Physical PBR Materials + Contact AO + Curved CRT Glass + Sculpted Props) --}}
 @php
     $studioArtUrls = [];
-    if (isset($visualShots) && $visualShots->isNotEmpty()) {
+    if (isset($heroPinnedWorks) && count($heroPinnedWorks) > 0) {
+        foreach (array_slice($heroPinnedWorks, 0, 3) as $w) {
+            if (!empty($w->thumbnail_url)) {
+                $studioArtUrls[] = $w->public_thumbnail_url;
+            }
+        }
+    } elseif (isset($visualShots) && $visualShots->isNotEmpty()) {
         foreach ($visualShots->filter(fn($w) => !empty($w->thumbnail_url))->take(3) as $w) {
             $studioArtUrls[] = $w->public_thumbnail_url;
         }

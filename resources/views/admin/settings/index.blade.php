@@ -147,6 +147,7 @@
             {{-- Tabs --}}
             <div class="settings-tabs">
                 <button type="button" class="tab-btn active" onclick="switchTab('general', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Profile</button>
+                <button type="button" class="tab-btn"        onclick="switchTab('hero',    this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> Hero Studio</button>
                 <button type="button" class="tab-btn"        onclick="switchTab('social',  this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Social</button>
                 <button type="button" class="tab-btn"        onclick="switchTab('seo',     this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> SEO</button>
                 <button type="button" class="tab-btn"        onclick="switchTab('protection', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Protection</button>
@@ -280,6 +281,74 @@
 
                     <div class="settings-save-bar">
                         <button type="submit" class="btn-save"><span>Save Profile</span></button>
+                    </div>
+                </div>
+
+                {{-- ── TAB: HERO STUDIO (DYNAMIC 3D PEGBOARD PINS) ── --}}
+                <div class="settings-card" id="tab-hero">
+                    <div class="card-section-title">
+                        <span class="card-section-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span> 3D Hero Pegboard Pinned Works
+                    </div>
+                    <p style="font-size:12.5px;color:var(--soft);margin-bottom:20px;line-height:1.5;">
+                        Choose which 3 portfolio projects are pinned on the 3D Hero Studio pegboard wall. Leave on <strong>Auto</strong> to automatically show your top ordered published works.
+                    </p>
+
+                    @php
+                        $pinSlots = [
+                            ['key' => 'hero_pin_1', 'num' => 1, 'label' => 'Left Poster',        'dot' => '#E55A4A'],
+                            ['key' => 'hero_pin_2', 'num' => 2, 'label' => 'Right-Inner Poster', 'dot' => '#E6B830'],
+                            ['key' => 'hero_pin_3', 'num' => 3, 'label' => 'Right-Outer Poster', 'dot' => '#846CE6'],
+                        ];
+                        $portfoliosById = ($portfolios ?? collect())->keyBy('id');
+                        $autoPool       = ($portfolios ?? collect())->values();
+                    @endphp
+
+                    <div class="hero-pins-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;">
+                        @foreach($pinSlots as $idx => $slot)
+                            @php
+                                $selectedId  = (string) old($slot['key'], $settings[$slot['key']] ?? '');
+                                $activeWork  = ($selectedId !== '' && $portfoliosById->has((int)$selectedId))
+                                    ? $portfoliosById->get((int)$selectedId)
+                                    : ($autoPool[$idx] ?? null);
+                                $previewUrl  = ($activeWork && $activeWork->thumbnail_url)
+                                    ? Storage::disk('public')->url($activeWork->thumbnail_url)
+                                    : '';
+                            @endphp
+                            <div style="border:1px solid #E4E7EC;border-radius:10px;padding:14px;background:#FAFAFB;display:flex;flex-direction:column;gap:10px;">
+                                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                                    <span style="font-size:12.5px;font-weight:700;color:var(--ink);">{{ $slot['label'] }}</span>
+                                    <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--soft);">
+                                        <span style="width:7px;height:7px;border-radius:50%;background:{{ $slot['dot'] }};display:inline-block;"></span>
+                                        Slot {{ $slot['num'] }}
+                                    </span>
+                                </div>
+
+                                <div id="heroPinPrev{{ $slot['num'] }}" style="width:100%;aspect-ratio:4/5;border-radius:8px;overflow:hidden;border:1px solid #E4E7EC;background:#EEF0F3;display:flex;align-items:center;justify-content:center;">
+                                    @if($previewUrl)
+                                        <img src="{{ $previewUrl }}" alt="{{ $slot['label'] }}" style="width:100%;height:100%;object-fit:cover;display:block;">
+                                    @else
+                                        <span style="font-size:11.5px;color:var(--soft);">No image</span>
+                                    @endif
+                                </div>
+
+                                <select name="{{ $slot['key'] }}" class="form-select" style="font-size:12.5px;padding:8px 10px;" onchange="updateHeroPinPreview({{ $slot['num'] }}, this)">
+                                    <option value="" data-img="{{ isset($autoPool[$idx]) && $autoPool[$idx]->thumbnail_url ? Storage::disk('public')->url($autoPool[$idx]->thumbnail_url) : '' }}">
+                                        Auto (Default #{{ $slot['num'] }})
+                                    </option>
+                                    @foreach($portfolios ?? [] as $p)
+                                        <option value="{{ $p->id }}"
+                                                data-img="{{ Storage::disk('public')->url($p->thumbnail_url) }}"
+                                                {{ $selectedId === (string)$p->id ? 'selected' : '' }}>
+                                            {{ Str::limit($p->title, 34) }} ({{ $p->year }})
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <div class="settings-save-bar">
+                        <button type="submit" class="btn-save"><span>Save Hero Pins</span></button>
                     </div>
                 </div>
 
@@ -538,6 +607,17 @@ function updateCount(inputId, countId, max) {
     const el  = document.getElementById(countId);
     el.textContent = len + ' / ' + max;
     el.style.color = len > max * 0.9 ? '#E0A040' : 'var(--soft)';
+}
+function updateHeroPinPreview(slotNum, selectEl) {
+    const opt = selectEl.options[selectEl.selectedIndex];
+    const url = opt ? opt.getAttribute('data-img') : '';
+    const box = document.getElementById('heroPinPrev' + slotNum);
+    if (!box) return;
+    if (url) {
+        box.innerHTML = `<img src="${url}" alt="Hero Slot ${slotNum}" style="width:100%;height:100%;object-fit:cover;display:block;">`;
+    } else {
+        box.innerHTML = '<span style="font-size:11.5px;color:var(--soft);">No image</span>';
+    }
 }
 </script>
 </body>

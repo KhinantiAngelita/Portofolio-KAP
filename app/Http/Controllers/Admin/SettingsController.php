@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Portfolio;
 use App\Models\SiteSetting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -13,8 +14,16 @@ class SettingsController extends Controller
 {
     public function index()
     {
-        $settings = SiteSetting::allKeyed();
-        return view('admin.settings.index', compact('settings'));
+        $settings   = SiteSetting::allKeyed();
+        $portfolios = Portfolio::published()
+            ->whereNotNull('thumbnail_url')
+            ->where('thumbnail_url', '!=', '')
+            ->select(['id', 'title', 'thumbnail_url', 'year', 'work_type'])
+            ->orderBy('order')
+            ->orderByDesc('year')
+            ->get();
+
+        return view('admin.settings.index', compact('settings', 'portfolios'));
     }
 
     public function update(Request $request)
@@ -42,6 +51,9 @@ class SettingsController extends Controller
             'protect_screenshot'  => ['nullable', 'boolean'],
             'protect_devtools'    => ['nullable', 'boolean'],
             'protect_watermark'   => ['nullable', 'boolean'],
+            'hero_pin_1'          => ['nullable', 'integer', 'exists:portfolios,id'],
+            'hero_pin_2'          => ['nullable', 'integer', 'exists:portfolios,id'],
+            'hero_pin_3'          => ['nullable', 'integer', 'exists:portfolios,id'],
         ]);
 
         // Handle avatar upload
@@ -76,6 +88,7 @@ class SettingsController extends Controller
             'name', 'tagline', 'bio', 'email', 'whatsapp', 'location',
             'behance', 'dribbble', 'instagram', 'linkedin', 'github',
             'meta_title', 'meta_description',
+            'hero_pin_1', 'hero_pin_2', 'hero_pin_3',
         ];
 
         foreach ($fields as $field) {
