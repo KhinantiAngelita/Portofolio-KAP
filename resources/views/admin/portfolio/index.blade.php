@@ -509,7 +509,7 @@
 
                     <div class="card-thumb" style="background:{{ $thumb['bg'] }}">
                         @if($portfolio->thumbnail_url)
-                            <img src="{{ asset('storage/' . $portfolio->thumbnail_url) }}" alt="{{ $portfolio->title }}">
+                            <img src="{{ Storage::disk('public')->url($portfolio->thumbnail_url) }}" alt="{{ $portfolio->title }}" loading="lazy" decoding="async">
                         @else
                             <span class="card-thumb-emoji">{!! $thumb['emoji'] !!}</span>
                         @endif
@@ -606,7 +606,7 @@
                                 <div class="t-work-wrap">
                                     <div class="t-thumb" style="background:{{ $thumb2['bg'] }}">
                                         @if($portfolio->thumbnail_url)
-                                            <img src="{{ asset('storage/' . $portfolio->thumbnail_url) }}" alt="">
+                                            <img src="{{ Storage::disk('public')->url($portfolio->thumbnail_url) }}" alt="" loading="lazy" decoding="async">
                                         @else
                                             {!! $thumb2['emoji'] !!}
                                         @endif
