@@ -12,10 +12,21 @@ use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\LearningController;
 
-// ── Public Landing Routes ──────────────────────────────────────────────────
-Route::get('/',          [LandingController::class, 'index'])->name('landing.index');
-Route::get('/about',     [LandingController::class, 'about'])->name('landing.about');
-Route::get('/portfolio', [LandingController::class, 'portfolio'])->name('landing.portfolio');
+// ── Public Read-Only Landing Routes (Stateless -> Vercel Edge CDN Cacheable!) ──
+Route::withoutMiddleware([
+    \Illuminate\Cookie\Middleware\EncryptCookies::class,
+    \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+    \Illuminate\Session\Middleware\StartSession::class,
+    \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+    \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
+])->group(function () {
+    Route::get('/',          [LandingController::class, 'index'])->name('landing.index');
+    Route::get('/about',     [LandingController::class, 'about'])->name('landing.about');
+    Route::get('/portfolio', [LandingController::class, 'portfolio'])->name('landing.portfolio');
+    Route::get('/portfolio/{portfolio}', [LandingController::class, 'show'])->name('landing.portfolio.show');
+});
+
+// ── Public Contact Routes (Keep Session & CSRF Protection!) ───────────────────
 Route::get('/contact',   [LandingController::class, 'contact'])->name('landing.contact');
 Route::post('/contact',  [LandingController::class, 'sendContact'])
     ->middleware('throttle:5,1')
@@ -41,11 +52,18 @@ Route::get('/sitemap.xml', function () {
         $xml .= "  <url><loc>" . htmlspecialchars($u['loc'], ENT_XML1) . "</loc><lastmod>{$u['lastmod']}</lastmod><priority>{$u['priority']}</priority></url>\n";
     }
     $xml .= '</urlset>';
-    return response($xml, 200, ['Content-Type' => 'application/xml']);
-})->name('sitemap');
-
-Route::get('/portfolio/{portfolio}', [LandingController::class, 'show'])
-    ->name('landing.portfolio.show');
+    return response($xml, 200, [
+        'Content-Type'             => 'application/xml',
+        'Cache-Control'            => 'public, max-age=0, must-revalidate',
+        'Vercel-CDN-Cache-Control' => 'public, s-maxage=300, stale-while-revalidate=3600',
+    ]);
+})->withoutMiddleware([
+    \Illuminate\Cookie\Middleware\EncryptCookies::class,
+    \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+    \Illuminate\Session\Middleware\StartSession::class,
+    \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+    \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
+])->name('sitemap');
 
 // Server-side watermarked public artwork endpoint (originals stay clean for Admin)
 Route::get('/artwork/{token}', [ArtworkController::class, 'show'])
