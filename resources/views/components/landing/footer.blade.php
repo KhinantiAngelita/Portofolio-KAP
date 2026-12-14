@@ -161,13 +161,14 @@
             </div>
             <div class="footer-nav-col">
                 <span class="footer-nav-title">Disciplines</span>
-                @foreach(\App\Models\Category::orderBy('order')->get() as $footerCat)
+                @php $footerCategories = isset($categories) ? $categories : \App\Models\Category::orderBy('order')->get(); @endphp
+                @foreach($footerCategories as $footerCat)
                     <a href="{{ route('landing.portfolio', ['category' => $footerCat->slug]) }}">{{ $footerCat->name }}</a>
                 @endforeach
             </div>
             <div class="footer-nav-col">
                 <span class="footer-nav-title">Studio</span>
-                <span class="footer-loc">{{ \App\Models\SiteSetting::get('location') ?: 'Jakarta, ID (GMT+7)' }}</span>
+                <span class="footer-loc">{{ !empty($settings['location']) ? $settings['location'] : (\App\Models\SiteSetting::get('location') ?: 'Jakarta, ID (GMT+7)') }}</span>
                 <a href="{{ route('admin.login') }}" class="footer-admin-link">Admin Portal ↗</a>
             </div>
         </div>

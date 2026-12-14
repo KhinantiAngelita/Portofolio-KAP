@@ -20,14 +20,32 @@ class LandingController extends Controller
         return SiteSetting::allKeyed();
     }
 
+    /**
+     * Attach Vercel Edge CDN stale-while-revalidate caching to public read-only pages.
+     * Dynamic updates propagate within 60s while visitors get ~50ms Edge responses.
+     */
+    private function edgeView(string $view, array $data)
+    {
+        $response = response()->view($view, $data);
+        if (app()->environment('production') || getenv('VERCEL') || getenv('VERCEL_ENV')) {
+            $response->headers->set('Cache-Control', 'public, max-age=0, must-revalidate');
+            $response->headers->set('CDN-Cache-Control', 'public, s-maxage=60, stale-while-revalidate=600');
+            $response->headers->set('Vercel-CDN-Cache-Control', 'public, s-maxage=60, stale-while-revalidate=600');
+        }
+        return $response;
+    }
+
     public function index()
     {
-        $featuredWorks = Portfolio::published()->featured()->with('category')->orderBy('order')->take(6)->get();
         $visualShots   = Portfolio::published()->with(['category', 'media'])->orderBy('order')->take(12)->get();
-        $categories    = Category::withCount('publishedPortfolios')->with(['publishedPortfolios' => function($q) { $q->orderBy('order'); }])->orderBy('order')->get();
+        $featuredWorks = $visualShots->where('is_featured', true)->take(6)->values();
+        if ($featuredWorks->isEmpty()) {
+            $featuredWorks = $visualShots->take(6)->values();
+        }
+        $categories    = Category::withCount('publishedPortfolios')->orderBy('order')->get();
         $settings      = $this->settings();
 
-        return view('landing.index', compact('featuredWorks', 'visualShots', 'categories', 'settings'));
+        return $this->edgeView('landing.index', compact('featuredWorks', 'visualShots', 'categories', 'settings'));
     }
 
     public function portfolio()
@@ -36,7 +54,7 @@ class LandingController extends Controller
         $categories = Category::withCount('publishedPortfolios')->orderBy('order')->get();
         $settings   = $this->settings();
 
-        return view('landing.portfolio', compact('portfolios', 'categories', 'settings'));
+        return $this->edgeView('landing.portfolio', compact('portfolios', 'categories', 'settings'));
     }
 
     public function show(Portfolio $portfolio)
@@ -44,7 +62,8 @@ class LandingController extends Controller
         if ($portfolio->status !== 'published') abort(404);
 
         $portfolio->load(['category', 'media']);
-        $settings = $this->settings();
+        $categories = Category::orderBy('order')->get();
+        $settings   = $this->settings();
 
         $slugMap = ['graphic-design'=>'graphic','video-editing'=>'video','motion-graphic'=>'motion','ui-ux'=>'uiux','web-dev'=>'webdev'];
 
@@ -57,17 +76,18 @@ class LandingController extends Controller
             $moreWorks  = $moreWorks->concat($additional);
         }
 
-        return view('landing.portfolio-detail', compact('portfolio', 'prevWork', 'nextWork', 'moreWorks', 'settings'));
+        return $this->edgeView('landing.portfolio-detail', compact('portfolio', 'prevWork', 'nextWork', 'moreWorks', 'categories', 'settings'));
     }
 
     public function about()
     {
         $totalWorks      = Portfolio::published()->count();
-        $categoriesCount = Category::count();
+        $categories      = Category::orderBy('order')->get();
+        $categoriesCount = $categories->count();
         $certificates    = Certificate::ordered()->get();
         $settings        = $this->settings();
 
-        return view('landing.about', compact('totalWorks', 'categoriesCount', 'certificates', 'settings'));
+        return $this->edgeView('landing.about', compact('totalWorks', 'categories', 'categoriesCount', 'certificates', 'settings'));
     }
 
     public function contact()

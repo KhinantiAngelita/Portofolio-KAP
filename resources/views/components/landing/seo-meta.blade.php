@@ -4,7 +4,17 @@
     $seoDesc  = $description ?? (!empty($settings['meta_description']) ? $settings['meta_description'] : 'Creative portfolio of Khinanti Angelita Puteri — Graphic Design, Motion, Video, UI/UX & Web Development.');
     $seoImage = $image ?? asset('images/og-cover.png');
     $seoUrl   = url()->current();
+    $mediaUrl = config('filesystems.disks.public.url');
+    $mediaOrigin = ($mediaUrl && ($p = parse_url($mediaUrl)) && !empty($p['scheme']) && !empty($p['host']))
+        ? ($p['scheme'] . '://' . $p['host'])
+        : null;
 @endphp
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+@if($mediaOrigin && $mediaOrigin !== url('/'))
+<link rel="preconnect" href="{{ $mediaOrigin }}" crossorigin>
+<link rel="dns-prefetch" href="{{ $mediaOrigin }}">
+@endif
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kap.">
 <meta property="og:title" content="{{ $seoTitle }}">
