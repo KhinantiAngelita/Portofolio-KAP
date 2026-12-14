@@ -195,6 +195,16 @@
         .inbox-snippet { font-size:12px; color:var(--soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
         .inbox-empty { padding:20px 0; text-align:center; font-size:12.5px; color:var(--soft); }
 
+        /* ── LOWER FEATURE SUMMARY CARDS (MATCHING STUDIO OVERVIEW) ── */
+        .modules-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:20px; margin-top:20px; }
+        .year-pills { display:flex; gap:6px; flex-wrap:wrap; padding:0 20px 14px; }
+        .year-pill {
+            font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+            font-size:11px; font-weight:600; padding:3px 9px; border-radius:6px;
+            background:#F4F8FE; border:1px solid var(--line); color:var(--mid);
+        }
+        body.site-dark .year-pill { background:#0E111E; border-color:rgba(255,255,255,0.10); color:#CBD5E1; }
+
         /* ── DARK MODE FOR DASHBOARD ── */
         body.site-dark .dash-hero,
         body.site-dark .panel-head,
@@ -229,6 +239,7 @@
 
         @media (max-width: 1120px) {
             .workspace-grid { grid-template-columns:1fr; }
+            .modules-grid { grid-template-columns:1fr; }
             .metrics-strip { grid-template-columns:repeat(2, 1fr); }
             .metric-cell:nth-child(2) { border-right:none; }
             .metric-cell:nth-child(1), .metric-cell:nth-child(2) { border-bottom:1px solid var(--line); }
@@ -425,6 +436,95 @@
                     </section>
 
                 </div>
+            </div>
+
+            {{-- Feature Summary Cards (Learning Tracker, Certificates, Portfolio Health) --}}
+            <div class="modules-grid">
+
+                {{-- 1. Learning Tracker --}}
+                <section class="panel-box">
+                    <div class="panel-head">
+                        <div class="panel-title">Learning Tracker</div>
+                        <a href="{{ route('admin.learning.index') }}" class="panel-link">Open →</a>
+                    </div>
+                    <div class="disc-list">
+                        @forelse($learningPlans as $plan)
+                            @php
+                                $tot  = max(1, (int) $plan->milestones_count);
+                                $done = (int) $plan->completed_milestones_count;
+                                $lpct = $plan->milestones_count > 0 ? round(($done / $tot) * 100) : 0;
+                            @endphp
+                            <a href="{{ route('admin.learning.show', $plan->id) }}" style="text-decoration:none;color:inherit;display:block;">
+                                <div class="disc-item-top">
+                                    <span class="disc-name">{{ Str::limit($plan->title, 28) }}</span>
+                                    <span class="disc-count">{{ $done }}/{{ $plan->milestones_count }} ({{ $lpct }}%)</span>
+                                </div>
+                                <div class="disc-bar"><div class="disc-fill" style="width:{{ max($lpct, 4) }}%"></div></div>
+                            </a>
+                        @empty
+                            <div class="inbox-empty">No learning plans yet. <a href="{{ route('admin.learning.index') }}" style="color:var(--cobalt);font-weight:600;">Start one →</a></div>
+                        @endforelse
+                    </div>
+                </section>
+
+                {{-- 2. Certificates & Credentials --}}
+                <section class="panel-box">
+                    <div class="panel-head">
+                        <div class="panel-title">Certificates ({{ $stats['certificates'] }})</div>
+                        <a href="{{ route('admin.certificates.index') }}" class="panel-link">Manage →</a>
+                    </div>
+                    <div class="inbox-list">
+                        @forelse($recentCertificates as $cert)
+                            <a href="{{ route('admin.certificates.index') }}" class="inbox-row">
+                                <div class="inbox-top">
+                                    <span class="inbox-from">{{ Str::limit($cert->title, 30) }}</span>
+                                    <span class="inbox-time">{{ $cert->year ?? '' }}</span>
+                                </div>
+                                <div class="inbox-snippet">{{ $cert->issuer ?? 'Credential' }}</div>
+                            </a>
+                        @empty
+                            <div class="inbox-empty">No certificates uploaded yet. <a href="{{ route('admin.certificates.index') }}" style="color:var(--cobalt);font-weight:600;">Add one →</a></div>
+                        @endforelse
+                    </div>
+                </section>
+
+                {{-- 3. Portfolio Content & Archive Audit --}}
+                <section class="panel-box">
+                    <div class="panel-head">
+                        <div class="panel-title">Portfolio Audit</div>
+                        <a href="{{ route('admin.portfolio.index') }}" class="panel-link">Review →</a>
+                    </div>
+                    <div class="health-list">
+                        <div class="health-row">
+                            <span class="health-k">Missing Description</span>
+                            <span class="health-v {{ $contentAudit['missing_desc'] > 0 ? 'warn' : 'on' }}">
+                                {{ $contentAudit['missing_desc'] > 0 ? $contentAudit['missing_desc'] . ' works' : 'All set' }}
+                            </span>
+                        </div>
+                        <div class="health-row">
+                            <span class="health-k">Missing Cover</span>
+                            <span class="health-v {{ $contentAudit['missing_thumb'] > 0 ? 'warn' : 'on' }}">
+                                {{ $contentAudit['missing_thumb'] > 0 ? $contentAudit['missing_thumb'] . ' works' : 'All set' }}
+                            </span>
+                        </div>
+                        <div class="health-row">
+                            <span class="health-k">Social Links</span>
+                            @php
+                                $socialSet = collect(['behance','dribbble','instagram','linkedin','github'])
+                                    ->filter(fn($k) => !empty($settings[$k]) && $settings[$k] !== '#')->count();
+                            @endphp
+                            <span class="health-v {{ $socialSet >= 2 ? 'on' : 'warn' }}">{{ $socialSet }} / 5 linked</span>
+                        </div>
+                    </div>
+                    @if(!empty($contentAudit['by_year']))
+                        <div class="year-pills">
+                            @foreach($contentAudit['by_year'] as $yr => $cnt)
+                                <span class="year-pill">{{ $yr }}: {{ $cnt }}</span>
+                            @endforeach
+                        </div>
+                    @endif
+                </section>
+
             </div>
 
         </main>

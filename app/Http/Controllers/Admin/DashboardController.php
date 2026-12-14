@@ -54,8 +54,9 @@ class DashboardController extends Controller
             'milestones as completed_milestones_count' => fn($q) => $q->where('is_completed', true),
         ])->latest()->take(3)->get();
 
-        $recentMessages = ContactMessage::latest()->take(3)->get();
-        $settings       = SiteSetting::allKeyed();
+        $recentCertificates = Certificate::latest()->take(3)->get();
+        $recentMessages     = ContactMessage::latest()->take(3)->get();
+        $settings           = SiteSetting::allKeyed();
 
         return view('admin.dashboard', compact(
             'stats',
@@ -63,6 +64,7 @@ class DashboardController extends Controller
             'categoryStats',
             'contentAudit',
             'learningPlans',
+            'recentCertificates',
             'recentMessages',
             'settings'
         ));
