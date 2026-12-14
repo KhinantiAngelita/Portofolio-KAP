@@ -36,16 +36,15 @@ class SiteSetting extends Model
     }
 
     /**
-     * Get all settings as key→value array (no cache, for admin panel).
+     * Get all settings as key→value array (cached per request/hour to avoid extra DB round-trips).
      * Returns empty array safely if table doesn't exist yet.
      */
     public static function allKeyed(): array
     {
         try {
-            if (!Schema::hasTable('site_settings')) {
-                return [];
-            }
-            return static::all()->pluck('value', 'key')->toArray();
+            return Cache::remember('site_settings', 3600, function () {
+                return static::all()->pluck('value', 'key')->toArray();
+            });
         } catch (\Exception $e) {
             return [];
         }

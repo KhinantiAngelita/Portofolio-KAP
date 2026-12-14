@@ -687,13 +687,13 @@
                             <div class="pin-slide-track">
                                 @foreach($slides as $sIdx => $slideUrl)
                                     <div class="pin-slide-item">
-                                        <img src="{{ $slideUrl }}" alt="{{ $work->title }} — Slide {{ $sIdx + 1 }}" loading="lazy">
+                                        <img src="{{ $slideUrl }}" alt="{{ $work->title }} — Slide {{ $sIdx + 1 }}" loading="lazy" decoding="async">
                                     </div>
                                 @endforeach
                             </div>
                         </div>
                     @elseif(!empty($slides))
-                        <img src="{{ $slides[0] }}" alt="{{ $work->title }}" loading="lazy" class="pin-main-img">
+                        <img src="{{ $slides[0] }}" alt="{{ $work->title }}" loading="lazy" decoding="async" class="pin-main-img">
                     @else
                         <div class="port-thumb-placeholder">
                             <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>

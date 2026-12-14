@@ -129,8 +129,14 @@ class Portfolio extends Model
         if (!$path) return null;
         if (str_starts_with($path, 'http')) return $path;
 
-        $wm = SiteSetting::get('protect_watermark', '1') === '1' ? '1' : '0';
-        return route('artwork.show', ['token' => ArtworkController::encodeToken($path), 'wm' => $wm]);
+        $wm = SiteSetting::get('protect_watermark', '1') === '1';
+
+        // Direct CDN/Storage fast-path when watermark is OFF or PHP-GD is unavailable (e.g. Vercel serverless)
+        if (!$wm || !extension_loaded('gd')) {
+            return Storage::disk('public')->url($path);
+        }
+
+        return route('artwork.show', ['token' => ArtworkController::encodeToken($path), 'wm' => '1']);
     }
 
     /** Public watermarked thumbnail URL */
