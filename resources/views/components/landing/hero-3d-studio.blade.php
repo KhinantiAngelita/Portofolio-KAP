@@ -797,13 +797,13 @@
         const w = Math.max(1, wrap.clientWidth || window.innerWidth);
         const h = Math.max(1, wrap.clientHeight || window.innerHeight);
         const aspect = w / h;
-        const portraitBoost = aspect < 1.05 ? Math.min(1, (1.05 - aspect) / 0.50) : 0;
-        const narrow = w < 1100 || aspect < 1.05;
+        const portraitBoost = aspect < 1.0 ? Math.min(1, (1.0 - aspect) / 0.50) : 0;
+        const narrow = w < 1100 || aspect < 1.0;
         return {
             pos: narrow
-                ? new THREE.Vector3(0, 1.96 + portraitBoost * 0.14, 7.65 + portraitBoost * 1.95)
+                ? new THREE.Vector3(0, 1.92 - portraitBoost * 0.04, 7.55 + portraitBoost * 1.15)
                 : new THREE.Vector3(0, 1.84, 6.72),
-            look: new THREE.Vector3(0, 1.48, -0.58),
+            look: new THREE.Vector3(0, 1.48 + portraitBoost * 0.22, -0.58),
         };
     }
 
@@ -912,6 +912,18 @@
     pegWall.receiveShadow = true;
     room.add(pegWall);
 
+    // Architectural Upper Studio Wall & Oak Crown Rail above Pegboard (eliminates empty sky band on tall 9:16 portrait screens!)
+    const matUpperWall = physMat(0xDCE7F7, 0.86, 0.0, 0.04, 0.8, 0.012);
+    const dayUpperWallC = new THREE.Color(0xDCE7F7), nightUpperWallC = new THREE.Color(0x161D33);
+    const upperStudioWall = new THREE.Mesh(new THREE.BoxGeometry(18.0, 7.2, 0.18), matUpperWall);
+    upperStudioWall.position.set(0, 9.15, -1.80);
+    upperStudioWall.receiveShadow = true;
+    room.add(upperStudioWall);
+    const pegCrownRail = new THREE.Mesh(new THREE.BoxGeometry(11.2, 0.14, 0.14), physMat(0xEAE2D6, 0.46, 0.02, 0.22, 0.35, 0.006));
+    pegCrownRail.position.set(-0.4, 5.62, -1.70);
+    pegCrownRail.receiveShadow = true;
+    room.add(pegCrownRail);
+
     // 3D Architectural Trim Molding & Baseboard Skirting along Pegboard Edges (gives real recessed wall depth!)
     const matTrimWood = physMat(0xEAE2D6, 0.46, 0.02, 0.22, 0.35, 0.006);
     const matShelfOak = physMat(0xD8B48A, 0.44, 0.02, 0.24, 0.35, 0.008);
@@ -954,6 +966,40 @@
     const deskTop = roundedBox(13.8, 0.22, 4.7, 0.12, matDesk, 0.025);
     deskTop.position.set(0, -0.02, 0.45);
     room.add(deskTop);
+
+    // Under-Desk Studio Apron, Shadowed Modesty Panel & Side Drawer Pedestals (anchors tall 9:16 portrait screens with zero empty blue void!)
+    const matUnderApron = physMat(0xC6C2D6, 0.72, 0.02, 0.06, 0.65, 0.010);
+    const matUnderBay   = physMat(0x9FA9C2, 0.88, 0.0, 0.02, 0.85, 0.014);
+    const dayUnderBayC  = new THREE.Color(0x9FA9C2), nightUnderBayC  = new THREE.Color(0x111526);
+    const dayApronC     = new THREE.Color(0xC6C2D6), nightApronC     = new THREE.Color(0x1E243B);
+    const matDrawerFace = physMat(0xEAE6F2, 0.54, 0.02, 0.12, 0.50, 0.008);
+    {
+        const deskApron = new THREE.Mesh(new THREE.BoxGeometry(13.2, 0.28, 0.18), matUnderApron);
+        deskApron.position.set(0, -0.24, 2.52);
+        deskApron.receiveShadow = true;
+        room.add(deskApron);
+
+        const underModesty = new THREE.Mesh(new THREE.BoxGeometry(18.0, 6.2, 0.20), matUnderBay);
+        underModesty.position.set(0, -3.22, 1.95);
+        underModesty.receiveShadow = true;
+        room.add(underModesty);
+
+        // Clean recessed front drawer bay framing under the desk lip
+        [-2.75, 2.75].forEach(dx => {
+            const ped = new THREE.Mesh(new THREE.BoxGeometry(2.25, 3.2, 0.36), matUnderApron);
+            ped.position.set(dx, -1.76, 2.28);
+            ped.receiveShadow = true;
+            room.add(ped);
+            [-0.78, -1.56, -2.34].forEach(dy => {
+                const face = roundedBox(2.04, 0.64, 0.06, 0.02, matDrawerFace, 0.008);
+                face.position.set(dx, dy, 2.48);
+                room.add(face);
+                const pull = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.045, 0.06), matBrass);
+                pull.position.set(dx, dy + 0.14, 2.53);
+                room.add(pull);
+            });
+        });
+    }
 
     // Soft Linear Contact AO Shadow where Pegboard Wall meets the Tabletop (instant architectural depth!)
     {
@@ -3849,8 +3895,8 @@
         const w = Math.max(1, wrap.clientWidth);
         const h = Math.max(1, wrap.clientHeight);
         const aspect = w / h;
-        const portraitBoost = aspect < 1.05 ? Math.min(1, (1.05 - aspect) / 0.50) : 0;
-        camera.fov = 33 + portraitBoost * 15;
+        const portraitBoost = aspect < 1.0 ? Math.min(1, (1.0 - aspect) / 0.50) : 0;
+        camera.fov = 33 + portraitBoost * 10;
         camera.aspect = aspect;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
@@ -3891,6 +3937,9 @@
         matPegboard.color.lerp(isNightMode ? nightPegTint : dayPegTint, lf);
         matDesk.color.lerp(isNightMode ? nightDeskC : dayDeskC, lf);
         matCream.color.lerp(isNightMode ? nightCreamC : dayCreamC, lf);
+        matUpperWall.color.lerp(isNightMode ? nightUpperWallC : dayUpperWallC, lf);
+        matUnderBay.color.lerp(isNightMode ? nightUnderBayC : dayUnderBayC, lf);
+        matUnderApron.color.lerp(isNightMode ? nightApronC : dayApronC, lf);
 
         // Animate Retractable Window Blinds (smooth open/close) + Spinning Vinyl Turntable + Live Analog Wall Clock!
         blindsProgress += ((blindsOpen ? 0 : 1) - blindsProgress) * 0.08;
