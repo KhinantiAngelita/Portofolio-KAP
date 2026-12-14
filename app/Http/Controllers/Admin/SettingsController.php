@@ -27,7 +27,8 @@ class SettingsController extends Controller
             'whatsapp'         => ['nullable', 'string', 'max:20'],
             'location'         => ['nullable', 'string', 'max:100'],
             'available'        => ['nullable', 'boolean'],
-            'cv_url'           => ['nullable', 'url'],
+            'cv_url'           => ['nullable', 'string', 'max:500'],
+            'cv_file'          => ['nullable', 'file', 'mimes:pdf', 'max:4096'],
             'behance'          => ['nullable', 'string', 'max:255'],
             'dribbble'         => ['nullable', 'string', 'max:255'],
             'instagram'        => ['nullable', 'string', 'max:255'],
@@ -54,15 +55,35 @@ class SettingsController extends Controller
             SiteSetting::set('avatar_url', $path);
         }
 
+        // Handle direct PDF CV upload (stores to Supabase S3 on Vercel / local disk on Laragon)
+        if ($request->hasFile('cv_file')) {
+            $oldCv = SiteSetting::get('cv_url');
+            if ($oldCv && !str_starts_with($oldCv, 'http')) {
+                Storage::disk('public')->delete($oldCv);
+            }
+            $cvPath = $request->file('cv_file')->store('profile', 'public');
+            SiteSetting::set('cv_url', $cvPath);
+        } elseif ($request->boolean('remove_cv')) {
+            $oldCv = SiteSetting::get('cv_url');
+            if ($oldCv && !str_starts_with($oldCv, 'http')) {
+                Storage::disk('public')->delete($oldCv);
+            }
+            SiteSetting::set('cv_url', '');
+        }
+
         // Save semua field lain
         $fields = [
             'name', 'tagline', 'bio', 'email', 'whatsapp', 'location',
-            'cv_url', 'behance', 'dribbble', 'instagram', 'linkedin', 'github',
+            'behance', 'dribbble', 'instagram', 'linkedin', 'github',
             'meta_title', 'meta_description',
         ];
 
         foreach ($fields as $field) {
             SiteSetting::set($field, $request->input($field, ''));
+        }
+
+        if (!$request->hasFile('cv_file') && !$request->boolean('remove_cv')) {
+            SiteSetting::set('cv_url', $request->input('cv_url', ''));
         }
 
         SiteSetting::set('available', $request->boolean('available') ? '1' : '0');

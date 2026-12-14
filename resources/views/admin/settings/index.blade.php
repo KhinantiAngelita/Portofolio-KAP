@@ -239,9 +239,27 @@
                                 value="{{ old('location', $settings['location'] ?? '') }}">
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="cv_url">CV / Resume URL <span class="form-hint">optional</span></label>
-                            <input type="url" id="cv_url" name="cv_url" class="form-input"
-                                placeholder="https://drive.google.com/…"
+                            <label class="form-label" for="cv_file">CV / Resume (PDF Upload or URL) <span class="form-hint">max 4MB PDF</span></label>
+                            <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap;">
+                                <label for="cv_file" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid rgba(46,103,200,0.28);background:rgba(46,103,200,0.06);color:#2E67C8;font-size:12px;font-weight:600;cursor:pointer;">
+                                    Upload PDF CV
+                                    <input type="file" id="cv_file" name="cv_file" accept="application/pdf" style="display:none;" onchange="document.getElementById('cvFileLabel').textContent = this.files[0]?.name || 'No file selected'">
+                                </label>
+                                <span id="cvFileLabel" style="font-size:12px;color:var(--soft);">
+                                    @if(!empty($settings['cv_url']))
+                                        Current: <a href="{{ str_starts_with($settings['cv_url'], 'http') ? $settings['cv_url'] : Storage::disk('public')->url($settings['cv_url']) }}" target="_blank" style="color:#2E67C8;font-weight:600;">View CV ↗</a>
+                                    @else
+                                        No PDF uploaded yet
+                                    @endif
+                                </span>
+                                @if(!empty($settings['cv_url']))
+                                    <label style="font-size:11.5px;color:#E05070;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
+                                        <input type="checkbox" name="remove_cv" value="1"> Remove
+                                    </label>
+                                @endif
+                            </div>
+                            <input type="text" id="cv_url" name="cv_url" class="form-input"
+                                placeholder="Or paste external URL (https://drive.google.com/…)"
                                 value="{{ old('cv_url', $settings['cv_url'] ?? '') }}">
                         </div>
                     </div>
@@ -330,7 +348,7 @@
                     <div class="form-group">
                         <label class="form-label" for="meta_title">Meta Title <span class="form-hint">max 60 chars</span></label>
                         <input type="text" id="meta_title" name="meta_title" class="form-input"
-                            placeholder="Creative Portfolio"
+                            placeholder="Kap."
                             maxlength="60"
                             value="{{ old('meta_title', $settings['meta_title'] ?? '') }}"
                             oninput="updateCount('meta_title','mt_count',60)">

@@ -76,9 +76,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Dashboard
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-        // Portfolio Bulk Upload, Quick Hide/Show & Admin Download (before resource route)
+        // Portfolio Bulk Upload, Drag-Reorder, Quick Hide/Show & Admin Download (before resource route)
         Route::get('/portfolio/bulk',                       [PortfolioController::class, 'bulk'])->name('portfolio.bulk');
         Route::post('/portfolio/bulk-store',                [PortfolioController::class, 'bulkStore'])->name('portfolio.bulk.store');
+        Route::post('/portfolio/reorder',                   [PortfolioController::class, 'reorder'])->name('portfolio.reorder');
         Route::get('/portfolio/{portfolio}/download',       [PortfolioController::class, 'download'])->name('portfolio.download');
         Route::patch('/portfolio/{portfolio}/toggle-status',[PortfolioController::class, 'toggleStatus'])->name('portfolio.toggle-status');
 

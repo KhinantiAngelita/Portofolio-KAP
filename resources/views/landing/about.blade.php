@@ -539,7 +539,12 @@
                 <a href="{{ route('landing.contact') }}" class="btn-dark">
                     <span>Get in touch ↗</span>
                 </a>
-                <a href="{{ !empty($settings['cv_url']) ? $settings['cv_url'] : route('landing.contact') }}" class="btn-outline" {{ !empty($settings['cv_url']) ? 'target="_blank" download' : '' }}>
+                @php
+                    $aboutCvHref = !empty($settings['cv_url'])
+                        ? (str_starts_with($settings['cv_url'], 'http') ? $settings['cv_url'] : Storage::disk('public')->url($settings['cv_url']))
+                        : route('landing.contact');
+                @endphp
+                <a href="{{ $aboutCvHref }}" class="btn-outline" {{ !empty($settings['cv_url']) ? 'target="_blank" rel="noopener"' : '' }}>
                     Download CV
                 </a>
             </div>

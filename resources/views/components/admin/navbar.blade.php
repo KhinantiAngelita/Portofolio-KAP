@@ -109,8 +109,8 @@
     font-family: 'DM Sans', sans-serif;
     font-size: 10px;
     color: rgba(138,127,168,0.5);
-    background: rgba(167,139,239,0.08);
-    border: 1px solid rgba(167,139,239,0.12);
+    background: rgba(46,103,200,0.08);
+    border: 1px solid rgba(46,103,200,0.14);
     padding: 2px 7px;
     border-radius: 5px;
     pointer-events: none;
@@ -128,17 +128,17 @@
     width: 38px; height: 38px;
     border-radius: 12px;
     background: none;
-    border: 1.5px solid rgba(167,139,239,0.12);
+    border: 1.5px solid rgba(28,24,41,0.12);
     cursor: pointer;
     display: flex; align-items: center; justify-content: center;
     font-size: 15px;
-    color: #4A4060;
+    color: #4A5268;
     position: relative;
     transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
 .topbar-icon-btn:hover {
-    background: rgba(167,139,239,0.08);
-    border-color: rgba(167,139,239,0.25);
+    background: rgba(46,103,200,0.08);
+    border-color: rgba(46,103,200,0.28);
     transform: translateY(-1px);
 }
 
@@ -155,7 +155,7 @@
 /* Divider */
 .topbar-divider {
     width: 1px; height: 28px;
-    background: rgba(167,139,239,0.15);
+    background: rgba(28,24,41,0.12);
     margin: 0 4px;
 }
 
@@ -213,7 +213,7 @@
     width: 220px;
     background: rgba(254,252,255,0.97);
     backdrop-filter: blur(20px);
-    border: 1px solid rgba(167,139,239,0.15);
+    border: 1px solid rgba(28,24,41,0.12);
     border-radius: 16px;
     box-shadow: 0 16px 48px rgba(26,21,40,0.12);
     padding: 8px;
@@ -231,7 +231,7 @@
 
 .dd-header {
     padding: 10px 12px 12px;
-    border-bottom: 1px solid rgba(167,139,239,0.1);
+    border-bottom: 1px solid rgba(28,24,41,0.08);
     margin-bottom: 6px;
 }
 .dd-name {
@@ -264,7 +264,7 @@
     transition: background 0.15s, color 0.15s;
 }
 .dd-item:hover {
-    background: rgba(167,139,239,0.07);
+    background: rgba(46,103,200,0.07);
     color: #1A1528;
 }
 .dd-item.danger:hover {
@@ -274,7 +274,7 @@
 .dd-item-icon { font-size: 14px; opacity: 0.6; }
 .dd-divider {
     height: 1px;
-    background: rgba(167,139,239,0.1);
+    background: rgba(46,103,200,0.10);
     margin: 6px 0;
 }
 
@@ -327,6 +327,12 @@
 
     {{-- Right --}}
     <div class="topbar-right">
+
+        {{-- Theme Toggle (Synced with Landing Page Dark Mode) --}}
+        <button type="button" class="topbar-icon-btn" id="adminThemeToggle" title="Toggle Dark / Light Mode" aria-label="Toggle dark mode">
+            <svg class="adm-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="adm-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
 
         {{-- Notifications --}}
         @php $navUnreadCount = \App\Models\ContactMessage::unread()->count(); @endphp
@@ -405,6 +411,26 @@
             document.getElementById('avatarDropdown')?.classList.remove('open');
             document.getElementById('avatarBtn')?.setAttribute('aria-expanded', false);
         }
+    });
+
+    // Synced Admin Dark Mode (shared with Landing Page localStorage.kap_theme)
+    const themeBtn = document.getElementById('adminThemeToggle');
+    function applyAdminTheme(dark, persist) {
+        document.documentElement.classList.toggle('site-dark', dark);
+        document.body.classList.toggle('site-dark', dark);
+        if (themeBtn) {
+            const moon = themeBtn.querySelector('.adm-moon');
+            const sun  = themeBtn.querySelector('.adm-sun');
+            if (moon) moon.style.display = dark ? 'none' : 'block';
+            if (sun)  sun.style.display  = dark ? 'block' : 'none';
+        }
+        if (persist) {
+            try { localStorage.setItem('kap_theme', dark ? 'dark' : 'light'); } catch (e) {}
+        }
+    }
+    try { applyAdminTheme(localStorage.getItem('kap_theme') === 'dark', false); } catch (e) {}
+    themeBtn?.addEventListener('click', () => {
+        applyAdminTheme(!document.body.classList.contains('site-dark'), true);
     });
 
     // ⌘K shortcut focuses search

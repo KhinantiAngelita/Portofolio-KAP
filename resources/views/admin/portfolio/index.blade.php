@@ -501,11 +501,12 @@
                     $thumb = $catEmojis[$slug] ?? ['emoji' => '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>', 'bg' => 'rgba(200,200,200,0.3)'];
                 @endphp
                 <div class="portfolio-card {{ $portfolio->status !== 'published' ? 'is-hidden-work' : '' }}"
+                     draggable="true"
                      data-id="{{ $portfolio->id }}"
                      data-cat="{{ $slug }}"
                      data-status="{{ $portfolio->status }}"
                      data-title="{{ strtolower($portfolio->title) }}"
-                     style="animation: fadeUp 0.45s cubic-bezier(0.16,1,0.3,1) {{ $i * 0.05 + 0.1 }}s both;">
+                     style="cursor: grab; animation: fadeUp 0.45s cubic-bezier(0.16,1,0.3,1) {{ min($i, 8) * 0.04 + 0.05 }}s both;">
 
                     <div class="card-thumb" style="background:{{ $thumb['bg'] }}">
                         @if($portfolio->thumbnail_url)
@@ -852,6 +853,57 @@ async function toggleVisibility(id) {
         showToast(' Gagal mengubah status');
     }
 }
+
+// ── Drag & Drop Reorder on Portfolio Grid ──
+(function () {
+    const grid = document.getElementById('portfolioGrid');
+    if (!grid) return;
+    let dragged = null;
+
+    grid.addEventListener('dragstart', (e) => {
+        const card = e.target.closest('.portfolio-card');
+        if (!card) return;
+        dragged = card;
+        card.style.opacity = '0.45';
+        e.dataTransfer.effectAllowed = 'move';
+    });
+
+    grid.addEventListener('dragend', () => {
+        if (dragged) dragged.style.opacity = '';
+        dragged = null;
+        grid.querySelectorAll('.portfolio-card').forEach(c => c.style.outline = '');
+    });
+
+    grid.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        const target = e.target.closest('.portfolio-card');
+        if (!dragged || !target || target === dragged) return;
+        const rect = target.getBoundingClientRect();
+        const before = (e.clientY - rect.top) < rect.height / 2 && (e.clientX - rect.left) < rect.width / 2;
+        grid.insertBefore(dragged, before ? target : target.nextSibling);
+    });
+
+    grid.addEventListener('drop', async (e) => {
+        e.preventDefault();
+        if (!dragged) return;
+        const ids = Array.from(grid.querySelectorAll('.portfolio-card')).map(c => Number(c.dataset.id));
+        try {
+            const res = await fetch('{{ route("admin.portfolio.reorder") }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': CSRF_TOKEN,
+                    'Accept': 'application/json',
+                },
+                body: JSON.stringify({ order: ids }),
+            });
+            if (!res.ok) throw new Error('Failed');
+            showToast('✓ Urutan karya disimpan!');
+        } catch (err) {
+            showToast('Gagal menyimpan urutan');
+        }
+    });
+})();
 </script>
 </body>
 </html>

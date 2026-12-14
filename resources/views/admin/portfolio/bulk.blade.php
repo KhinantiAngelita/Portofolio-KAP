@@ -480,8 +480,8 @@ function renderQueue() {
     });
 }
 
-// Client-side Canvas WebP optimizer (keeps sharp quality, shrinks huge files)
-function optimizeImage(file, maxWidth = 1800, quality = 0.85) {
+// Client-side Canvas WebP HD optimizer (Retina 2400px @ 92% quality — stays razor sharp!)
+function optimizeImage(file, maxWidth = 2400, quality = 0.92) {
     return new Promise(resolve => {
         const img = new Image();
         const url = URL.createObjectURL(file);
@@ -534,6 +534,67 @@ async function startBulkUpload() {
     uploadBtn.disabled = true;
     progressBox.classList.add('show');
 
+    const categoryId = document.getElementById('bulkCategory').value;
+    const workType   = document.getElementById('bulkType').value.trim();
+    const yearVal    = document.getElementById('bulkYear').value;
+    const statusVal  = document.getElementById('bulkStatus').value;
+    const toolsVal   = document.getElementById('bulkTools').value;
+
+    // Individual mode: upload sequentially (1 item per request) so Vercel's 4.5MB limit is NEVER hit!
+    if (bulkMode === 'individual') {
+        let uploadedCount = 0;
+        let lastRedirect = "{{ route('admin.portfolio.index') }}";
+        for (let i = 0; i < queue.length; i++) {
+            const item = queue[i];
+            const basePct = Math.round((i / queue.length) * 100);
+            progressLabel.textContent = compress
+                ? `Mengoptimasi & mengupload karya ${i + 1} / ${queue.length}…`
+                : `Mengupload karya ${i + 1} / ${queue.length}…`;
+            progressPct.textContent = basePct + '%';
+            progressFill.style.width = basePct + '%';
+
+            const finalFile = compress ? await optimizeImage(item.file) : item.file;
+            const itemFd = new FormData();
+            itemFd.append('_token', CSRF);
+            itemFd.append('mode', 'individual');
+            itemFd.append('category_id', categoryId);
+            itemFd.append('work_type', workType);
+            itemFd.append('year', yearVal);
+            itemFd.append('status', statusVal);
+            itemFd.append('tools_used', toolsVal);
+            itemFd.append('items[0][title]', (item.title || 'Untitled Work').trim().slice(0, 100));
+            itemFd.append('items[0][description]', (item.description || '').trim());
+            if (item.is_featured) itemFd.append('items[0][is_featured]', '1');
+            itemFd.append('items[0][thumbnail]', finalFile);
+
+            try {
+                const res = await fetch(BULK_URL, {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': CSRF },
+                    body: itemFd,
+                });
+                const json = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    throw new Error(json.message || `Gagal di karya #${i + 1} (HTTP ${res.status})`);
+                }
+                if (json.redirect) lastRedirect = json.redirect;
+                uploadedCount++;
+                const donePct = Math.round(((i + 1) / queue.length) * 100);
+                progressPct.textContent = donePct + '%';
+                progressFill.style.width = donePct + '%';
+            } catch (err) {
+                showError(err.message || `Upload gagal di karya #${i + 1}.`);
+                uploadBtn.disabled = false;
+                return;
+            }
+        }
+        progressLabel.textContent = `✓ ${uploadedCount} karya berhasil diupload!`;
+        progressPct.textContent = '100%';
+        progressFill.style.width = '100%';
+        setTimeout(() => { window.location.href = lastRedirect; }, 500);
+        return;
+    }
+
     const fd = new FormData();
     fd.append('_token', CSRF);
     fd.append('mode', bulkMode);
@@ -549,11 +610,11 @@ async function startBulkUpload() {
         fd.append('carousel_description', document.getElementById('carouselDesc').value.trim());
         if (document.getElementById('carouselFeatured').checked) fd.append('carousel_featured', '1');
     }
-    fd.append('category_id', document.getElementById('bulkCategory').value);
-    fd.append('work_type', document.getElementById('bulkType').value.trim());
-    fd.append('year', document.getElementById('bulkYear').value);
-    fd.append('status', document.getElementById('bulkStatus').value);
-    fd.append('tools_used', document.getElementById('bulkTools').value);
+    fd.append('category_id', categoryId);
+    fd.append('work_type', workType);
+    fd.append('year', yearVal);
+    fd.append('status', statusVal);
+    fd.append('tools_used', toolsVal);
 
     for (let i = 0; i < queue.length; i++) {
         const item = queue[i];

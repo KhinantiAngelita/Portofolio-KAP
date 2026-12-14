@@ -375,6 +375,23 @@ class PortfolioController extends Controller
         return back()->with('success', $msg);
     }
 
+    /**
+     * Save Drag & Drop order of portfolio works from Admin Grid.
+     */
+    public function reorder(Request $request)
+    {
+        $validated = $request->validate([
+            'order'   => ['required', 'array'],
+            'order.*' => ['integer', 'exists:portfolios,id'],
+        ]);
+
+        foreach ($validated['order'] as $idx => $id) {
+            Portfolio::where('id', $id)->update(['order' => $idx + 1]);
+        }
+
+        return response()->json(['ok' => true]);
+    }
+
     public function destroy(Portfolio $portfolio)
     {
         if ($portfolio->thumbnail_url) Storage::disk('public')->delete($portfolio->thumbnail_url);

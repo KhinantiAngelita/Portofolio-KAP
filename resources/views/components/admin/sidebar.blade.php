@@ -208,29 +208,144 @@ body.sb-collapsed .sb-collapse-btn svg {
 }
 .sb-overlay.show { display: block; opacity: 1; }
 
-/* ── GLOBAL EDITORIAL ADMIN THEME POLISH (APPLIES SEAMLESSLY ACROSS ALL ADMIN PAGES) ── */
+/* ── GLOBAL SWISS-EDITORIAL KAP STUDIO ADMIN THEME (DE-AI + FULL DARK MODE!) ── */
 :root { --sidebar-w: 256px; }
-body { background: #F7F5FB !important; -webkit-font-smoothing: antialiased; }
+body {
+    background-color: #F4F8FE !important;
+    background-image: radial-gradient(rgba(46, 103, 200, 0.06) 1px, transparent 1px) !important;
+    background-size: 20px 20px !important;
+    -webkit-font-smoothing: antialiased;
+}
 .admin-content { width: 100%; margin-left: auto; margin-right: auto; }
 .page-eyebrow {
-    font-size: 11px !important; font-weight: 700 !important; letter-spacing: 2.4px !important;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace !important;
+    font-size: 11px !important; font-weight: 700 !important; letter-spacing: 0.14em !important;
     text-transform: uppercase !important; color: #2E67C8 !important;
 }
 .page-eyebrow::before { display: none !important; }
 .btn-primary, .btn-save {
-    background: #1A1528 !important; color: #FFFFFF !important;
-    box-shadow: 0 2px 8px rgba(26, 21, 40, 0.12) !important;
-    transition: background 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease !important;
+    background: #1C1829 !important; color: #FFFFFF !important;
+    border-radius: 10px !important;
+    box-shadow: 0 2px 6px rgba(28, 24, 41, 0.12) !important;
+    transition: background 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease !important;
 }
 .btn-primary::before, .btn-save::before { display: none !important; }
 .btn-primary:hover, .btn-save:hover {
-    background: #2C2344 !important; transform: translateY(-1px) !important;
-    box-shadow: 0 6px 18px rgba(26, 21, 40, 0.18) !important;
+    background: #2E67C8 !important; transform: translateY(-1px) !important;
+    box-shadow: 0 6px 16px rgba(46, 103, 200, 0.24) !important;
 }
-.card, .stat-card, .form-section, .filter-bar, .portfolio-card, .save-bar, .settings-card {
-    border-color: rgba(26, 21, 40, 0.075) !important;
-    box-shadow: 0 1px 3px rgba(26, 21, 40, 0.03), 0 4px 14px rgba(26, 21, 40, 0.025) !important;
+/* Crisp architectural cards — zero bubbly AI glow or pastel rainbow top bars */
+.card, .stat-card, .section-card, .form-section, .filter-bar, .portfolio-card, .save-bar, .settings-card, .cat-card, .msg-card, .plan-card, .cert-card {
+    border-radius: 12px !important;
+    border: 1px solid rgba(28, 24, 41, 0.10) !important;
+    box-shadow: 0 1px 2px rgba(28, 24, 41, 0.04) !important;
 }
+.stat-card::before { display: none !important; }
+.stat-card:hover {
+    transform: translateY(-1px) !important;
+    border-color: rgba(46, 103, 200, 0.28) !important;
+    box-shadow: 0 6px 18px rgba(28, 24, 41, 0.06) !important;
+}
+.stat-icon-wrap {
+    width: 38px !important; height: 38px !important; border-radius: 9px !important;
+    background: #F4F8FE !important; border: 1px solid rgba(28, 24, 41, 0.09) !important;
+    color: #1C1829 !important;
+}
+.quick-btn {
+    border-style: solid !important; border-width: 1px !important;
+    border-color: rgba(28, 24, 41, 0.10) !important;
+    background: #F8FAFE !important; border-radius: 10px !important;
+}
+.quick-btn:hover {
+    background: #FFFFFF !important; border-color: #2E67C8 !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ── ADMIN DARK MODE (Synced with Landing Page localStorage.kap_theme) ── */
+html.site-dark body, body.site-dark {
+    background-color: #0E111E !important;
+    background-image: radial-gradient(rgba(148, 185, 255, 0.07) 1px, transparent 1px) !important;
+    color: #F4F7FC !important;
+}
+body.site-dark .topbar {
+    background: rgba(14, 17, 30, 0.88) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.09) !important;
+}
+body.site-dark .topbar-title,
+body.site-dark .page-title,
+body.site-dark .section-title,
+body.site-dark .stat-value,
+body.site-dark .work-title,
+body.site-dark .cat-row-name,
+body.site-dark .cat-row-count,
+body.site-dark .quick-btn-label,
+body.site-dark .card-section-title,
+body.site-dark .t-title,
+body.site-dark .dd-name,
+body.site-dark .toggle-label { color: #F4F7FC !important; }
+body.site-dark .page-subtitle,
+body.site-dark .stat-label,
+body.site-dark .work-desc,
+body.site-dark .quick-btn-sub,
+body.site-dark .form-hint,
+body.site-dark .toggle-sub,
+body.site-dark .t-desc,
+body.site-dark .topbar-breadcrumb { color: #94A3B8 !important; }
+body.site-dark .page-eyebrow { color: #7CB4FF !important; }
+body.site-dark .card,
+body.site-dark .stat-card,
+body.site-dark .section-card,
+body.site-dark .form-section,
+body.site-dark .filter-bar,
+body.site-dark .portfolio-card,
+body.site-dark .save-bar,
+body.site-dark .settings-card,
+body.site-dark .cat-card,
+body.site-dark .msg-card,
+body.site-dark .plan-card,
+body.site-dark .cert-card,
+body.site-dark .avatar-dropdown {
+    background: #15192B !important;
+    border-color: rgba(255, 255, 255, 0.10) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28) !important;
+}
+body.site-dark .stat-icon-wrap,
+body.site-dark .quick-btn,
+body.site-dark .topbar-search-input,
+body.site-dark .form-input,
+body.site-dark .form-textarea,
+body.site-dark .form-select {
+    background: #0E111E !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #F4F7FC !important;
+}
+body.site-dark .quick-btn:hover { border-color: #FFE566 !important; }
+body.site-dark .works-table th,
+body.site-dark .works-table td {
+    border-bottom-color: rgba(255, 255, 255, 0.07) !important;
+    color: #CBD5E1 !important;
+}
+body.site-dark .works-table tbody tr:hover { background: rgba(255, 255, 255, 0.03) !important; }
+body.site-dark .form-label { color: #CBD5E1 !important; }
+body.site-dark .topbar-icon-btn,
+body.site-dark .row-action-btn,
+body.site-dark .topbar-menu-btn {
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #CBD5E1 !important;
+}
+body.site-dark .topbar-icon-btn:hover { background: rgba(255, 255, 255, 0.08) !important; color: #FFE566 !important; }
+body.site-dark .btn-primary,
+body.site-dark .btn-save,
+body.site-dark .topbar-add-btn {
+    background: #FFE566 !important;
+    color: #121524 !important;
+}
+body.site-dark .btn-primary:hover,
+body.site-dark .btn-save:hover,
+body.site-dark .topbar-add-btn:hover { background: #FFF099 !important; }
+body.site-dark .dd-item { color: #CBD5E1 !important; }
+body.site-dark .dd-item:hover { background: rgba(255, 255, 255, 0.06) !important; color: #FFFFFF !important; }
+body.site-dark .dd-header, body.site-dark .dd-divider { border-color: rgba(255, 255, 255, 0.08) !important; }
 
 /* ── COLLAPSED / MINIMIZED STATE (DESKTOP) ── */
 @media (min-width: 901px) {
