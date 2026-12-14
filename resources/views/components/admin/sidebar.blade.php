@@ -209,7 +209,6 @@ body.sb-collapsed .sb-collapse-btn svg {
 .sb-overlay.show { display: block; opacity: 1; }
 
 /* ── GLOBAL CLEAN STUDIO ADMIN DESIGN SYSTEM (MATCHES DASHBOARD ACROSS ALL PAGES) ── */
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
 :root {
     --sidebar-w: 256px;
     --font-display: 'Syne', sans-serif;
