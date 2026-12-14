@@ -50,8 +50,13 @@ class LandingController extends Controller
 
     public function portfolio()
     {
-        $portfolios = Portfolio::published()->with(['category', 'media'])->orderBy('order')->orderByDesc('year')->get();
-        $categories = Category::withCount('publishedPortfolios')->orderBy('order')->get();
+        $portfolios = Portfolio::published()
+            ->select(['id', 'category_id', 'work_type', 'title', 'description', 'thumbnail_url', 'tools_used', 'year', 'is_featured', 'order'])
+            ->with(['category:id,name,slug,icon', 'media:id,portfolio_id,media_url,media_type,order'])
+            ->orderBy('order')
+            ->orderByDesc('year')
+            ->get();
+        $categories = Category::select(['id', 'name', 'slug', 'icon', 'order'])->orderBy('order')->get();
         $settings   = $this->settings();
 
         return $this->edgeView('landing.portfolio', compact('portfolios', 'categories', 'settings'));
@@ -61,19 +66,32 @@ class LandingController extends Controller
     {
         if ($portfolio->status !== 'published') abort(404);
 
-        $portfolio->load(['category', 'media']);
-        $categories = Category::orderBy('order')->get();
+        $portfolio->load(['category:id,name,slug,icon', 'media:id,portfolio_id,media_url,media_type,video_embed_url,caption,order']);
+        $categories = Category::select(['id', 'name', 'slug', 'order'])->orderBy('order')->get();
         $settings   = $this->settings();
 
-        $slugMap = ['graphic-design'=>'graphic','video-editing'=>'video','motion-graphic'=>'motion','ui-ux'=>'uiux','web-dev'=>'webdev'];
+        $navCols  = ['id', 'category_id', 'title', 'thumbnail_url', 'year', 'work_type'];
+        $prevWork = Portfolio::published()->select($navCols)->where('id', '<', $portfolio->id)->with('category:id,name,slug')->orderByDesc('id')->first();
+        $nextWork = Portfolio::published()->select($navCols)->where('id', '>', $portfolio->id)->with('category:id,name,slug')->orderBy('id')->first();
 
-        $prevWork = Portfolio::published()->where('id', '<', $portfolio->id)->with('category')->orderByDesc('id')->first();
-        $nextWork = Portfolio::published()->where('id', '>', $portfolio->id)->with('category')->orderBy('id')->first();
+        $moreWorks = Portfolio::published()
+            ->select($navCols)
+            ->where('id', '!=', $portfolio->id)
+            ->where('category_id', $portfolio->category_id)
+            ->with('category:id,name,slug,icon')
+            ->orderByDesc('year')
+            ->take(3)
+            ->get();
 
-        $moreWorks = Portfolio::published()->where('id', '!=', $portfolio->id)->where('category_id', $portfolio->category_id)->with('category')->orderByDesc('year')->take(3)->get();
         if ($moreWorks->count() < 3) {
-            $additional = Portfolio::published()->whereNotIn('id', $moreWorks->pluck('id')->push($portfolio->id))->with('category')->orderByDesc('year')->take(3 - $moreWorks->count())->get();
-            $moreWorks  = $moreWorks->concat($additional);
+            $additional = Portfolio::published()
+                ->select($navCols)
+                ->whereNotIn('id', $moreWorks->pluck('id')->push($portfolio->id))
+                ->with('category:id,name,slug,icon')
+                ->orderByDesc('year')
+                ->take(3 - $moreWorks->count())
+                ->get();
+            $moreWorks = $moreWorks->concat($additional);
         }
 
         return $this->edgeView('landing.portfolio-detail', compact('portfolio', 'prevWork', 'nextWork', 'moreWorks', 'categories', 'settings'));

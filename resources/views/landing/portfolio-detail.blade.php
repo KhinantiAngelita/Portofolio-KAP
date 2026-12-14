@@ -47,17 +47,15 @@
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=2">
     <link rel="apple-touch-icon" href="{{ asset('images/kap-favicon.png') }}?v=2">
 
-    {{-- Open Graph --}}
-    <meta property="og:title"       content="{{ $portfolio->title }}">
-    <meta property="og:description" content="{{ $metaDesc }}">
-    @if($portfolio->thumbnail_url)
-    <meta property="og:image"       content="{{ $portfolio->public_thumbnail_url }}">
-    @endif
+    @include('components.landing.seo-meta', [
+        'title'       => $portfolio->title . ' — ' . $siteTitle,
+        'description' => $metaDesc,
+        'image'       => $portfolio->thumbnail_url ? $portfolio->public_thumbnail_url : null,
+    ])
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
 
     <style>
         *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
@@ -761,7 +759,7 @@
 
 @include('components.landing.footer')
 
-<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script>
 // ── Carousel Stage ──
 const totalSlides = {{ $imageSlides->count() }};

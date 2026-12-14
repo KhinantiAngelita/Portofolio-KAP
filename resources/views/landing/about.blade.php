@@ -301,8 +301,6 @@
         }
 
     </style>
-    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
     @include('components.landing.studio-theme')
     <style>
         /* ── INTERACTIVE 3D STUDIO ID LANYARD BADGE ── */
@@ -800,6 +798,9 @@
         el.addEventListener('mouseleave',()=>{ring.style.width='32px';ring.style.height='32px';});
     });
     
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script>
     // Lenis Smooth Momentum Scroll
     if (typeof Lenis !== 'undefined') {
         const lenis = new Lenis({

@@ -14,57 +14,63 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $stats = [
-            'total'           => Portfolio::count(),
-            'published'       => Portfolio::where('status', 'published')->count(),
-            'featured'        => Portfolio::where('is_featured', true)->count(),
-            'drafts'          => Portfolio::where('status', 'draft')->count(),
-            'categories'      => Category::count(),
-            'certificates'    => Certificate::count(),
-            'unread_messages' => ContactMessage::where('status', 'unread')->count(),
-            'total_messages'  => ContactMessage::count(),
-        ];
+        // Single aggregate query for portfolio stats (replaces 4 separate COUNT round-trips)
+        $pAgg = Portfolio::selectRaw(
+            "COUNT(*) as total, "
+            . "SUM(CASE WHEN status = 'published' THEN 1 ELSE 0 END) as published, "
+            . "SUM(CASE WHEN is_featured = true THEN 1 ELSE 0 END) as featured, "
+            . "SUM(CASE WHEN status = 'draft' THEN 1 ELSE 0 END) as drafts"
+        )->first();
 
-        $recentWorks = Portfolio::with(['category'])
-            ->withCount('media')
-            ->latest()
-            ->take(7)
-            ->get();
+        // Single aggregate query for message stats (replaces 2 separate COUNT round-trips)
+        $mAgg = ContactMessage::selectRaw(
+            "COUNT(*) as total, "
+            . "SUM(CASE WHEN status = 'unread' THEN 1 ELSE 0 END) as unread"
+        )->first();
 
         $categoryStats = Category::withCount([
             'portfolios',
             'portfolios as published_count' => fn($q) => $q->where('status', 'published'),
         ])->orderBy('order')->get();
 
-        // Actionable portfolio content audit
-        $contentAudit = [
-            'missing_desc'  => Portfolio::where(fn($q) => $q->whereNull('description')->orWhere('description', ''))->count(),
-            'missing_thumb' => Portfolio::where(fn($q) => $q->whereNull('thumbnail_url')->orWhere('thumbnail_url', ''))->count(),
-            'by_year'       => Portfolio::selectRaw('year, COUNT(*) as total')
-                ->whereNotNull('year')
-                ->groupBy('year')
-                ->orderByDesc('year')
-                ->take(4)
-                ->pluck('total', 'year')
-                ->toArray(),
+        $stats = [
+            'total'           => (int) ($pAgg->total ?? 0),
+            'published'       => (int) ($pAgg->published ?? 0),
+            'featured'        => (int) ($pAgg->featured ?? 0),
+            'drafts'          => (int) ($pAgg->drafts ?? 0),
+            'categories'      => $categoryStats->count(),
+            'certificates'    => Certificate::count(),
+            'unread_messages' => (int) ($mAgg->unread ?? 0),
+            'total_messages'  => (int) ($mAgg->total ?? 0),
         ];
 
-        $learningPlans = LearningPlan::withCount([
-            'milestones',
-            'milestones as completed_milestones_count' => fn($q) => $q->where('is_completed', true),
-        ])->latest()->take(3)->get();
+        $recentWorks = Portfolio::select(['id', 'category_id', 'title', 'description', 'thumbnail_url', 'year', 'status', 'created_at'])
+            ->with(['category:id,name,icon'])
+            ->latest()
+            ->take(7)
+            ->get();
 
-        $recentCertificates = Certificate::latest()->take(3)->get();
-        $recentMessages     = ContactMessage::latest()->take(3)->get();
-        $settings           = SiteSetting::allKeyed();
+        $learningPlans = LearningPlan::select(['id', 'title', 'created_at'])
+            ->withCount([
+                'milestones',
+                'milestones as completed_milestones_count' => fn($q) => $q->where('is_completed', true),
+            ])
+            ->latest()
+            ->take(3)
+            ->get();
+
+        $recentMessages = ContactMessage::select(['id', 'name', 'message', 'created_at'])
+            ->latest()
+            ->take(3)
+            ->get();
+
+        $settings = SiteSetting::allKeyed();
 
         return view('admin.dashboard', compact(
             'stats',
             'recentWorks',
             'categoryStats',
-            'contentAudit',
             'learningPlans',
-            'recentCertificates',
             'recentMessages',
             'settings'
         ));

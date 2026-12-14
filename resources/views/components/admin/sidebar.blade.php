@@ -697,3 +697,10 @@ function closeMobileSidebar() {
     document.body.style.overflow = '';
 }
 </script>
+<style>
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.14s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+</style>
+<script type="speculationrules">
+{"prefetch":[{"where":{"and":[{"href_matches":"/admin/*"},{"not":{"href_matches":"/admin/logout"}},{"not":{"href_matches":"/admin/portfolio/*/download"}}]},"eagerness":"moderate"}]}
+</script>

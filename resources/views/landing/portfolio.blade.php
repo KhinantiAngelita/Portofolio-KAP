@@ -563,8 +563,6 @@
         }
 
     </style>
-    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
     @include('components.landing.studio-theme')
     <style>
         /* Archive Gallery Override: Soft Blue + Warm Yellow Wash ONLY in Top Header, Pure Crisp White Behind Collage Grid! */
@@ -682,18 +680,19 @@
                onclick="handleItemClick(event, this)">
 
                 <div class="port-item-thumb thumb-{{ $css }}">
+                    @php $isAboveFold = $loop->index < 4; @endphp
                     @if($slideCount > 1)
                         <div class="pin-slide-viewport">
                             <div class="pin-slide-track">
                                 @foreach($slides as $sIdx => $slideUrl)
                                     <div class="pin-slide-item">
-                                        <img src="{{ $slideUrl }}" alt="{{ $work->title }} — Slide {{ $sIdx + 1 }}" loading="lazy" decoding="async">
+                                        <img src="{{ $slideUrl }}" alt="{{ $work->title }} — Slide {{ $sIdx + 1 }}" loading="{{ ($isAboveFold && $sIdx === 0) ? 'eager' : 'lazy' }}" @if($isAboveFold && $sIdx === 0) fetchpriority="high" @endif decoding="async">
                                     </div>
                                 @endforeach
                             </div>
                         </div>
                     @elseif(!empty($slides))
-                        <img src="{{ $slides[0] }}" alt="{{ $work->title }}" loading="lazy" decoding="async" class="pin-main-img">
+                        <img src="{{ $slides[0] }}" alt="{{ $work->title }}" loading="{{ $isAboveFold ? 'eager' : 'lazy' }}" @if($isAboveFold) fetchpriority="high" @endif decoding="async" class="pin-main-img">
                     @else
                         <div class="port-thumb-placeholder">
                             <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
@@ -1113,6 +1112,9 @@ function setGridCols(n) {
     applyFilters();
 })();
 
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
 // Lenis Smooth Momentum Scroll
 if (typeof Lenis !== 'undefined') {
     const lenis = new Lenis({

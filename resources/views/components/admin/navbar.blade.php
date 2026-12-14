@@ -334,8 +334,8 @@
             <svg class="adm-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
         </button>
 
-        {{-- Notifications --}}
-        @php $navUnreadCount = \App\Models\ContactMessage::unread()->count(); @endphp
+        {{-- Notifications (reuse dashboard $stats when available to avoid duplicate DB round-trip) --}}
+        @php $navUnreadCount = isset($stats['unread_messages']) ? (int) $stats['unread_messages'] : \App\Models\ContactMessage::unread()->count(); @endphp
         <a href="{{ route('admin.messages.index', ['status' => 'unread']) }}" class="topbar-icon-btn" title="{{ $navUnreadCount > 0 ? $navUnreadCount . ' unread messages' : 'Messages' }}" aria-label="Notifications">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0;" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
             @if($navUnreadCount > 0)

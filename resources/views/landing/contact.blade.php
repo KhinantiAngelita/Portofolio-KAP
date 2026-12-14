@@ -250,8 +250,6 @@
         }
 
     </style>
-    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
     @include('components.landing.studio-theme')
 </head>
 <body>
@@ -454,6 +452,9 @@
         btn.disabled = true;
     });
     
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script>
     // Lenis Smooth Momentum Scroll
     if (typeof Lenis !== 'undefined') {
         const lenis = new Lenis({
