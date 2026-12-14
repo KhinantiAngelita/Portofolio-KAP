@@ -208,37 +208,115 @@ body.sb-collapsed .sb-collapse-btn svg {
 }
 .sb-overlay.show { display: block; opacity: 1; }
 
-/* ── GLOBAL CLEAN STUDIO ADMIN SURFACE (ZERO DOT-GRID NOISE, ZERO AI BOUNCE) ── */
+/* ── GLOBAL CLEAN STUDIO ADMIN DESIGN SYSTEM (MATCHES DASHBOARD ACROSS ALL PAGES) ── */
 :root { --sidebar-w: 256px; }
 body {
     background: #F6F7F9 !important;
     background-image: none !important;
+    color: #18181B;
     -webkit-font-smoothing: antialiased;
 }
-.admin-content { width: 100%; margin-left: auto; margin-right: auto; }
+.admin-content { width: 100%; max-width: 1320px; margin-left: auto; margin-right: auto; }
 .page-eyebrow { display: none !important; }
-.btn-primary, .btn-save {
+.page-title {
+    font-family: 'Syne', sans-serif !important;
+    font-size: 24px !important; font-weight: 800 !important;
+    letter-spacing: -0.6px !important; color: #18181B !important;
+}
+.page-subtitle { font-size: 13px !important; color: #71717A !important; }
+
+/* Primary & Add buttons — flat Ink -> Cobalt hover, zero gradient shine */
+.btn-primary, .btn-save, .btn-add, .topbar-add-btn {
     background: #18181B !important; color: #FFFFFF !important;
+    border: 1px solid #18181B !important;
     border-radius: 8px !important;
     box-shadow: none !important;
-    transition: background 0.15s ease !important;
+    transition: background 0.15s ease, border-color 0.15s ease !important;
 }
-.btn-primary::before, .btn-save::before { display: none !important; }
-.btn-primary:hover, .btn-save:hover {
-    background: #2E67C8 !important; transform: none !important;
-    box-shadow: none !important;
+.btn-primary::before, .btn-save::before, .btn-add::before, .topbar-add-btn::before { display: none !important; }
+.btn-primary:hover, .btn-save:hover, .btn-add:hover, .topbar-add-btn:hover {
+    background: #2E67C8 !important; border-color: #2E67C8 !important;
+    transform: none !important; box-shadow: none !important; opacity: 1 !important;
 }
-.card, .stat-card, .section-card, .form-section, .filter-bar, .portfolio-card, .save-bar, .settings-card, .cat-card, .msg-card, .plan-card, .cert-card {
+
+/* All cards, panels, tables & containers — flat 10px radius, 1px #E4E7EC border, zero shadow */
+.card, .stat-card, .section-card, .form-section, .filter-bar, .portfolio-card,
+.save-bar, .settings-card, .cat-card, .msg-card, .plan-card, .cert-card,
+.table-wrap, .settings-nav, .pin-card {
+    background: #FFFFFF !important;
     border-radius: 10px !important;
     border: 1px solid #E4E7EC !important;
     box-shadow: none !important;
 }
-.stat-card::before { display: none !important; }
-.stat-card:hover {
+.stat-card::before, .plan-card::before, .cat-card::before { display: none !important; }
+.stat-card:hover, .portfolio-card:hover, .cat-card:hover, .cert-card:hover, .plan-card:hover, .msg-card:hover {
     transform: none !important;
-    border-color: #CBD2DF !important;
+    border-color: #A1A1AA !important;
     box-shadow: none !important;
 }
+
+/* Unified monochrome tags & clean status text (zero pastel rainbow pills) */
+.cat-pill, .card-cat, .card-cat.graphic-design, .card-cat.motion-graphic,
+.card-cat.video-editing, .card-cat.ui-ux, .card-cat.web-dev,
+.cat-pill.graphic-design, .cat-pill.motion-graphic, .cat-pill.video-editing,
+.cat-pill.ui-ux, .cat-pill.web-dev {
+    background: #F6F7F9 !important;
+    color: #52525B !important;
+    border: 1px solid #E4E7EC !important;
+    border-radius: 6px !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    padding: 2px 8px !important;
+}
+.status-badge {
+    background: transparent !important;
+    color: #52525B !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+.status-badge.published::before { background: #16A34A !important; width: 6px !important; height: 6px !important; }
+.status-badge.draft::before     { background: #D97706 !important; width: 6px !important; height: 6px !important; }
+
+/* Filter tabs — crisp neutral pills */
+.filter-tab, .tab-btn, .settings-tab {
+    border-radius: 8px !important;
+    border: 1px solid transparent !important;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+}
+.filter-tab.active, .tab-btn.active, .settings-tab.active {
+    background: #18181B !important;
+    color: #FFFFFF !important;
+    border-color: #18181B !important;
+}
+
+/* Tables across all admin pages */
+.admin-content table th {
+    background: #FAFAFB !important;
+    border-bottom: 1px solid #E4E7EC !important;
+    color: #71717A !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+}
+.admin-content table td {
+    border-bottom: 1px solid #F1F3F5 !important;
+    color: #52525B !important;
+}
+.admin-content table tbody tr:hover { background: #FAFAFB !important; }
+
+/* Form inputs, selects & textareas */
+.form-input, .form-textarea, .form-select, .search-input, .filter-select {
+    border-radius: 8px !important;
+    border: 1px solid #E4E7EC !important;
+    background: #FFFFFF !important;
+    color: #18181B !important;
+    box-shadow: none !important;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus, .search-input:focus {
+    border-color: #18181B !important;
+    box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.06) !important;
+}
+
 .stat-icon-wrap {
     width: 34px !important; height: 34px !important; border-radius: 8px !important;
     background: #F6F7F9 !important; border: 1px solid #E4E7EC !important;
@@ -256,13 +334,13 @@ body {
 
 /* ── ADMIN DARK MODE (Synced with Landing Page localStorage.kap_theme) ── */
 html.site-dark body, body.site-dark {
-    background-color: #0E111E !important;
-    background-image: radial-gradient(rgba(148, 185, 255, 0.07) 1px, transparent 1px) !important;
-    color: #F4F7FC !important;
+    background: #0E111E !important;
+    background-image: none !important;
+    color: #F4F4F5 !important;
 }
 body.site-dark .topbar {
-    background: rgba(14, 17, 30, 0.88) !important;
-    border-bottom-color: rgba(255, 255, 255, 0.09) !important;
+    background: #121626 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
 }
 body.site-dark .topbar-title,
 body.site-dark .page-title,
@@ -275,7 +353,9 @@ body.site-dark .quick-btn-label,
 body.site-dark .card-section-title,
 body.site-dark .t-title,
 body.site-dark .dd-name,
-body.site-dark .toggle-label { color: #F4F7FC !important; }
+body.site-dark .toggle-label,
+body.site-dark .card-title,
+body.site-dark .msg-sender { color: #F4F4F5 !important; }
 body.site-dark .page-subtitle,
 body.site-dark .stat-label,
 body.site-dark .work-desc,
@@ -283,8 +363,8 @@ body.site-dark .quick-btn-sub,
 body.site-dark .form-hint,
 body.site-dark .toggle-sub,
 body.site-dark .t-desc,
-body.site-dark .topbar-breadcrumb { color: #94A3B8 !important; }
-body.site-dark .page-eyebrow { color: #7CB4FF !important; }
+body.site-dark .topbar-breadcrumb,
+body.site-dark .status-badge { color: #A1A1AA !important; }
 body.site-dark .card,
 body.site-dark .stat-card,
 body.site-dark .section-card,
@@ -297,45 +377,66 @@ body.site-dark .cat-card,
 body.site-dark .msg-card,
 body.site-dark .plan-card,
 body.site-dark .cert-card,
+body.site-dark .table-wrap,
+body.site-dark .settings-nav,
+body.site-dark .pin-card,
 body.site-dark .avatar-dropdown {
     background: #15192B !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+    box-shadow: none !important;
+}
+body.site-dark .cat-pill, body.site-dark .card-cat {
+    background: #0E111E !important;
+    color: #CBD5E1 !important;
     border-color: rgba(255, 255, 255, 0.10) !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28) !important;
+}
+body.site-dark .filter-tab.active, body.site-dark .tab-btn.active, body.site-dark .settings-tab.active {
+    background: #FFE566 !important;
+    color: #121524 !important;
+    border-color: #FFE566 !important;
 }
 body.site-dark .stat-icon-wrap,
 body.site-dark .quick-btn,
 body.site-dark .topbar-search-input,
 body.site-dark .form-input,
 body.site-dark .form-textarea,
-body.site-dark .form-select {
+body.site-dark .form-select,
+body.site-dark .search-input,
+body.site-dark .filter-select {
     background: #0E111E !important;
-    border-color: rgba(255, 255, 255, 0.12) !important;
-    color: #F4F7FC !important;
+    border-color: rgba(255, 255, 255, 0.11) !important;
+    color: #F4F4F5 !important;
 }
-body.site-dark .quick-btn:hover { border-color: #FFE566 !important; }
-body.site-dark .works-table th,
-body.site-dark .works-table td {
-    border-bottom-color: rgba(255, 255, 255, 0.07) !important;
+body.site-dark .admin-content table th {
+    background: #111525 !important;
+    border-bottom-color: rgba(255, 255, 255, 0.09) !important;
+    color: #A1A1AA !important;
+}
+body.site-dark .admin-content table td {
+    border-bottom-color: rgba(255, 255, 255, 0.06) !important;
     color: #CBD5E1 !important;
 }
-body.site-dark .works-table tbody tr:hover { background: rgba(255, 255, 255, 0.03) !important; }
+body.site-dark .admin-content table tbody tr:hover { background: rgba(255, 255, 255, 0.025) !important; }
 body.site-dark .form-label { color: #CBD5E1 !important; }
 body.site-dark .topbar-icon-btn,
 body.site-dark .row-action-btn,
 body.site-dark .topbar-menu-btn {
-    border-color: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 255, 255, 0.11) !important;
     color: #CBD5E1 !important;
 }
-body.site-dark .topbar-icon-btn:hover { background: rgba(255, 255, 255, 0.08) !important; color: #FFE566 !important; }
+body.site-dark .topbar-icon-btn:hover { background: rgba(255, 255, 255, 0.07) !important; color: #FFE566 !important; }
 body.site-dark .btn-primary,
 body.site-dark .btn-save,
+body.site-dark .btn-add,
 body.site-dark .topbar-add-btn {
     background: #FFE566 !important;
+    border-color: #FFE566 !important;
     color: #121524 !important;
 }
 body.site-dark .btn-primary:hover,
 body.site-dark .btn-save:hover,
-body.site-dark .topbar-add-btn:hover { background: #FFF099 !important; }
+body.site-dark .btn-add:hover,
+body.site-dark .topbar-add-btn:hover { background: #FFF099 !important; border-color: #FFF099 !important; }
 body.site-dark .dd-item { color: #CBD5E1 !important; }
 body.site-dark .dd-item:hover { background: rgba(255, 255, 255, 0.06) !important; color: #FFFFFF !important; }
 body.site-dark .dd-header, body.site-dark .dd-divider { border-color: rgba(255, 255, 255, 0.08) !important; }
