@@ -209,21 +209,70 @@ body.sb-collapsed .sb-collapse-btn svg {
 .sb-overlay.show { display: block; opacity: 1; }
 
 /* ── GLOBAL CLEAN STUDIO ADMIN DESIGN SYSTEM (MATCHES DASHBOARD ACROSS ALL PAGES) ── */
-:root { --sidebar-w: 256px; }
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root {
+    --sidebar-w: 256px;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+}
+body, input, textarea, select, button {
+    font-family: var(--font-body) !important;
+}
 body {
     background: #F6F7F9 !important;
     background-image: none !important;
     color: #18181B;
+    font-size: 13px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
 }
 .admin-content { width: 100%; max-width: 1320px; margin-left: auto; margin-right: auto; }
 .page-eyebrow { display: none !important; }
+
+/* 1. Headline (Page Title) — Unified Syne 800 24px across all menus */
 .page-title {
-    font-family: 'Syne', sans-serif !important;
+    font-family: var(--font-display) !important;
     font-size: 24px !important; font-weight: 800 !important;
-    letter-spacing: -0.6px !important; color: #18181B !important;
+    letter-spacing: -0.6px !important; line-height: 1.15 !important;
+    color: #18181B !important;
 }
-.page-subtitle { font-size: 13px !important; color: #71717A !important; }
+.page-subtitle, .page-sub {
+    font-family: var(--font-body) !important;
+    font-size: 13px !important; font-weight: 400 !important;
+    line-height: 1.5 !important; color: #71717A !important;
+}
+
+/* 2. Sub-Headline (Card / Section / Modal Titles) — Unified DM Sans 700 14px */
+.section-title, .card-section-title, .modal-title, .empty-title, .topbar-title {
+    font-family: var(--font-body) !important;
+    font-size: 14px !important; font-weight: 700 !important;
+    letter-spacing: -0.2px !important; line-height: 1.3 !important;
+    color: #18181B !important;
+}
+
+/* 3. Metric / Stat Numbers — Unified Syne 800 Tabular */
+.stat-value, .cat-count-num {
+    font-family: var(--font-display) !important;
+    font-weight: 800 !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+/* 4. Body, Card Titles, Table Cells & Form Labels — Unified DM Sans */
+.card-title, .work-title, .t-title, .cat-name, .cat-row-name, .plan-title, .cert-title, .msg-sender {
+    font-family: var(--font-body) !important;
+    font-size: 13.5px !important; font-weight: 600 !important;
+    letter-spacing: -0.1px !important;
+}
+.form-label {
+    font-family: var(--font-body) !important;
+    font-size: 11.5px !important; font-weight: 600 !important;
+    letter-spacing: 0.05em !important;
+}
+.btn-primary, .btn-save, .btn-add, .topbar-add-btn, .filter-tab, .tab-btn, .settings-tab, .quick-btn-label {
+    font-family: var(--font-body) !important;
+    font-size: 13px !important; font-weight: 600 !important;
+    letter-spacing: 0 !important;
+}
 
 /* Primary & Add buttons — flat Ink -> Cobalt hover, zero gradient shine */
 .btn-primary, .btn-save, .btn-add, .topbar-add-btn {
