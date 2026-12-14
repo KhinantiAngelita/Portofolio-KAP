@@ -65,7 +65,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     // Guest only
     Route::middleware('guest')->group(function () {
         Route::get('/login',  [AdminAuthController::class, 'showLogin'])->name('login');
-        Route::post('/login', [AdminAuthController::class, 'login'])->name('login.post');
+        Route::post('/login', [AdminAuthController::class, 'login'])->middleware('throttle:10,1')->name('login.post');
     });
 
     Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
