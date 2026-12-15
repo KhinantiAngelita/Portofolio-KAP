@@ -146,31 +146,117 @@
             will-change: transform;
         }
 
-        /* ── PIXAR / AFTER-EFFECTS PER-CHARACTER CHAIN-REACTION KAP. LOGO REVEAL + GRADIENT POP-OUT ── */
+        /* ── PURE GPU-COMPOSITED (120FPS ZERO-LAG) KAP. LOGO REVEAL + LIGHT-WAVE POP-OUT ── */
+        .kap-wave-wrap {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        /* Luminous radial light-wave washing across the surrounding background on pop-out (transform+opacity ONLY = 0 lag!) */
+        .kap-light-wave-1 {
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                rgba(46, 103, 200, 0.0) 28%,
+                rgba(74, 137, 235, 0.24) 52%,
+                rgba(255, 229, 102, 0.22) 68%,
+                rgba(74, 137, 235, 0.0) 82%
+            );
+            opacity: 0;
+            transform: scale(0.2) translateZ(0);
+            will-change: transform, opacity;
+            animation: kapLightWaveExpand 1.15s 2.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .kap-light-wave-2 {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                rgba(255, 229, 102, 0.18) 0%,
+                rgba(46, 103, 200, 0.14) 44%,
+                rgba(46, 103, 200, 0.0) 74%
+            );
+            opacity: 0;
+            transform: scale(0.35) translateZ(0);
+            will-change: transform, opacity;
+            animation: kapAmbientBloom 1.25s 2.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes kapLightWaveExpand {
+            0%   { opacity: 0;    transform: scale(0.22) translateZ(0); }
+            22%  { opacity: 0.95; }
+            100% { opacity: 0;    transform: scale(3.4)  translateZ(0); }
+        }
+        @keyframes kapAmbientBloom {
+            0%   { opacity: 0;    transform: scale(0.35) translateZ(0); }
+            35%  { opacity: 0.85; transform: scale(1.65) translateZ(0); }
+            100% { opacity: 0.35; transform: scale(2.15) translateZ(0); }
+        }
+        html.site-dark .kap-light-wave-1,
+        body.site-dark .kap-light-wave-1 {
+            background: radial-gradient(circle,
+                rgba(116, 185, 255, 0.0) 28%,
+                rgba(116, 185, 255, 0.26) 52%,
+                rgba(255, 229, 102, 0.20) 68%,
+                rgba(116, 185, 255, 0.0) 82%
+            );
+        }
+
+        /* Static GPU-cached drop shadow on outer wrapper (NEVER animated per frame -> zero lag!) */
+        .kap-logo-shadow-wrap {
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 14px 24px rgba(23, 59, 138, 0.20));
+        }
+        html.site-dark .kap-logo-shadow-wrap,
+        body.site-dark .kap-logo-shadow-wrap {
+            filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.45));
+        }
+
         .kap-exact-stage {
             position: relative;
-            width: clamp(142px, 16.5vw, 198px);
+            width: clamp(142px, 16.5vw, 196px);
             aspect-ratio: 745 / 641;
             user-select: none;
             pointer-events: none;
             perspective: 900px;
-            will-change: transform, filter;
+            will-change: transform;
             animation: kapStageChoreography 3.45s 0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        /* Stage physics: subtle thud on K slam, micro-tap on dot land, then bold Emphasize Pop-Out! */
+        /* Pure transform-only stage physics (120fps silky smooth!) */
         @keyframes kapStageChoreography {
-            0%, 20%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); filter: drop-shadow(0 0 0 rgba(46,103,200,0)); }
-            24%       { transform: translate3d(0, 4px, 0) scale(1.016, 0.984) rotate(0deg); }
+            0%, 20%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+            24%       { transform: translate3d(0, 4px, 0) scale(1.015, 0.985) rotate(0deg); }
             30%       { transform: translate3d(0, -1px, 0) scale(0.996, 1.004) rotate(0deg); }
             35%, 64%  { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-            67%       { transform: translate3d(0, 2px, 0) scale(1.008, 0.992) rotate(0deg); }
-            72%       { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); filter: drop-shadow(0 0 0 rgba(46,103,200,0)); }
-            /* Beat 5: Crisp Anticipation Crouch -> Catchy Emphasize Pop-Out! */
-            77%       { transform: translate3d(0, 3px, 0) scale(0.92) rotate(1.2deg); filter: drop-shadow(0 4px 10px rgba(46,103,200,0.08)); }
-            86%       { transform: translate3d(0, -6px, 0) scale(1.14) rotate(-1.8deg); filter: drop-shadow(0 18px 34px rgba(46,103,200,0.28)); }
-            93%       { transform: translate3d(0, 1px, 0) scale(1.02) rotate(0.4deg); filter: drop-shadow(0 12px 24px rgba(46,103,200,0.20)); }
-            100%      { transform: translate3d(0, 0, 0) scale(1.05) rotate(0deg); filter: drop-shadow(0 14px 28px rgba(46,103,200,0.24)); }
+            67%       { transform: translate3d(0, 2px, 0) scale(1.007, 0.993) rotate(0deg); }
+            72%       { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+            /* Beat 5: Crisp Anticipation Crouch -> Silky Emphasize Pop-Out! */
+            76%       { transform: translate3d(0, 3px, 0) scale(0.92) rotate(1.2deg); }
+            85%       { transform: translate3d(0, -6px, 0) scale(1.15) rotate(-1.6deg); }
+            93%       { transform: translate3d(0, 1px, 0) scale(1.02) rotate(0.3deg); }
+            100%      { transform: translate3d(0, 0, 0) scale(1.05) rotate(0deg); }
         }
+
+        /* Ink group fades out cleanly as gradient cross-fades in -> 0px black outline fringe! */
+        .kap-ink-group {
+            position: absolute;
+            inset: 0;
+            will-change: opacity;
+            animation: kapInkFadeOut 0.42s 2.54s ease-out forwards;
+        }
+        @keyframes kapInkFadeOut {
+            0%   { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
         .kap-char-layer {
             position: absolute;
             inset: 0;
@@ -253,15 +339,13 @@
             100% { opacity: 1; transform: translate3d(0, 0, 0)           scale(1, 1); }
         }
 
-        /* 5. EXACT SILHOUETTE DESIGN-SYSTEM GRADIENT MORPH (Cobalt -> Azure -> Butter Yellow!) */
+        /* 5. CLEAN VIBRANT COBALT -> ROYAL AZURE -> ICE-SKY GRADIENT (Zero Muddy Midpoint, Zero Black Outline, Pure Opacity = 120fps!) */
         .kap-grad-overlay {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(122deg, #1E4FA8 0%, #2E67C8 32%, #4A89EB 58%, #FFE566 96%);
-            background-size: 220% 220%;
-            background-position: 0% 50%;
+            background: linear-gradient(132deg, #173B8A 0%, #2E67C8 42%, #4E92F5 76%, #8BC4FF 100%);
             -webkit-mask-size: contain;
             mask-size: contain;
             -webkit-mask-repeat: no-repeat;
@@ -269,19 +353,16 @@
             -webkit-mask-position: center;
             mask-position: center;
             opacity: 0;
-            clip-path: inset(0% 100% 0% 0%);
-            will-change: opacity, clip-path, background-position;
-            animation: kapGradMorph 0.78s 2.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: opacity;
+            animation: kapGradFadeIn 0.42s 2.54s ease-out forwards;
         }
-        @keyframes kapGradMorph {
-            0%   { opacity: 0; clip-path: inset(0% 100% 0% 0%); background-position: 0% 50%; }
-            20%  { opacity: 1; }
-            100% { opacity: 1; clip-path: inset(0% 0% 0% 0%);   background-position: 100% 50%; }
+        @keyframes kapGradFadeIn {
+            0%   { opacity: 0; }
+            100% { opacity: 1; }
         }
         html.site-dark .kap-grad-overlay,
         body.site-dark .kap-grad-overlay {
-            background: linear-gradient(122deg, #4A89EB 0%, #74B9FF 42%, #FFE566 92%);
-            background-size: 220% 220%;
+            background: linear-gradient(132deg, #F4F8FF 0%, #8AC4FF 45%, #4A89EB 100%);
         }
 
         /* Cozy Midnight Dark Mode Splash Screen */
@@ -5108,6 +5189,10 @@
     ══════════════════════════════════════════ --}}
     <div class="splash-screen" id="splashScreen" aria-label="Loading Kap Studio">
     <script>try{var _ne=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];window.__kapSplashActive=!(_ne&&_ne.type==='back_forward');}catch(e){window.__kapSplashActive=true;}</script>
+        <div class="kap-wave-wrap" aria-hidden="true">
+            <div class="kap-light-wave-1"></div>
+            <div class="kap-light-wave-2"></div>
+        </div>
         <div class="splash-figma-stage" id="splashLogoStage">
             @php
                 $kapPartUri = function (string $file): string {
@@ -5118,12 +5203,16 @@
                 };
                 $kapFullMaskUri = $kapPartUri('kap-logo.png');
             @endphp
-            <div class="kap-exact-stage" role="img" aria-label="Kap.">
-                <img src="{{ $kapPartUri('kap-part-k.png') }}"   width="745" height="641" alt="" class="kap-char-layer kap-char-k">
-                <img src="{{ $kapPartUri('kap-part-a.png') }}"   width="745" height="641" alt="" class="kap-char-layer kap-char-a">
-                <img src="{{ $kapPartUri('kap-part-p.png') }}"   width="745" height="641" alt="" class="kap-char-layer kap-char-p">
-                <img src="{{ $kapPartUri('kap-part-dot.png') }}" width="745" height="641" alt="" class="kap-char-layer kap-char-dot">
-                <div class="kap-grad-overlay" aria-hidden="true" style="-webkit-mask-image:url('{{ $kapFullMaskUri }}');mask-image:url('{{ $kapFullMaskUri }}');"></div>
+            <div class="kap-logo-shadow-wrap">
+                <div class="kap-exact-stage" role="img" aria-label="Kap.">
+                    <div class="kap-ink-group">
+                        <img src="{{ $kapPartUri('kap-part-k.png') }}"   width="745" height="641" alt="" class="kap-char-layer kap-char-k">
+                        <img src="{{ $kapPartUri('kap-part-a.png') }}"   width="745" height="641" alt="" class="kap-char-layer kap-char-a">
+                        <img src="{{ $kapPartUri('kap-part-p.png') }}"   width="745" height="641" alt="" class="kap-char-layer kap-char-p">
+                        <img src="{{ $kapPartUri('kap-part-dot.png') }}" width="745" height="641" alt="" class="kap-char-layer kap-char-dot">
+                    </div>
+                    <div class="kap-grad-overlay" aria-hidden="true" style="-webkit-mask-image:url('{{ $kapFullMaskUri }}');mask-image:url('{{ $kapFullMaskUri }}');"></div>
+                </div>
             </div>
         </div>
         <div class="splash-figma-zoom"><span id="splashCounter">00</span>%</div>
