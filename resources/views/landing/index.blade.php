@@ -382,12 +382,12 @@
             }
         }
 
-        /* 3. "p" — Curved Swoop Arc + Whip-Skew Brake + Damped Follow-Through (Overlaps with "a"!) */
+        /* 3. "p" — Curved Swoop Arc + Whip-Skew Brake + Sympathetic Reaction Dip when Dot taps its shoulder! */
         .kap-char-p {
             opacity: 0;
             transform-origin: 78% 60%;
             transform: translate3d(104px, 14px, 0) skewX(-24deg) scale(1.16, 0.86);
-            animation: kapCharPWhip 0.84s 1.12s linear forwards;
+            animation: kapCharPWhip 0.96s 1.12s linear forwards;
         }
         @keyframes kapCharPWhip {
             0% {
@@ -395,27 +395,33 @@
                 transform: translate3d(104px, 14px, 0) skewX(-24deg) scale(1.16, 0.86);
                 animation-timing-function: cubic-bezier(0.22, 0.78, 0.36, 1);
             }
-            14% { opacity: 1; }
-            /* Curved upward swoop arc mid-flight (no robotic straight line!) */
-            28% {
+            12% { opacity: 1; }
+            /* Curved upward swoop arc mid-flight */
+            24% {
                 opacity: 1;
                 transform: translate3d(32px, -10px, 0) skewX(-18deg) scale(1.10, 0.91);
                 animation-timing-function: cubic-bezier(0.18, 0.90, 0.32, 1);
             }
-            /* Hard brake against "a": inertial forward skew + volume-preserving vertical stretch */
-            50% {
+            /* Hard brake against "a" */
+            42% {
                 opacity: 1;
                 transform: translate3d(-7px, 2px, 0) skewX(12deg) scale(0.91, 1.10);
                 animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
             }
-            70% {
+            56% {
                 opacity: 1;
-                transform: translate3d(3px, -0.8px, 0) skewX(-4deg) scale(1.03, 0.97);
-                animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+                transform: translate3d(2px, -0.5px, 0) skewX(-3deg) scale(1.02, 0.98);
+                animation-timing-function: ease-out;
             }
-            86% {
+            /* Secondary Action: Subtle sympathetic dip right when Blue Dot taps "p"'s shoulder (~1.73s)! */
+            64% {
                 opacity: 1;
-                transform: translate3d(-1px, 0, 0) skewX(1.2deg) scale(0.99, 1.01);
+                transform: translate3d(0, 3.5px, 0) skewX(1.5deg) scale(1.05, 0.95);
+                animation-timing-function: cubic-bezier(0.22, 0.85, 0.36, 1);
+            }
+            78% {
+                opacity: 1;
+                transform: translate3d(0, -1.5px, 0) skewX(-0.8deg) scale(0.985, 1.015);
                 animation-timing-function: ease-out;
             }
             100% {
@@ -424,7 +430,7 @@
             }
         }
 
-        /* 4. "." — Playful Luxo-Ball Dot (Restored v2-ago favorite trajectory: bounce -> hang -> tap "p" -> hop -> land!) */
+        /* 4. "." — Beloved v2-ago Trajectory Enhanced with Velocity-Aligned Stretch, Volume Conservation & Per-Arc Easing! */
         .kap-char-dot {
             position: absolute;
             inset: 0;
@@ -439,26 +445,78 @@
             mask-position: center;
             opacity: 0;
             transform-origin: 96% 68%;
-            transform: translate3d(-240px, -105px, 0) scale(0.76, 1.22);
+            transform: translate3d(-240px, -105px, 0) rotate(-18deg) scale(0.84, 1.19);
             will-change: transform, opacity;
-            animation: kapCharDotJourney 2.28s 0.04s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            animation: kapCharDotJourney 2.28s 0.04s linear forwards;
         }
         html.site-dark .kap-char-dot,
         body.site-dark .kap-char-dot {
             background: #FFE566;
         }
         @keyframes kapCharDotJourney {
-            0%   { opacity: 0; transform: translate3d(-240px, -105px, 0) scale(0.76, 1.22); }
-            5%   { opacity: 1; }
-            15%  { opacity: 1; transform: translate3d(-110px, 14px, 0)   scale(1.36, 0.64); }
-            28%  { opacity: 1; transform: translate3d(-32px, -106px, 0)  scale(0.88, 1.14); }
-            48%  { opacity: 1; transform: translate3d(-14px, -118px, 0)  scale(1.02, 0.98); }
-            65%  { opacity: 1; transform: translate3d(-24px, -98px, 0)   scale(0.94, 1.08); }
-            74%  { opacity: 1; transform: translate3d(-28px, -44px, 0)   scale(1.28, 0.72); }
-            82%  { opacity: 1; transform: translate3d(-8px, -76px, 0)    scale(0.88, 1.15); }
-            90%  { opacity: 1; transform: translate3d(0, 2.5px, 0)       scale(1.34, 0.68); }
-            95%  { opacity: 1; transform: translate3d(0, -5px, 0)        scale(0.92, 1.10); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0)           scale(1, 1); }
+            0% {
+                opacity: 0;
+                transform: translate3d(-240px, -105px, 0) rotate(-18deg) scale(0.84, 1.19);
+                animation-timing-function: cubic-bezier(0.55, 0.04, 0.86, 0.45);
+            }
+            5% { opacity: 1; }
+            /* Center slam (volume-preserving 1.30 x 0.77 = 1.00) -> launches K! */
+            15% {
+                opacity: 1;
+                transform: translate3d(-110px, 14px, 0) rotate(0deg) scale(1.30, 0.77);
+                animation-timing-function: cubic-bezier(0.20, 0.86, 0.34, 1);
+            }
+            /* Rebound stretch aligned along upward-right arc */
+            28% {
+                opacity: 1;
+                transform: translate3d(-32px, -106px, 0) rotate(14deg) scale(0.89, 1.12);
+                animation-timing-function: cubic-bezier(0.35, 0.05, 0.65, 0.95);
+            }
+            /* Weightless round hang at peak */
+            48% {
+                opacity: 1;
+                transform: translate3d(-14px, -118px, 0) rotate(0deg) scale(1, 1);
+                animation-timing-function: cubic-bezier(0.52, 0.04, 0.86, 0.45);
+            }
+            /* Accelerating drop toward "p"'s shoulder */
+            65% {
+                opacity: 1;
+                transform: translate3d(-24px, -98px, 0) rotate(-6deg) scale(0.92, 1.09);
+                animation-timing-function: cubic-bezier(0.55, 0.05, 0.88, 0.45);
+            }
+            /* Crisp volume-preserving tap on "p" (1.24 x 0.81 = 1.00 -> triggers "p"'s sympathetic dip!) */
+            74% {
+                opacity: 1;
+                transform: translate3d(-28px, -44px, 0) rotate(0deg) scale(1.24, 0.81);
+                animation-timing-function: cubic-bezier(0.20, 0.88, 0.34, 1);
+            }
+            /* Playful hop apex (round & light!) */
+            82% {
+                opacity: 1;
+                transform: translate3d(-8px, -76px, 0) rotate(10deg) scale(0.92, 1.09);
+                animation-timing-function: cubic-bezier(0.55, 0.04, 0.88, 0.45);
+            }
+            /* Bullseye landing squash (1.28 x 0.78 = 1.00) */
+            90% {
+                opacity: 1;
+                transform: translate3d(0, 2.5px, 0) rotate(0deg) scale(1.28, 0.78);
+                animation-timing-function: cubic-bezier(0.22, 0.85, 0.36, 1);
+            }
+            /* Follow-through micro-rebound */
+            95% {
+                opacity: 1;
+                transform: translate3d(0, -5px, 0) rotate(0deg) scale(0.91, 1.10);
+                animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+            }
+            98% {
+                opacity: 1;
+                transform: translate3d(0, 0.8px, 0) rotate(0deg) scale(1.04, 0.96);
+                animation-timing-function: ease-out;
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1);
+            }
         }
 
         /* 1B. Dynamic Ground Contact Shadow beneath Kap. (Responds to K slam, dot hop & pop-out!) */
