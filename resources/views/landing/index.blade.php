@@ -519,35 +519,6 @@
             }
         }
 
-        /* 1B. Dynamic Ground Contact Shadow beneath Kap. (Responds to K slam, dot hop & pop-out!) */
-        .kap-ground-shadow {
-            width: clamp(118px, 14vw, 166px);
-            height: 18px;
-            margin-top: 10px;
-            border-radius: 50%;
-            background: radial-gradient(ellipse at center, rgba(23, 59, 138, 0.24) 0%, rgba(23, 59, 138, 0.09) 46%, rgba(23, 59, 138, 0) 74%);
-            opacity: 0;
-            transform: scale(0.28, 0.5) translateZ(0);
-            will-change: transform, opacity;
-            pointer-events: none;
-            animation: kapGroundShadowAnim 3.45s 0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        @keyframes kapGroundShadowAnim {
-            0%, 10%   { opacity: 0;    transform: scale(0.25, 0.5) translateZ(0); }
-            15%       { opacity: 0.45; transform: scale(0.45, 0.7) translateZ(0); }
-            24%       { opacity: 0.92; transform: scale(1.06, 1.05) translateZ(0); }
-            32%       { opacity: 0.72; transform: scale(0.92, 0.92) translateZ(0); }
-            64%       { opacity: 0.78; transform: scale(0.98, 0.96) translateZ(0); }
-            68%       { opacity: 0.88; transform: scale(1.04, 1.02) translateZ(0); }
-            76%       { opacity: 0.95; transform: scale(1.08, 1.05) translateZ(0); }
-            85%       { opacity: 0.52; transform: scale(1.24, 0.82) translateZ(0); }
-            100%      { opacity: 0.68; transform: scale(1.12, 0.92) translateZ(0); }
-        }
-        html.site-dark .kap-ground-shadow,
-        body.site-dark .kap-ground-shadow {
-            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.18) 48%, rgba(0, 0, 0, 0) 76%);
-        }
-
         /* 4B. Minimal 2px Bottom Hairline Progress Bar (GPU scaleX only — replaces 00% text!) */
         .kap-hairline-track {
             position: absolute;
@@ -5453,7 +5424,6 @@
                     <div class="kap-grad-overlay" aria-hidden="true" style="-webkit-mask-image:url('{{ $kapFullMaskUri }}');mask-image:url('{{ $kapFullMaskUri }}');"></div>
                 </div>
             </div>
-            <div class="kap-ground-shadow" aria-hidden="true"></div>
         </div>
         <div class="kap-hairline-track" aria-hidden="true"><div class="kap-hairline-fill" id="splashHairlineFill"></div></div>
     </div>
