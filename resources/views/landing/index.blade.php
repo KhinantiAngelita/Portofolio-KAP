@@ -424,7 +424,7 @@
             }
         }
 
-        /* 4. "." — True Per-Keyframe Gravity Arcs (ease-in fall, ease-out rise, snappy 2-frame contact squash — Pixar Luxo feel!) */
+        /* 4. "." — Playful Luxo-Ball Dot (Restored v2-ago favorite trajectory: bounce -> hang -> tap "p" -> hop -> land!) */
         .kap-char-dot {
             position: absolute;
             inset: 0;
@@ -439,80 +439,26 @@
             mask-position: center;
             opacity: 0;
             transform-origin: 96% 68%;
-            transform: translate3d(-195px, -112px, 0) scale(0.82);
+            transform: translate3d(-240px, -105px, 0) scale(0.76, 1.22);
             will-change: transform, opacity;
-            animation: kapCharDotJourney 2.32s 0.04s linear forwards;
+            animation: kapCharDotJourney 2.28s 0.04s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
         }
         html.site-dark .kap-char-dot,
         body.site-dark .kap-char-dot {
             background: #FFE566;
         }
         @keyframes kapCharDotJourney {
-            /* Arc 1: Gravity drop from upper-left to center floor (triggers K!) */
-            0% {
-                opacity: 0;
-                transform: translate3d(-195px, -112px, 0) scale(0.84, 1.16);
-                animation-timing-function: cubic-bezier(0.55, 0.04, 0.88, 0.45);
-            }
-            4% { opacity: 1; }
-            15% {
-                opacity: 1;
-                transform: translate3d(-102px, 16px, 0) scale(0.88, 1.14);
-                animation-timing-function: ease-out;
-            }
-            17% {
-                opacity: 1;
-                transform: translate3d(-96px, 20px, 0) scale(1.28, 0.74);
-                animation-timing-function: cubic-bezier(0.20, 0.85, 0.35, 1);
-            }
-            /* Arc 2: Weightless high parabolic arc over K's crown while K & a assemble */
-            38% {
-                opacity: 1;
-                transform: translate3d(-44px, -114px, 0) scale(1, 1);
-                animation-timing-function: cubic-bezier(0.45, 0.05, 0.75, 0.35);
-            }
-            /* Arc 3: Drops & does a crisp, fleeting 2-frame tap on K's upper-right curve */
-            64% {
-                opacity: 1;
-                transform: translate3d(-14px, -64px, 0) scale(0.92, 1.10);
-                animation-timing-function: ease-out;
-            }
-            66% {
-                opacity: 1;
-                transform: translate3d(-12px, -60px, 0) scale(1.20, 0.82);
-                animation-timing-function: cubic-bezier(0.20, 0.88, 0.36, 1);
-            }
-            /* Crisp playful little hop over the edge */
-            77% {
-                opacity: 1;
-                transform: translate3d(-3px, -96px, 0) scale(1, 1);
-                animation-timing-function: cubic-bezier(0.55, 0.04, 0.88, 0.45);
-            }
-            /* Arc 4: Bullseye gravity drop straight onto final period coordinate! */
-            88% {
-                opacity: 1;
-                transform: translate3d(0, 0, 0) scale(0.90, 1.12);
-                animation-timing-function: ease-out;
-            }
-            90% {
-                opacity: 1;
-                transform: translate3d(0, 2px, 0) scale(1.26, 0.76);
-                animation-timing-function: cubic-bezier(0.22, 0.85, 0.36, 1);
-            }
-            95% {
-                opacity: 1;
-                transform: translate3d(0, -6px, 0) scale(0.94, 1.06);
-                animation-timing-function: cubic-bezier(0.55, 0.05, 0.85, 0.45);
-            }
-            98% {
-                opacity: 1;
-                transform: translate3d(0, 0.5px, 0) scale(1.04, 0.96);
-                animation-timing-function: ease-out;
-            }
-            100% {
-                opacity: 1;
-                transform: translate3d(0, 0, 0) scale(1, 1);
-            }
+            0%   { opacity: 0; transform: translate3d(-240px, -105px, 0) scale(0.76, 1.22); }
+            5%   { opacity: 1; }
+            15%  { opacity: 1; transform: translate3d(-110px, 14px, 0)   scale(1.36, 0.64); }
+            28%  { opacity: 1; transform: translate3d(-32px, -106px, 0)  scale(0.88, 1.14); }
+            48%  { opacity: 1; transform: translate3d(-14px, -118px, 0)  scale(1.02, 0.98); }
+            65%  { opacity: 1; transform: translate3d(-24px, -98px, 0)   scale(0.94, 1.08); }
+            74%  { opacity: 1; transform: translate3d(-28px, -44px, 0)   scale(1.28, 0.72); }
+            82%  { opacity: 1; transform: translate3d(-8px, -76px, 0)    scale(0.88, 1.15); }
+            90%  { opacity: 1; transform: translate3d(0, 2.5px, 0)       scale(1.34, 0.68); }
+            95%  { opacity: 1; transform: translate3d(0, -5px, 0)        scale(0.92, 1.10); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0)           scale(1, 1); }
         }
 
         /* 1B. Dynamic Ground Contact Shadow beneath Kap. (Responds to K slam, dot hop & pop-out!) */
