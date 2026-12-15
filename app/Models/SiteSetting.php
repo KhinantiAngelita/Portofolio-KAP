@@ -37,7 +37,8 @@ class SiteSetting extends Model
     }
 
     /**
-     * Get all settings as key→value array (cached in memory per request + 1 hour in Cache).
+     * Get all settings as key→value array (cached in memory per request).
+     * Queries the tiny ~21-row site_settings table directly (1 query instead of 4 cache-table round-trips).
      * Returns empty array safely if table doesn't exist yet.
      */
     public static function allKeyed(): array
@@ -47,9 +48,7 @@ class SiteSetting extends Model
         }
 
         try {
-            return static::$memoryCache = Cache::remember('site_settings', 3600, function () {
-                return static::query()->pluck('value', 'key')->toArray();
-            });
+            return static::$memoryCache = static::query()->pluck('value', 'key')->toArray();
         } catch (\Exception $e) {
             return [];
         }

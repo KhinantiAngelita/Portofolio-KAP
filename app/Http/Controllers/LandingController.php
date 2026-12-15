@@ -22,28 +22,37 @@ class LandingController extends Controller
 
     /**
      * Attach Vercel Edge CDN stale-while-revalidate caching to public read-only pages.
-     * Dynamic updates propagate within 60s while visitors get ~50ms Edge responses.
+     * Dynamic updates propagate within 60s in the background while visitors always get instant Edge hits (24h SWR).
      */
     private function edgeView(string $view, array $data)
     {
         $response = response()->view($view, $data);
         if (app()->environment('production') || getenv('VERCEL') || getenv('VERCEL_ENV')) {
             $response->headers->set('Cache-Control', 'public, max-age=0, must-revalidate');
-            $response->headers->set('CDN-Cache-Control', 'public, s-maxage=60, stale-while-revalidate=600');
-            $response->headers->set('Vercel-CDN-Cache-Control', 'public, s-maxage=60, stale-while-revalidate=600');
+            $response->headers->set('CDN-Cache-Control', 'public, s-maxage=60, stale-while-revalidate=86400');
+            $response->headers->set('Vercel-CDN-Cache-Control', 'public, s-maxage=60, stale-while-revalidate=86400');
         }
         return $response;
     }
 
     public function index()
     {
-        $visualShots   = Portfolio::published()->with(['category', 'media'])->orderBy('order')->take(12)->get();
+        $categories     = Category::select(['id', 'name', 'slug', 'icon', 'order'])->withCount('publishedPortfolios')->orderBy('order')->get();
+        $categoriesById = $categories->keyBy('id');
+
+        $visualShots = Portfolio::published()
+            ->select(['id', 'category_id', 'work_type', 'title', 'description', 'thumbnail_url', 'live_url', 'tools_used', 'year', 'is_featured', 'show_live_url', 'order'])
+            ->with(['media:id,portfolio_id,media_url,media_type,order'])
+            ->orderBy('order')
+            ->take(12)
+            ->get()
+            ->each(fn($p) => $p->setRelation('category', $categoriesById->get($p->category_id)));
+
         $featuredWorks = $visualShots->where('is_featured', true)->take(6)->values();
         if ($featuredWorks->isEmpty()) {
             $featuredWorks = $visualShots->take(6)->values();
         }
-        $categories = Category::withCount('publishedPortfolios')->orderBy('order')->get();
-        $settings   = $this->settings();
+        $settings = $this->settings();
 
         // Resolve 3 dynamic Hero Pegboard Pinned Works (custom admin selection with auto-fallback)
         $pinKeys      = ['hero_pin_1', 'hero_pin_2', 'hero_pin_3'];
@@ -60,7 +69,6 @@ class LandingController extends Controller
             if ($pid > 0 && $customPins->has($pid) && !empty($customPins[$pid]->thumbnail_url)) {
                 $heroPinnedWorks[] = $customPins[$pid];
             } else {
-                // Pick next fallback that isn't already pinned if possible
                 $picked = $fallbackPool[$fallbackIdx] ?? null;
                 $fallbackIdx++;
                 if ($picked) {
@@ -74,14 +82,18 @@ class LandingController extends Controller
 
     public function portfolio()
     {
+        $categories     = Category::select(['id', 'name', 'slug', 'icon', 'order'])->orderBy('order')->get();
+        $categoriesById = $categories->keyBy('id');
+
         $portfolios = Portfolio::published()
             ->select(['id', 'category_id', 'work_type', 'title', 'description', 'thumbnail_url', 'tools_used', 'year', 'is_featured', 'order'])
-            ->with(['category:id,name,slug,icon', 'media:id,portfolio_id,media_url,media_type,order'])
+            ->with(['media:id,portfolio_id,media_url,media_type,order'])
             ->orderBy('order')
             ->orderByDesc('year')
-            ->get();
-        $categories = Category::select(['id', 'name', 'slug', 'icon', 'order'])->orderBy('order')->get();
-        $settings   = $this->settings();
+            ->get()
+            ->each(fn($p) => $p->setRelation('category', $categoriesById->get($p->category_id)));
+
+        $settings = $this->settings();
 
         return $this->edgeView('landing.portfolio', compact('portfolios', 'categories', 'settings'));
     }
