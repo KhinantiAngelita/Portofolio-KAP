@@ -96,9 +96,9 @@
             transform: scale(0.42);
             transition: transform 0.92s cubic-bezier(0.76, 0, 0.24, 1);
         }
-        .splash-screen.splash-exit .splash-figma-zoom {
-            transform: scale(0.8);
-            transition: transform 0.5s ease;
+        .splash-screen.splash-exit .kap-hairline-track {
+            opacity: 0;
+            transition: opacity 0.25s ease;
         }
         /* Crisp Circular Iris Ring Accent closing in lockstep with the circular portal! */
         .splash-iris-ring {
@@ -146,6 +146,35 @@
             will-change: transform;
         }
 
+        /* ── 1. SUBTLE TACTILE PAPER GRAIN + 3. POP-OUT BACKGROUND TONE MATCH-CUT (PURE GPU OPACITY) ── */
+        .kap-paper-grain {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.032;
+            z-index: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 180px 180px;
+        }
+        .kap-bg-wash {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background: linear-gradient(180deg, #DCEAFD 0%, #CEE2FC 100%);
+            opacity: 0;
+            will-change: opacity;
+            animation: kapBgToneShift 0.72s 2.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes kapBgToneShift {
+            0%   { opacity: 0; }
+            100% { opacity: 0.72; }
+        }
+        html.site-dark .kap-bg-wash,
+        body.site-dark .kap-bg-wash {
+            background: linear-gradient(180deg, #161E36 0%, #1B2746 100%);
+        }
+
         /* ── PURE GPU-COMPOSITED (120FPS ZERO-LAG) KAP. LOGO REVEAL + LIGHT-WAVE POP-OUT ── */
         .kap-wave-wrap {
             position: absolute;
@@ -156,7 +185,7 @@
             pointer-events: none;
             overflow: hidden;
             contain: layout style paint;
-            z-index: 0;
+            z-index: 1;
         }
         /* Luminous radial light-wave washing across the surrounding background on pop-out (transform+opacity ONLY = 0 lag!) */
         .kap-light-wave-1 {
@@ -319,12 +348,85 @@
             100% { opacity: 1; transform: translate3d(0, 0, 0)         skewX(0deg)    scale(1, 1); }
         }
 
-        /* 4. "." — Catchy Luxo-Ball Dot: Bounces in FIRST -> Launches K -> Hops over "p" -> Lands Home! */
+        /* 4. "." — Signature Cobalt (Light) / Butter Yellow (Dark) Luxo-Ball Dot from Frame 0! */
         .kap-char-dot {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: #2E67C8;
+            -webkit-mask-size: contain;
+            mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
             opacity: 0;
             transform-origin: 96% 68%;
             transform: translate3d(-240px, -105px, 0) scale(0.76, 1.22);
+            will-change: transform, opacity;
             animation: kapCharDotJourney 2.28s 0.04s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        html.site-dark .kap-char-dot,
+        body.site-dark .kap-char-dot {
+            background: #FFE566;
+        }
+
+        /* 1B. Dynamic Ground Contact Shadow beneath Kap. (Responds to K slam, dot hop & pop-out!) */
+        .kap-ground-shadow {
+            width: clamp(118px, 14vw, 166px);
+            height: 18px;
+            margin-top: 10px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(23, 59, 138, 0.24) 0%, rgba(23, 59, 138, 0.09) 46%, rgba(23, 59, 138, 0) 74%);
+            opacity: 0;
+            transform: scale(0.28, 0.5) translateZ(0);
+            will-change: transform, opacity;
+            pointer-events: none;
+            animation: kapGroundShadowAnim 3.45s 0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes kapGroundShadowAnim {
+            0%, 10%   { opacity: 0;    transform: scale(0.25, 0.5) translateZ(0); }
+            15%       { opacity: 0.45; transform: scale(0.45, 0.7) translateZ(0); }
+            24%       { opacity: 0.92; transform: scale(1.06, 1.05) translateZ(0); }
+            32%       { opacity: 0.72; transform: scale(0.92, 0.92) translateZ(0); }
+            64%       { opacity: 0.78; transform: scale(0.98, 0.96) translateZ(0); }
+            68%       { opacity: 0.88; transform: scale(1.04, 1.02) translateZ(0); }
+            76%       { opacity: 0.95; transform: scale(1.08, 1.05) translateZ(0); }
+            85%       { opacity: 0.52; transform: scale(1.24, 0.82) translateZ(0); }
+            100%      { opacity: 0.68; transform: scale(1.12, 0.92) translateZ(0); }
+        }
+        html.site-dark .kap-ground-shadow,
+        body.site-dark .kap-ground-shadow {
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.18) 48%, rgba(0, 0, 0, 0) 76%);
+        }
+
+        /* 4B. Minimal 2px Bottom Hairline Progress Bar (GPU scaleX only — replaces 00% text!) */
+        .kap-hairline-track {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 2px;
+            background: rgba(46, 103, 200, 0.10);
+            z-index: 4;
+            pointer-events: none;
+        }
+        .kap-hairline-fill {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #2E67C8 0%, #4E92F5 70%, #FFE566 100%);
+            transform-origin: left center;
+            transform: scaleX(0);
+            will-change: transform;
+        }
+        html.site-dark .kap-hairline-track,
+        body.site-dark .kap-hairline-track {
+            background: rgba(255, 255, 255, 0.08);
+        }
+        html.site-dark .kap-hairline-fill,
+        body.site-dark .kap-hairline-fill {
+            background: linear-gradient(90deg, #4A89EB 0%, #74B9FF 60%, #FFE566 100%);
         }
         @keyframes kapCharDotJourney {
             0%   { opacity: 0; transform: translate3d(-240px, -105px, 0) scale(0.76, 1.22); }
@@ -5190,6 +5292,8 @@
     ══════════════════════════════════════════ --}}
     <div class="splash-screen" id="splashScreen" aria-label="Loading Kap Studio">
     <script>try{var _ne=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];window.__kapSplashActive=!(_ne&&_ne.type==='back_forward');}catch(e){window.__kapSplashActive=true;}</script>
+        <div class="kap-bg-wash" aria-hidden="true"></div>
+        <div class="kap-paper-grain" aria-hidden="true"></div>
         <div class="kap-wave-wrap" aria-hidden="true">
             <div class="kap-light-wave-1"></div>
             <div class="kap-light-wave-2"></div>
@@ -5203,6 +5307,7 @@
                         : asset('images/' . $file);
                 };
                 $kapFullMaskUri = $kapPartUri('kap-logo.png');
+                $kapDotMaskUri  = $kapPartUri('kap-part-dot.png');
             @endphp
             <div class="kap-logo-shadow-wrap">
                 <div class="kap-exact-stage" role="img" aria-label="Kap.">
@@ -5210,13 +5315,14 @@
                         <img src="{{ $kapPartUri('kap-part-k.png') }}"   width="745" height="641" alt="" class="kap-char-layer kap-char-k">
                         <img src="{{ $kapPartUri('kap-part-a.png') }}"   width="745" height="641" alt="" class="kap-char-layer kap-char-a">
                         <img src="{{ $kapPartUri('kap-part-p.png') }}"   width="745" height="641" alt="" class="kap-char-layer kap-char-p">
-                        <img src="{{ $kapPartUri('kap-part-dot.png') }}" width="745" height="641" alt="" class="kap-char-layer kap-char-dot">
+                        <div class="kap-char-dot" aria-hidden="true" style="-webkit-mask-image:url('{{ $kapDotMaskUri }}');mask-image:url('{{ $kapDotMaskUri }}');"></div>
                     </div>
                     <div class="kap-grad-overlay" aria-hidden="true" style="-webkit-mask-image:url('{{ $kapFullMaskUri }}');mask-image:url('{{ $kapFullMaskUri }}');"></div>
                 </div>
             </div>
+            <div class="kap-ground-shadow" aria-hidden="true"></div>
         </div>
-        <div class="splash-figma-zoom"><span id="splashCounter">00</span>%</div>
+        <div class="kap-hairline-track" aria-hidden="true"><div class="kap-hairline-fill" id="splashHairlineFill"></div></div>
     </div>
     <div class="splash-iris-ring" id="splashIrisRing" aria-hidden="true"></div>
 
@@ -6411,10 +6517,10 @@
     (function () {
         'use strict';
 
-        // ── 0. KINETIC SPLASH SCREEN CONTROLLER (SINGLE LEAN GPU RAF LOOP + TIGHT RHYTHMIC EXIT) ──
-        const splash        = document.getElementById('splashScreen');
-        const splashIris    = document.getElementById('splashIrisRing');
-        const splashCounter = document.getElementById('splashCounter');
+        // ── 0. KINETIC SPLASH SCREEN CONTROLLER (SINGLE LEAN GPU RAF + HAIRLINE BAR + CLICK-TO-SKIP) ──
+        const splash         = document.getElementById('splashScreen');
+        const splashIris     = document.getElementById('splashIrisRing');
+        const splashHairline = document.getElementById('splashHairlineFill');
 
         if (splash) {
             const navEntry = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || null;
@@ -6443,13 +6549,55 @@
                     window.removeEventListener('keydown', blockSplashKeys);
                 }, { once: true });
 
-                const duration = 2980; // Synced right with pop-out + light-wave peak (~2.93s) for zero dead pause!
+                const duration = 2980;
                 const splashLogoStage = document.getElementById('splashLogoStage');
                 const startTime = performance.now();
-                let lastCount = -1;
+                let splashExited = false;
                 let targetX = 0, targetY = 0;
                 let currentX = 0, currentY = 0;
                 let tiltActive = false;
+
+                function triggerSplashExit(immediate = false) {
+                    if (splashExited) return;
+                    splashExited = true;
+                    if (splashHairline) splashHairline.style.transform = 'scaleX(1)';
+                    const preDelay = immediate ? 0 : 60;
+                    const irisDelay = immediate ? 80 : 160;
+                    setTimeout(() => {
+                        if (splashLogoStage) splashLogoStage.style.transform = '';
+                        splash.classList.add('splash-fading');
+                        window.__kapSplashActive = false;
+                        window.dispatchEvent(new CustomEvent('kap:splash-exiting'));
+
+                        setTimeout(() => {
+                            splash.classList.add('splash-exit');
+                            if (splashIris) splashIris.classList.add('is-closing');
+                            document.body.classList.remove('splash-holding');
+
+                            setTimeout(() => {
+                                splash.style.display = 'none';
+                                if (splashIris) splashIris.style.display = 'none';
+                                window.dispatchEvent(new CustomEvent('kap:splash-done'));
+                                if (lenis) {
+                                    lenis.start();
+                                    lenis.resize();
+                                    if (!window.location.hash) {
+                                        lenis.scrollTo(0, { immediate: true });
+                                        window.scrollTo(0, 0);
+                                    }
+                                }
+                            }, 980);
+                        }, irisDelay);
+                    }, preDelay);
+                }
+
+                // Click / Tap anywhere to skip smoothly into 3D Hero Studio
+                splash.style.cursor = 'pointer';
+                splash.addEventListener('click', () => {
+                    if (performance.now() - startTime > 260) {
+                        triggerSplashExit(true);
+                    }
+                });
 
                 splash.addEventListener('mousemove', e => {
                     const rect = splash.getBoundingClientRect();
@@ -6463,16 +6611,14 @@
                     targetY = 0;
                 }, { passive: true });
 
-                // Single merged RAF loop: numeric counter + subtle mouse tilt (zero wasted DOM work!)
                 function tickSplash(now) {
+                    if (splashExited) return;
                     const elapsed = now - startTime;
                     const progress = Math.min(elapsed / duration, 1);
-                    const ease = 1 - Math.pow(1 - progress, 3.0);
-                    const count = Math.min(Math.round(ease * 100), 100);
+                    const ease = 1 - Math.pow(1 - progress, 2.4);
 
-                    if (splashCounter && count !== lastCount) {
-                        lastCount = count;
-                        splashCounter.textContent = count < 10 ? '0' + count : count;
+                    if (splashHairline) {
+                        splashHairline.style.transform = `scaleX(${ease.toFixed(4)})`;
                     }
 
                     if (tiltActive && splashLogoStage) {
@@ -6484,33 +6630,7 @@
                     if (progress < 1) {
                         requestAnimationFrame(tickSplash);
                     } else {
-                        // Tight rhythmic exit right after pop-out & light-wave settle (no awkward dead pause!)
-                        setTimeout(() => {
-                            if (splashLogoStage) splashLogoStage.style.transform = '';
-                            splash.classList.add('splash-fading');
-                            window.__kapSplashActive = false;
-                            window.dispatchEvent(new CustomEvent('kap:splash-exiting'));
-
-                            setTimeout(() => {
-                                splash.classList.add('splash-exit');
-                                if (splashIris) splashIris.classList.add('is-closing');
-                                document.body.classList.remove('splash-holding');
-
-                                setTimeout(() => {
-                                    splash.style.display = 'none';
-                                    if (splashIris) splashIris.style.display = 'none';
-                                    window.dispatchEvent(new CustomEvent('kap:splash-done'));
-                                    if (lenis) {
-                                        lenis.start();
-                                        lenis.resize();
-                                        if (!window.location.hash) {
-                                            lenis.scrollTo(0, { immediate: true });
-                                            window.scrollTo(0, 0);
-                                        }
-                                    }
-                                }, 980);
-                            }, 160);
-                        }, 60);
+                        triggerSplashExit(false);
                     }
                 }
                 requestAnimationFrame(tickSplash);
