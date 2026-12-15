@@ -141,191 +141,82 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 64px 56px;
+            padding: 40px;
             transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
             will-change: transform;
         }
 
-        /* ── PRECISION ARCHITECTURAL CONSTRUCTION GRID (DRAWS & RETRACTS) ── */
-        .kap-grid-svg {
-            position: absolute;
-            width: clamp(260px, 34vw, 380px);
-            height: clamp(260px, 34vw, 380px);
-            pointer-events: none;
-            overflow: visible;
-            animation: kapGridFadeOut 0.65s 2.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        .kap-grid-circle {
-            fill: none;
-            stroke: rgba(46, 103, 200, 0.24);
-            stroke-width: 1.15;
-            stroke-dasharray: 692;
-            stroke-dashoffset: 692;
-            transform-origin: center;
-            animation: kapDrawRing 1.05s 0.08s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        .kap-grid-circle-inner {
-            fill: none;
-            stroke: rgba(28, 24, 41, 0.11);
-            stroke-width: 1;
-            stroke-dasharray: 4 6;
-            opacity: 0;
-            transform-origin: center;
-            animation: kapInnerOrbit 1.4s 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        .kap-grid-axis {
-            stroke: rgba(46, 103, 200, 0.16);
-            stroke-width: 1;
-            stroke-dasharray: 260;
-            stroke-dashoffset: 260;
-            animation: kapDrawAxis 0.75s 0.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        @keyframes kapDrawRing {
-            0%   { stroke-dashoffset: 692; transform: rotate(-55deg) scale(0.86); }
-            100% { stroke-dashoffset: 0;   transform: rotate(0deg) scale(1); }
-        }
-        @keyframes kapInnerOrbit {
-            0%   { opacity: 0; transform: rotate(24deg) scale(0.82); }
-            40%  { opacity: 1; }
-            100% { opacity: 1; transform: rotate(-18deg) scale(1); }
-        }
-        @keyframes kapDrawAxis {
-            to { stroke-dashoffset: 0; }
-        }
-        @keyframes kapGridFadeOut {
-            to { opacity: 0; transform: scale(1.12); }
-        }
-
-        /* ── PRO MOTION-IDENTITY KAP. LOCKUP ── */
-        .kap-lockup {
+        /* ── EXACT PIXEL-IDENTICAL KAP. PER-CHARACTER LOGO REVEAL (ZERO AI CLICHÉS) ── */
+        .kap-exact-stage {
             position: relative;
-            display: inline-flex;
-            align-items: flex-end;
-            justify-content: center;
-            gap: 2px;
-            z-index: 2;
+            width: clamp(190px, 24vw, 270px);
+            aspect-ratio: 745 / 641;
             user-select: none;
-            padding: 8px 12px;
-        }
-
-        /* Subtle Diagonal Specular Sheen Sweep across completed lockup */
-        .kap-lockup::after {
-            content: '';
-            position: absolute;
-            inset: -12px -24px;
-            background: linear-gradient(108deg, transparent 36%, rgba(255, 255, 255, 0.78) 50%, transparent 64%);
-            transform: translateX(-130%) skewX(-16deg);
             pointer-events: none;
-            opacity: 0;
-            animation: kapSheenSweep 0.85s 1.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        @keyframes kapSheenSweep {
-            0%   { opacity: 0; transform: translateX(-120%) skewX(-16deg); }
-            25%  { opacity: 0.9; }
-            100% { opacity: 0; transform: translateX(130%) skewX(-16deg); }
-        }
-
-        /* Beat 1-2: Signature K Monogram Curtain Reveal + Kinetic Glide Left */
-        .kap-k-wrap {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            will-change: transform, clip-path;
-            clip-path: inset(100% 0% 0% 0%);
-            transform: translate3d(38%, 14px, 0) scale(1.26) rotate(-7deg);
-            animation:
-                kapKReveal 0.78s 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards,
-                kapKGlide  0.82s 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        @keyframes kapKReveal {
-            0%   { clip-path: inset(100% 0% 0% 0%); transform: translate3d(38%, 18px, 0) scale(1.28) rotate(-7deg); }
-            65%  { clip-path: inset(0% 0% 0% 0%);   transform: translate3d(38%, -3px, 0) scale(1.03) rotate(1deg); }
-            100% { clip-path: inset(0% 0% 0% 0%);   transform: translate3d(38%, 0px, 0)  scale(1)    rotate(0deg); }
-        }
-        @keyframes kapKGlide {
-            0%   { transform: translate3d(38%, 0px, 0) scale(1); }
-            100% { transform: translate3d(0%,  0px, 0) scale(1); }
-        }
-        .sf-kap-k-img {
-            height: clamp(68px, 9.4vw, 108px);
-            width: auto;
-            aspect-ratio: 726 / 641;
+        .kap-char-layer {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
             display: block;
-            flex-shrink: 0;
             filter: brightness(0);
+            will-change: transform, clip-path, opacity;
         }
 
-        /* Beat 2: Optical Mask Reveal for "ap" gliding out behind K */
-        .kap-ap-mask {
-            display: inline-flex;
-            align-items: baseline;
-            overflow: hidden;
-            padding: 8px 6px 8px 0;
-            margin: -8px 0 -8px -2px;
+        /* 1. Calligraphic "K" — Weighted Editorial Ink Unveil */
+        .kap-char-k {
+            clip-path: inset(100% 0% 0% 0%);
+            transform: translate3d(0, 18px, 0) scale(0.94);
+            animation: kapCharK 0.84s 0.14s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        .sf-kap-ap {
-            display: inline-block;
-            font-family: 'Instrument Serif', serif;
-            font-style: italic;
-            font-weight: 400;
-            font-size: clamp(62px, 8.6vw, 98px);
-            letter-spacing: -0.025em;
-            color: #1C1829;
-            line-height: 0.88;
-            padding: 0 3px 0 1px;
-            opacity: 0;
-            transform: translate3d(-115%, 0, 0) skewX(-8deg);
-            will-change: transform, opacity;
-            animation: kapApSlide 0.82s 0.96s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        @keyframes kapApSlide {
-            0%   { opacity: 0; transform: translate3d(-115%, 0, 0) skewX(-8deg); }
-            35%  { opacity: 1; }
-            100% { opacity: 1; transform: translate3d(0%, 0, 0) skewX(0deg); }
+        @keyframes kapCharK {
+            0%   { clip-path: inset(100% 0% 0% 0%); transform: translate3d(0, 18px, 0) scale(0.94); }
+            100% { clip-path: inset(0% 0% 0% 0%);   transform: translate3d(0, 0px, 0)  scale(1); }
         }
 
-        /* Beat 3: Signature Cobalt Period Orbital Drop + Squash-and-Stretch + Concentric Ripple */
-        .kap-dot-wrap {
-            position: relative;
-            display: inline-flex;
-            align-items: flex-end;
-            justify-content: center;
-            margin-left: 3px;
-            margin-bottom: clamp(6px, 0.8vw, 10px);
-        }
-        .sf-accent-dot {
-            display: block;
-            width: clamp(12px, 1.5vw, 18px);
-            height: clamp(12px, 1.5vw, 18px);
-            border-radius: 50%;
-            background: #2E67C8;
+        /* 2. Script "a" — Organic Hand-Lettered Stroke Write-On */
+        .kap-char-a {
             opacity: 0;
-            transform-origin: center bottom;
-            transform: translate3d(0, -68px, 0) scale(0.55, 1.45);
-            will-change: transform, opacity;
-            animation: kapDotDrop 0.78s 1.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            clip-path: inset(0% 100% 0% 0%);
+            transform-origin: 62% 58%;
+            transform: translate3d(-6px, 5px, 0) rotate(-2.2deg);
+            animation: kapCharA 0.58s 0.70s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        @keyframes kapDotDrop {
-            0%   { opacity: 0; transform: translate3d(0, -68px, 0) scale(0.55, 1.45); }
+        @keyframes kapCharA {
+            0%   { opacity: 0; clip-path: inset(0% 100% 0% 0%); transform: translate3d(-6px, 5px, 0) rotate(-2.2deg); }
             18%  { opacity: 1; }
-            48%  { opacity: 1; transform: translate3d(0, 2px, 0)   scale(1.36, 0.66); }
-            66%  { opacity: 1; transform: translate3d(0, -14px, 0) scale(0.86, 1.18); }
-            82%  { opacity: 1; transform: translate3d(0, 1px, 0)   scale(1.10, 0.90); }
-            100% { opacity: 1; transform: translate3d(0, 0px, 0)   scale(1, 1); }
+            100% { opacity: 1; clip-path: inset(0% 0% 0% 0%);   transform: translate3d(0, 0, 0) rotate(0deg); }
         }
-        .kap-dot-ripple {
-            position: absolute;
-            width: clamp(12px, 1.5vw, 18px);
-            height: clamp(12px, 1.5vw, 18px);
-            border-radius: 50%;
-            border: 2px solid #2E67C8;
+
+        /* 3. Script "p" — Seamless Flowing Continuation Stroke */
+        .kap-char-p {
             opacity: 0;
-            pointer-events: none;
-            animation: kapDotRipple 0.72s 1.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            clip-path: inset(0% 100% 0% 0%);
+            transform-origin: 80% 58%;
+            transform: translate3d(-5px, 3px, 0) rotate(-1.5deg);
+            animation: kapCharP 0.60s 1.06s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        @keyframes kapDotRipple {
-            0%   { opacity: 0.75; transform: scale(1); }
-            100% { opacity: 0;    transform: scale(4.2); }
+        @keyframes kapCharP {
+            0%   { opacity: 0; clip-path: inset(0% 100% 0% 0%); transform: translate3d(-5px, 3px, 0) rotate(-1.5deg); }
+            18%  { opacity: 1; }
+            100% { opacity: 1; clip-path: inset(0% 0% 0% 0%);   transform: translate3d(0, 0, 0) rotate(0deg); }
+        }
+
+        /* 4. Period "." — Crisp Tactile Ink-Drop Punctuation */
+        .kap-char-dot {
+            opacity: 0;
+            transform-origin: 96% 68%;
+            transform: translate3d(0, -18px, 0) scale(0.25);
+            animation: kapCharDot 0.54s 1.50s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes kapCharDot {
+            0%   { opacity: 0; transform: translate3d(0, -18px, 0) scale(0.25); }
+            25%  { opacity: 1; }
+            58%  { opacity: 1; transform: translate3d(0, 1.5px, 0) scale(1.14, 0.88); }
+            78%  { opacity: 1; transform: translate3d(0, -3px, 0)  scale(0.95, 1.05); }
+            100% { opacity: 1; transform: translate3d(0, 0px, 0)   scale(1, 1); }
         }
 
         /* Cozy Midnight Dark Mode Splash Screen */
@@ -336,31 +227,9 @@
                 radial-gradient(rgba(116, 185, 255, 0.08) 1px, transparent 1px),
                 linear-gradient(180deg, #121524 0%, #171D32 100%) !important;
         }
-        html.site-dark .kap-grid-circle,
-        body.site-dark .kap-grid-circle { stroke: rgba(255, 229, 102, 0.24) !important; }
-        html.site-dark .kap-grid-circle-inner,
-        body.site-dark .kap-grid-circle-inner { stroke: rgba(244, 247, 252, 0.14) !important; }
-        html.site-dark .kap-grid-axis,
-        body.site-dark .kap-grid-axis { stroke: rgba(116, 185, 255, 0.16) !important; }
-        html.site-dark .sf-kap-k-img,
-        body.site-dark .sf-kap-k-img {
-            filter: drop-shadow(0 6px 24px rgba(116, 185, 255, 0.20)) !important;
-        }
-        html.site-dark .sf-kap-ap,
-        body.site-dark .sf-kap-ap {
-            color: #F4F7FC !important;
-        }
-        html.site-dark .sf-accent-dot,
-        body.site-dark .sf-accent-dot {
-            background: #FFE566 !important;
-        }
-        html.site-dark .kap-dot-ripple,
-        body.site-dark .kap-dot-ripple {
-            border-color: #FFE566 !important;
-        }
-        html.site-dark .kap-lockup::after,
-        body.site-dark .kap-lockup::after {
-            background: linear-gradient(108deg, transparent 36%, rgba(255, 229, 102, 0.26) 50%, transparent 64%);
+        html.site-dark .kap-char-layer,
+        body.site-dark .kap-char-layer {
+            filter: none !important;
         }
         html.site-dark .splash-figma-zoom,
         body.site-dark .splash-figma-zoom {
@@ -5170,35 +5039,24 @@
 <body>
 
     {{-- ══════════════════════════════════════════
-         PRO KINETIC MOTION-IDENTITY KAP. SPLASH SCREEN
+         EXACT PIXEL-IDENTICAL KAP. PER-CHARACTER SPLASH SCREEN
     ══════════════════════════════════════════ --}}
     <div class="splash-screen" id="splashScreen" aria-label="Loading Kap Studio">
     <script>try{var _ne=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];window.__kapSplashActive=!(_ne&&_ne.type==='back_forward');}catch(e){window.__kapSplashActive=true;}</script>
         <div class="splash-figma-stage" id="splashLogoStage">
-            {{-- Precision Architectural Construction Grid (Draws & Retracts) --}}
-            <svg class="kap-grid-svg" viewBox="0 0 260 260" aria-hidden="true">
-                <line class="kap-grid-axis" x1="0" y1="130" x2="260" y2="130" />
-                <line class="kap-grid-axis" x1="130" y1="0" x2="130" y2="260" />
-                <circle class="kap-grid-circle" cx="130" cy="130" r="110" />
-                <circle class="kap-grid-circle-inner" cx="130" cy="130" r="82" />
-            </svg>
-
-            <div class="kap-lockup">
-                @php
-                    $kapKSrc = file_exists(public_path('images/kap-logo-k.png'))
-                        ? 'data:image/png;base64,' . base64_encode(file_get_contents(public_path('images/kap-logo-k.png')))
-                        : asset('images/kap-logo-k.png');
-                @endphp
-                <span class="kap-k-wrap">
-                    <img src="{{ $kapKSrc }}" width="726" height="641" alt="K" class="sf-kap-k-img">
-                </span>
-                <span class="kap-ap-mask">
-                    <span class="sf-kap-ap">ap</span>
-                </span>
-                <span class="kap-dot-wrap" aria-hidden="true">
-                    <span class="sf-accent-dot"></span>
-                    <span class="kap-dot-ripple"></span>
-                </span>
+            @php
+                $kapPartUri = function (string $file): string {
+                    $p = public_path('images/' . $file);
+                    return file_exists($p)
+                        ? 'data:image/png;base64,' . base64_encode(file_get_contents($p))
+                        : asset('images/' . $file);
+                };
+            @endphp
+            <div class="kap-exact-stage" role="img" aria-label="Kap.">
+                <img src="{{ $kapPartUri('kap-part-k.png') }}"   width="745" height="641" alt="" class="kap-char-layer kap-char-k">
+                <img src="{{ $kapPartUri('kap-part-a.png') }}"   width="745" height="641" alt="" class="kap-char-layer kap-char-a">
+                <img src="{{ $kapPartUri('kap-part-p.png') }}"   width="745" height="641" alt="" class="kap-char-layer kap-char-p">
+                <img src="{{ $kapPartUri('kap-part-dot.png') }}" width="745" height="641" alt="" class="kap-char-layer kap-char-dot">
             </div>
         </div>
         <div class="splash-figma-zoom"><span id="splashCounter">00</span>%</div>
@@ -6432,7 +6290,7 @@
                     window.removeEventListener('touchmove', blockSplashScroll);
                     window.removeEventListener('keydown', blockSplashKeys);
                 }, { once: true });
-                const duration = 2750; // Snappy 2.75s pro motion-identity Kap. reveal choreography
+                const duration = 2450; // Crisp 2.45s exact per-character Kap. calligraphy reveal
                 const splashLogoStage = document.getElementById('splashLogoStage');
             const startTime = performance.now();
             let lastMilestone = 0;
