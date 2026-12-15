@@ -1076,87 +1076,296 @@
     const mulH = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.06, 0.08), matWhite);
     mulH.position.set(1.40, 0.25, -0.02); winGroup.add(mulH);
 
-    // Live Animated Scenic Panorama Canvas (Day: Golden Afternoon Sky, Drifting Clouds & Pastel Hills/City | Night: Starry Moonlit City!)
+    // Live Animated Scenic Panorama Canvas (Day: Painterly Golden-Hour Sky, Volumetric Clouds, Distant Mountains, Layered Skyline & Treetops | Night: Lo-Fi Starry Moonlit City!)
     const skyC = document.createElement('canvas'); skyC.width = 512; skyC.height = 768;
     const skyCtx = skyC.getContext('2d');
-    const skyTex = new THREE.CanvasTexture(skyC); skyTex.colorSpace = THREE.SRGBColorSpace;
+    const skyTex = new THREE.CanvasTexture(skyC);
+    skyTex.colorSpace = THREE.SRGBColorSpace;
+    skyTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
-    const skyStars = Array.from({ length: 42 }, () => ({
-        x: Math.random() * 512, y: 24 + Math.random() * 440, r: 1 + Math.random() * 2, ph: Math.random() * 6.28,
+    const skyStars = Array.from({ length: 68 }, (_, idx) => ({
+        x: (idx * 73 + 29) % 512,
+        y: 18 + ((idx * 47 + 13) % 410),
+        r: (idx % 5 === 0) ? 2.1 : (idx % 2 === 0 ? 1.3 : 0.85),
+        ph: idx * 0.9,
+        cross: idx % 9 === 0,
     }));
-    const skyBuildings = [
-        { x: 18,  w: 62, h: 175 }, { x: 88,  w: 48, h: 130 }, { x: 144, w: 74, h: 215 },
-        { x: 228, w: 54, h: 155 }, { x: 292, w: 82, h: 240 }, { x: 382, w: 58, h: 168 }, { x: 448, w: 56, h: 140 },
+
+    // Far & Mid Architectural Skyline with varied rooftops, setbacks, spires & natural window clusters
+    const farTowers = [
+        { x: -10, w: 72, h: 250, spire: false, step: 0.32 },
+        { x: 58,  w: 64, h: 295, spire: true,  step: 0.25 },
+        { x: 118, w: 86, h: 235, spire: false, step: 0.40 },
+        { x: 200, w: 68, h: 320, spire: true,  step: 0.22 },
+        { x: 264, w: 78, h: 270, spire: false, step: 0.35 },
+        { x: 338, w: 84, h: 305, spire: true,  step: 0.28 },
+        { x: 416, w: 106,h: 245, spire: false, step: 0.38 },
     ];
+    const midBuildings = [
+        { x: 6,   w: 68, h: 195, roof: 'flat',  ac: true  },
+        { x: 70,  w: 58, h: 156, roof: 'slope', ac: false },
+        { x: 124, w: 84, h: 232, roof: 'step',  ac: true  },
+        { x: 204, w: 62, h: 174, roof: 'flat',  ac: false },
+        { x: 262, w: 92, h: 256, roof: 'step',  ac: true  },
+        { x: 350, w: 74, h: 188, roof: 'slope', ac: false },
+        { x: 420, w: 94, h: 164, roof: 'flat',  ac: true  },
+    ];
+
+    function drawPainterlyCloud(ctx, cx, cy, sc, night) {
+        const puffs = [
+            { dx: -44, dy: 12,  r: 24 },
+            { dx: -16, dy: -6,  r: 36 },
+            { dx: 20,  dy: -12, r: 42 },
+            { dx: 56,  dy: 4,   r: 32 },
+            { dx: 82,  dy: 16,  r: 22 },
+            { dx: 14,  dy: 16,  r: 32 },
+        ];
+        // Soft shaded cloud underside (gives real Ghibli cumulus volume!)
+        ctx.fillStyle = night ? 'rgba(42, 52, 98, 0.38)' : 'rgba(170, 194, 232, 0.62)';
+        ctx.beginPath();
+        puffs.forEach(p => {
+            ctx.moveTo(cx + (p.dx + p.r) * sc, cy + (p.dy + 7) * sc);
+            ctx.arc(cx + p.dx * sc, cy + (p.dy + 7) * sc, p.r * sc, 0, Math.PI * 2);
+        });
+        ctx.fill();
+        // Main sunlit luminous cloud body
+        const cg = ctx.createLinearGradient(cx, cy - 52 * sc, cx, cy + 36 * sc);
+        if (night) {
+            cg.addColorStop(0, 'rgba(155, 178, 232, 0.34)');
+            cg.addColorStop(1, 'rgba(62, 74, 128, 0.22)');
+        } else {
+            cg.addColorStop(0, 'rgba(255, 253, 248, 0.96)');
+            cg.addColorStop(0.68, 'rgba(255, 245, 236, 0.92)');
+            cg.addColorStop(1, 'rgba(222, 232, 248, 0.85)');
+        }
+        ctx.fillStyle = cg;
+        ctx.beginPath();
+        puffs.forEach(p => {
+            ctx.moveTo(cx + (p.dx + p.r) * sc, cy + p.dy * sc);
+            ctx.arc(cx + p.dx * sc, cy + p.dy * sc, p.r * sc, 0, Math.PI * 2);
+        });
+        ctx.fill();
+        // Warm golden sunlit rim highlight on right-top edge (Day mode)
+        if (!night) {
+            ctx.fillStyle = 'rgba(255, 244, 214, 0.55)';
+            ctx.beginPath();
+            ctx.arc(cx + 26 * sc, cy - 16 * sc, 24 * sc, 0, Math.PI * 2);
+            ctx.arc(cx + 58 * sc, cy - 2 * sc, 18 * sc, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+
     function drawScenicSky(t) {
         const w = 512, h = 768;
         const g = skyCtx.createLinearGradient(0, 0, 0, h);
         if (isNightMode) {
-            g.addColorStop(0.0, '#0C0A24'); g.addColorStop(0.52, '#1E184C'); g.addColorStop(0.84, '#392868'); g.addColorStop(1.0, '#4E3474');
+            g.addColorStop(0.00, '#070B1E');
+            g.addColorStop(0.38, '#12193E');
+            g.addColorStop(0.72, '#222A5B');
+            g.addColorStop(0.92, '#35356E');
+            g.addColorStop(1.00, '#463E7A');
         } else {
-            g.addColorStop(0.0, '#72B4FA'); g.addColorStop(0.45, '#B6D8FF'); g.addColorStop(0.76, '#FFE0C8'); g.addColorStop(1.0, '#FFCBA8');
+            g.addColorStop(0.00, '#4A8FE0');
+            g.addColorStop(0.32, '#82BEF7');
+            g.addColorStop(0.60, '#CBE4FE');
+            g.addColorStop(0.80, '#FDE4CE');
+            g.addColorStop(1.00, '#FBC7A4');
         }
-        skyCtx.fillStyle = g; skyCtx.fillRect(0, 0, w, h);
+        skyCtx.fillStyle = g;
+        skyCtx.fillRect(0, 0, w, h);
 
         if (isNightMode) {
-            // Twinkling Stars + Glowing Crescent Moon
+            // Twinkling multi-size stars + subtle 4-point sparkle stars
             skyStars.forEach(s => {
-                const a = 0.45 + 0.55 * Math.sin(t * 2.2 + s.ph);
+                const a = 0.35 + 0.65 * Math.sin(t * 2.1 + s.ph);
                 skyCtx.fillStyle = `rgba(255, 250, 232, ${a.toFixed(2)})`;
                 skyCtx.beginPath(); skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); skyCtx.fill();
+                if (s.cross && a > 0.72) {
+                    skyCtx.fillStyle = `rgba(255, 250, 232, ${(a * 0.55).toFixed(2)})`;
+                    skyCtx.fillRect(s.x - 5, s.y - 0.5, 10, 1);
+                    skyCtx.fillRect(s.x - 0.5, s.y - 5, 1, 10);
+                }
             });
-            skyCtx.fillStyle = '#FFF5D0';
-            skyCtx.beginPath(); skyCtx.arc(365, 165, 42, 0, Math.PI * 2); skyCtx.fill();
-            skyCtx.fillStyle = '#18133E';
-            skyCtx.beginPath(); skyCtx.arc(382, 152, 38, 0, Math.PI * 2); skyCtx.fill();
-        } else {
-            // Warm Afternoon Sun Halo + Soft Drifting Fluffy Clouds
-            const sunG = skyCtx.createRadialGradient(360, 210, 12, 360, 210, 130);
-            sunG.addColorStop(0, 'rgba(255, 250, 224, 0.95)');
-            sunG.addColorStop(0.35, 'rgba(255, 232, 185, 0.45)');
-            sunG.addColorStop(1, 'rgba(255, 224, 170, 0)');
-            skyCtx.fillStyle = sunG; skyCtx.fillRect(200, 70, 312, 290);
+            // Periodic gentle shooting star every ~7s
+            const shootCycle = t % 7.5;
+            if (shootCycle < 0.85) {
+                const sp = shootCycle / 0.85;
+                const sx = 60 + sp * 220, sy = 70 + sp * 95;
+                const stG = skyCtx.createLinearGradient(sx, sy, sx - 56, sy - 24);
+                stG.addColorStop(0, `rgba(255, 252, 235, ${(1 - sp).toFixed(2)})`);
+                stG.addColorStop(1, 'rgba(255, 252, 235, 0)');
+                skyCtx.strokeStyle = stG; skyCtx.lineWidth = 2;
+                skyCtx.beginPath(); skyCtx.moveTo(sx, sy); skyCtx.lineTo(sx - 56, sy - 24); skyCtx.stroke();
+            }
+            // Luminous Crescent Moon + Atmospheric Halo
+            const moonHalo = skyCtx.createRadialGradient(368, 162, 18, 368, 162, 140);
+            moonHalo.addColorStop(0, 'rgba(255, 245, 206, 0.42)');
+            moonHalo.addColorStop(0.45, 'rgba(180, 204, 255, 0.14)');
+            moonHalo.addColorStop(1, 'rgba(180, 204, 255, 0)');
+            skyCtx.fillStyle = moonHalo; skyCtx.fillRect(220, 20, 292, 290);
+            skyCtx.fillStyle = '#FFF6D6';
+            skyCtx.beginPath(); skyCtx.arc(368, 162, 34, 0, Math.PI * 2); skyCtx.fill();
+            skyCtx.fillStyle = '#11183B';
+            skyCtx.beginPath(); skyCtx.arc(383, 151, 30, 0, Math.PI * 2); skyCtx.fill();
 
-            [
-                { bx: 80,  y: 190, s: 1.0, sp: 9 },
-                { bx: 310, y: 270, s: 0.85, sp: 6 },
-                { bx: 180, y: 360, s: 1.15, sp: 11 },
-            ].forEach(cl => {
-                const cx = ((cl.bx + t * cl.sp) % (w + 180)) - 90;
-                skyCtx.fillStyle = 'rgba(255, 252, 255, 0.86)';
+            // Soft moonlit night clouds
+            drawPainterlyCloud(skyCtx, ((90 + t * 5) % (w + 220)) - 110, 265, 0.85, true);
+            drawPainterlyCloud(skyCtx, ((310 + t * 3.5) % (w + 220)) - 110, 355, 0.98, true);
+        } else {
+            // Warm Golden-Hour Sun Disc + Soft Diagonal Volumetric Sunbeams
+            const sunG = skyCtx.createRadialGradient(382, 192, 10, 382, 192, 190);
+            sunG.addColorStop(0.00, 'rgba(255, 253, 236, 0.98)');
+            sunG.addColorStop(0.22, 'rgba(255, 240, 200, 0.65)');
+            sunG.addColorStop(0.55, 'rgba(255, 224, 178, 0.22)');
+            sunG.addColorStop(1.00, 'rgba(255, 224, 178, 0)');
+            skyCtx.fillStyle = sunG; skyCtx.fillRect(160, 0, 352, 410);
+
+            skyCtx.save();
+            skyCtx.fillStyle = 'rgba(255, 248, 224, 0.10)';
+            skyCtx.beginPath();
+            skyCtx.moveTo(395, 175); skyCtx.lineTo(110, 560); skyCtx.lineTo(220, 580); skyCtx.lineTo(440, 205);
+            skyCtx.closePath(); skyCtx.fill();
+            skyCtx.restore();
+
+            // Painterly Multi-Layered Cumulus Clouds (Parallax drifting!)
+            drawPainterlyCloud(skyCtx, ((60  + t * 7.5) % (w + 240)) - 120, 178, 0.92, false);
+            drawPainterlyCloud(skyCtx, ((290 + t * 4.8) % (w + 240)) - 120, 268, 0.78, false);
+            drawPainterlyCloud(skyCtx, ((160 + t * 9.2) % (w + 240)) - 120, 362, 1.08, false);
+
+            // 2 Tiny Distant Gliding Birds
+            skyCtx.strokeStyle = 'rgba(72, 98, 146, 0.48)';
+            skyCtx.lineWidth = 1.6;
+            [0, 1].forEach(bi => {
+                const bx = ((120 + bi * 34 + t * 14) % (w + 80)) - 40;
+                const by = 220 + bi * 18 + Math.sin(t * 2.5 + bi) * 5;
+                const flap = Math.sin(t * 6.5 + bi * 1.4) * 3.5;
                 skyCtx.beginPath();
-                skyCtx.arc(cx, cl.y, 34 * cl.s, 0, Math.PI * 2);
-                skyCtx.arc(cx + 30 * cl.s, cl.y - 12 * cl.s, 40 * cl.s, 0, Math.PI * 2);
-                skyCtx.arc(cx + 66 * cl.s, cl.y, 30 * cl.s, 0, Math.PI * 2);
-                skyCtx.fill();
+                skyCtx.moveTo(bx - 7, by - flap);
+                skyCtx.quadraticCurveTo(bx - 3, by - 4, bx, by);
+                skyCtx.quadraticCurveTo(bx + 3, by - 4, bx + 7, by - flap);
+                skyCtx.stroke();
             });
         }
 
-        // Distant Rolling Pastel Hills
-        skyCtx.fillStyle = isNightMode ? '#221A48' : '#A9B8E6';
-        skyCtx.beginPath(); skyCtx.moveTo(0, h); skyCtx.lineTo(0, 560);
-        skyCtx.quadraticCurveTo(140, 495, 290, 545); skyCtx.quadraticCurveTo(420, 585, w, 515);
-        skyCtx.lineTo(w, h); skyCtx.closePath(); skyCtx.fill();
+        // Layer 1: Distant Misty Mountain Ridge (Atmospheric Perspective)
+        const mtG = skyCtx.createLinearGradient(0, 445, 0, 620);
+        if (isNightMode) {
+            mtG.addColorStop(0, '#1D224E'); mtG.addColorStop(1, '#2D2C62');
+        } else {
+            mtG.addColorStop(0, '#96B2DE'); mtG.addColorStop(1, '#C9D6EE');
+        }
+        skyCtx.fillStyle = mtG;
+        skyCtx.beginPath();
+        skyCtx.moveTo(0, h);
+        skyCtx.lineTo(0, 515);
+        skyCtx.bezierCurveTo(95, 455, 195, 475, 285, 510);
+        skyCtx.bezierCurveTo(370, 542, 445, 462, w, 492);
+        skyCtx.lineTo(w, h);
+        skyCtx.closePath();
+        skyCtx.fill();
 
-        // Cozy City Skyline Silhouette (with glowing warm apartment windows at night!)
-        skyCtx.fillStyle = isNightMode ? '#14102E' : '#7E8EC2';
-        skyBuildings.forEach((b, bi) => {
+        // Layer 2: Far Hazy High-Rise Skyline (Adds real urban depth!)
+        farTowers.forEach((b, bi) => {
             const by = h - b.h;
+            skyCtx.fillStyle = isNightMode ? 'rgba(20, 24, 58, 0.85)' : 'rgba(134, 156, 202, 0.72)';
             skyCtx.fillRect(b.x, by, b.w, b.h);
-            for (let wy = by + 18; wy < h - 24; wy += 24) {
-                for (let wx = b.x + 10; wx < b.x + b.w - 14; wx += 18) {
-                    const lit = ((bi * 7 + wy + wx) % 3 !== 0);
-                    if (isNightMode && lit) {
-                        skyCtx.fillStyle = (wx % 4 === 0) ? '#FFD988' : '#FFEAB8';
-                        skyCtx.fillRect(wx, wy, 9, 13);
-                    } else if (!isNightMode) {
-                        skyCtx.fillStyle = 'rgba(255,255,255,0.22)';
-                        skyCtx.fillRect(wx, wy, 9, 13);
+            // Stepped crown setback
+            const sw = b.w * (1 - b.step);
+            skyCtx.fillRect(b.x + (b.w - sw) * 0.5, by - 16, sw, 16);
+            if (b.spire) {
+                skyCtx.fillRect(b.x + b.w * 0.5 - 1, by - 42, 2, 26);
+                if (isNightMode) {
+                    const blink = 0.45 + 0.55 * Math.sin(t * 3.2 + bi);
+                    skyCtx.fillStyle = `rgba(255, 92, 92, ${blink.toFixed(2)})`;
+                    skyCtx.beginPath(); skyCtx.arc(b.x + b.w * 0.5, by - 43, 2.4, 0, Math.PI * 2); skyCtx.fill();
+                }
+            }
+        });
+
+        // Soft Horizon Atmospheric Mist separating Far & Mid City
+        const mistG = skyCtx.createLinearGradient(0, 510, 0, 690);
+        if (isNightMode) {
+            mistG.addColorStop(0, 'rgba(66, 62, 128, 0)');
+            mistG.addColorStop(0.55, 'rgba(84, 72, 146, 0.22)');
+            mistG.addColorStop(1, 'rgba(30, 28, 68, 0)');
+        } else {
+            mistG.addColorStop(0, 'rgba(255, 232, 212, 0)');
+            mistG.addColorStop(0.5, 'rgba(255, 232, 212, 0.36)');
+            mistG.addColorStop(1, 'rgba(255, 232, 212, 0)');
+        }
+        skyCtx.fillStyle = mistG; skyCtx.fillRect(0, 510, w, 180);
+
+        // Layer 3: Mid-Ground Detailed Architectural Buildings with Sunlight Rim & Natural Lit Windows
+        midBuildings.forEach((b, bi) => {
+            const by = h - b.h;
+            const bg = skyCtx.createLinearGradient(b.x, by, b.x + b.w, by);
+            if (isNightMode) {
+                bg.addColorStop(0, '#0F132E');
+                bg.addColorStop(0.84, '#181E42');
+                bg.addColorStop(1, '#262E5C');
+            } else {
+                bg.addColorStop(0, '#6B82B8');
+                bg.addColorStop(0.84, '#849AD0');
+                bg.addColorStop(1, '#FFE6CC'); // Warm golden afternoon rim light on right face!
+            }
+            skyCtx.fillStyle = bg;
+            skyCtx.fillRect(b.x, by, b.w, b.h);
+
+            // Varied rooftop silhouettes (stepped / sloped / AC mechanical unit)
+            if (b.roof === 'slope') {
+                skyCtx.beginPath();
+                skyCtx.moveTo(b.x, by); skyCtx.lineTo(b.x + b.w, by - 14); skyCtx.lineTo(b.x + b.w, by);
+                skyCtx.closePath(); skyCtx.fill();
+            } else if (b.roof === 'step') {
+                skyCtx.fillRect(b.x + 12, by - 14, b.w - 24, 14);
+            }
+            if (b.ac) {
+                skyCtx.fillStyle = isNightMode ? '#1A2044' : '#5E74A8';
+                skyCtx.fillRect(b.x + 10, by - 9, 14, 9);
+            }
+
+            // Natural architectural windows (varied glass reflections by day, warm/amber clusters by night)
+            for (let wy = by + 16; wy < h - 56; wy += 20) {
+                for (let wx = b.x + 9; wx < b.x + b.w - 13; wx += 14) {
+                    const hash = (bi * 19 + wy * 3 + wx * 7) % 11;
+                    if (isNightMode) {
+                        if (hash < 4) {
+                            skyCtx.fillStyle = hash === 0 ? '#FFE7A8' : (hash === 1 ? '#FFC978' : 'rgba(140, 198, 255, 0.55)');
+                            skyCtx.fillRect(wx, wy, 7, 10);
+                        } else {
+                            skyCtx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+                            skyCtx.fillRect(wx, wy, 7, 10);
+                        }
+                    } else {
+                        skyCtx.fillStyle = hash < 3 ? 'rgba(255, 244, 224, 0.42)' : 'rgba(220, 236, 255, 0.22)';
+                        skyCtx.fillRect(wx, wy, 7, 10);
                     }
                 }
             }
-            skyCtx.fillStyle = isNightMode ? '#14102E' : '#7E8EC2';
         });
+
+        // Layer 4: Foreground Cozy Lush Treetop Canopy Silhouette at Window Sill (Creates instant depth!)
+        const treeColor = isNightMode ? '#0A1024' : '#3E6B6B';
+        const treeHi    = isNightMode ? '#142042' : '#5B8F7E';
+        const canopy = [
+            { x: 18, y: 748, r: 44 }, { x: 64, y: 758, r: 38 }, { x: 112, y: 766, r: 34 },
+            { x: 392, y: 762, r: 36 }, { x: 446, y: 750, r: 46 }, { x: 496, y: 742, r: 42 },
+        ];
+        skyCtx.fillStyle = treeHi;
+        skyCtx.beginPath();
+        canopy.forEach(c => { skyCtx.moveTo(c.x + c.r, c.y - 5); skyCtx.arc(c.x, c.y - 5, c.r, 0, Math.PI * 2); });
+        skyCtx.fill();
+        skyCtx.fillStyle = treeColor;
+        skyCtx.beginPath();
+        canopy.forEach(c => { skyCtx.moveTo(c.x + c.r, c.y + 4); skyCtx.arc(c.x, c.y + 4, c.r * 0.94, 0, Math.PI * 2); });
+        skyCtx.fill();
+
+        // Subtle Diagonal Window Glass Reflection Sheen
+        skyCtx.fillStyle = isNightMode ? 'rgba(180, 208, 255, 0.04)' : 'rgba(255, 255, 255, 0.08)';
+        skyCtx.beginPath();
+        skyCtx.moveTo(0, 140); skyCtx.lineTo(240, 0); skyCtx.lineTo(310, 0); skyCtx.lineTo(0, 210);
+        skyCtx.closePath(); skyCtx.fill();
+
         skyTex.needsUpdate = true;
     }
     drawScenicSky(0);
