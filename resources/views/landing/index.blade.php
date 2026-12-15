@@ -146,24 +146,30 @@
             will-change: transform;
         }
 
-        /* ── PIXAR / AFTER-EFFECTS PER-CHARACTER CHAIN-REACTION KAP. LOGO REVEAL ── */
+        /* ── PIXAR / AFTER-EFFECTS PER-CHARACTER CHAIN-REACTION KAP. LOGO REVEAL + GRADIENT POP-OUT ── */
         .kap-exact-stage {
             position: relative;
-            width: clamp(210px, 26vw, 295px);
+            width: clamp(142px, 16.5vw, 198px);
             aspect-ratio: 745 / 641;
             user-select: none;
             pointer-events: none;
             perspective: 900px;
-            animation: kapStageRecoil 3.0s 0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, filter;
+            animation: kapStageChoreography 3.45s 0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        /* Subtle physical stage thud when K slams down & when dot lands final spot */
-        @keyframes kapStageRecoil {
-            0%, 26%   { transform: translate3d(0, 0, 0) scale(1); }
-            31%       { transform: translate3d(0, 5px, 0) scale(1.015, 0.985); }
-            38%       { transform: translate3d(0, -1px, 0) scale(0.996, 1.004); }
-            44%, 76%  { transform: translate3d(0, 0, 0) scale(1); }
-            80%       { transform: translate3d(0, 2px, 0) scale(1.006, 0.994); }
-            86%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+        /* Stage physics: subtle thud on K slam, micro-tap on dot land, then bold Emphasize Pop-Out! */
+        @keyframes kapStageChoreography {
+            0%, 20%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); filter: drop-shadow(0 0 0 rgba(46,103,200,0)); }
+            24%       { transform: translate3d(0, 4px, 0) scale(1.016, 0.984) rotate(0deg); }
+            30%       { transform: translate3d(0, -1px, 0) scale(0.996, 1.004) rotate(0deg); }
+            35%, 64%  { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+            67%       { transform: translate3d(0, 2px, 0) scale(1.008, 0.992) rotate(0deg); }
+            72%       { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); filter: drop-shadow(0 0 0 rgba(46,103,200,0)); }
+            /* Beat 5: Crisp Anticipation Crouch -> Catchy Emphasize Pop-Out! */
+            77%       { transform: translate3d(0, 3px, 0) scale(0.92) rotate(1.2deg); filter: drop-shadow(0 4px 10px rgba(46,103,200,0.08)); }
+            86%       { transform: translate3d(0, -6px, 0) scale(1.14) rotate(-1.8deg); filter: drop-shadow(0 18px 34px rgba(46,103,200,0.28)); }
+            93%       { transform: translate3d(0, 1px, 0) scale(1.02) rotate(0.4deg); filter: drop-shadow(0 12px 24px rgba(46,103,200,0.20)); }
+            100%      { transform: translate3d(0, 0, 0) scale(1.05) rotate(0deg); filter: drop-shadow(0 14px 28px rgba(46,103,200,0.24)); }
         }
         .kap-char-layer {
             position: absolute;
@@ -176,80 +182,106 @@
             will-change: transform, opacity;
         }
 
-        /* 1. "K" — Heavy 3D Elastic Slam & Squash-Stretch triggered by Dot's first bounce! */
+        /* 1. "K" — Silky 3D Elastic Flip & Squash-Stretch launched by Dot's first bounce */
         .kap-char-k {
             opacity: 0;
             transform-origin: 42% 86%;
-            transform: translate3d(0, 68px, 0) rotateY(-68deg) rotateZ(-14deg) scale(0.38, 1.38);
-            animation: kapCharKSlam 0.92s 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transform: translate3d(0, 56px, 0) rotateY(-64deg) rotateZ(-12deg) scale(0.42, 1.32);
+            animation: kapCharKSlam 0.88s 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         @keyframes kapCharKSlam {
-            0%   { opacity: 0; transform: translate3d(0, 68px, 0) rotateY(-68deg) rotateZ(-14deg) scale(0.38, 1.38); }
-            18%  { opacity: 1; }
-            42%  { opacity: 1; transform: translate3d(0, -24px, 0) rotateY(10deg) rotateZ(5deg) scale(0.90, 1.16); }
-            62%  { opacity: 1; transform: translate3d(0, 5px, 0)   rotateY(-3deg) rotateZ(-2.5deg) scale(1.11, 0.88); }
-            78%  { opacity: 1; transform: translate3d(0, -4px, 0)  rotateY(1deg) rotateZ(1deg) scale(0.97, 1.04); }
-            90%  { opacity: 1; transform: translate3d(0, 1px, 0)   rotateY(0deg) rotateZ(-0.4deg) scale(1.02, 0.985); }
+            0%   { opacity: 0; transform: translate3d(0, 56px, 0) rotateY(-64deg) rotateZ(-12deg) scale(0.42, 1.32); }
+            16%  { opacity: 1; }
+            42%  { opacity: 1; transform: translate3d(0, -18px, 0) rotateY(8deg) rotateZ(4deg) scale(0.92, 1.13); }
+            62%  { opacity: 1; transform: translate3d(0, 4px, 0)   rotateY(-2deg) rotateZ(-2deg) scale(1.08, 0.91); }
+            78%  { opacity: 1; transform: translate3d(0, -3px, 0)  rotateY(0.8deg) rotateZ(0.8deg) scale(0.98, 1.03); }
+            90%  { opacity: 1; transform: translate3d(0, 0.8px, 0) rotateY(0deg) rotateZ(-0.3deg) scale(1.01, 0.99); }
             100% { opacity: 1; transform: translate3d(0, 0, 0)     rotateY(0deg) rotateZ(0deg) scale(1, 1); }
         }
 
-        /* 2. "a" — Playful Pendulum Hinge Swing dropping into K's upper curve! */
+        /* 2. "a" — Smooth Pendulum Hinge Swing dropping into K's upper curve */
         .kap-char-a {
             opacity: 0;
             transform-origin: 64% 44%;
-            transform: translate3d(0, -110px, 0) rotate(-38deg) scale(0.55);
-            animation: kapCharASwing 0.96s 1.02s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transform: translate3d(0, -88px, 0) rotate(-32deg) scale(0.58);
+            animation: kapCharASwing 0.92s 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         @keyframes kapCharASwing {
-            0%   { opacity: 0; transform: translate3d(0, -110px, 0) rotate(-38deg) scale(0.55); }
+            0%   { opacity: 0; transform: translate3d(0, -88px, 0) rotate(-32deg) scale(0.58); }
             16%  { opacity: 1; }
-            38%  { opacity: 1; transform: translate3d(0, 4px, 0)    rotate(22deg)  scale(1.06, 0.94); }
-            58%  { opacity: 1; transform: translate3d(0, -2px, 0)   rotate(-12deg) scale(0.98, 1.03); }
-            76%  { opacity: 1; transform: translate3d(0, 0, 0)      rotate(5deg)   scale(1.01, 0.99); }
-            90%  { opacity: 1; transform: translate3d(0, 0, 0)      rotate(-1.8deg) scale(1, 1); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0)      rotate(0deg)   scale(1, 1); }
+            38%  { opacity: 1; transform: translate3d(0, 3px, 0)   rotate(19deg)  scale(1.05, 0.95); }
+            58%  { opacity: 1; transform: translate3d(0, -1.5px, 0) rotate(-10deg) scale(0.98, 1.02); }
+            76%  { opacity: 1; transform: translate3d(0, 0, 0)     rotate(4deg)   scale(1.01, 0.99); }
+            90%  { opacity: 1; transform: translate3d(0, 0, 0)     rotate(-1.2deg) scale(1, 1); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0)     rotate(0deg)   scale(1, 1); }
         }
 
-        /* 3. "p" — High-Speed Whip-Skew Brake Slide snapping flush against "a"! */
+        /* 3. "p" — Silky Whip-Skew Brake Slide snapping flush against "a" */
         .kap-char-p {
             opacity: 0;
             transform-origin: 78% 60%;
-            transform: translate3d(135px, -16px, 0) skewX(-30deg) scale(1.24, 0.84);
-            animation: kapCharPWhip 0.84s 1.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transform: translate3d(108px, -12px, 0) skewX(-26deg) scale(1.20, 0.86);
+            animation: kapCharPWhip 0.80s 1.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         @keyframes kapCharPWhip {
-            0%   { opacity: 0; transform: translate3d(135px, -16px, 0) skewX(-30deg) scale(1.24, 0.84); }
+            0%   { opacity: 0; transform: translate3d(108px, -12px, 0) skewX(-26deg) scale(1.20, 0.86); }
             18%  { opacity: 1; }
-            46%  { opacity: 1; transform: translate3d(-10px, 2px, 0)   skewX(16deg)  scale(0.90, 1.10); }
-            68%  { opacity: 1; transform: translate3d(4px, -1px, 0)    skewX(-6deg)  scale(1.04, 0.97); }
-            84%  { opacity: 1; transform: translate3d(-1.5px, 0, 0)    skewX(2deg)   scale(0.99, 1.01); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0)         skewX(0deg)   scale(1, 1); }
+            46%  { opacity: 1; transform: translate3d(-8px, 1.5px, 0)  skewX(13deg)  scale(0.92, 1.08); }
+            68%  { opacity: 1; transform: translate3d(3px, -0.8px, 0)  skewX(-4.5deg) scale(1.03, 0.98); }
+            84%  { opacity: 1; transform: translate3d(-1px, 0, 0)      skewX(1.5deg)  scale(0.995, 1.005); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0)         skewX(0deg)    scale(1, 1); }
         }
 
-        /* 4. "." — The Mischievous Luxo-Ball Dot: Bounces in FIRST -> Triggers K -> Hops over "p" -> Lands Home! */
+        /* 4. "." — Catchy Luxo-Ball Dot: Bounces in FIRST -> Launches K -> Hops over "p" -> Lands Home! */
         .kap-char-dot {
             opacity: 0;
             transform-origin: 96% 68%;
-            transform: translate3d(-340px, -140px, 0) scale(0.7);
-            animation: kapCharDotJourney 2.52s 0.04s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            transform: translate3d(-240px, -105px, 0) scale(0.76, 1.22);
+            animation: kapCharDotJourney 2.28s 0.04s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
         }
         @keyframes kapCharDotJourney {
-            0%   { opacity: 0; transform: translate3d(-320px, -135px, 0) scale(0.75, 1.25); }
+            0%   { opacity: 0; transform: translate3d(-240px, -105px, 0) scale(0.76, 1.22); }
             5%   { opacity: 1; }
-            /* First bounce right in the center — slams down and launches K! */
-            15%  { opacity: 1; transform: translate3d(-145px, 18px, 0)   scale(1.42, 0.58); }
-            /* Rebounds high up out of the way while K, a, p assemble */
-            28%  { opacity: 1; transform: translate3d(-40px, -135px, 0)  scale(0.86, 1.18); }
-            46%  { opacity: 1; transform: translate3d(-16px, -148px, 0)  scale(1.02, 0.98); }
-            64%  { opacity: 1; transform: translate3d(-28px, -126px, 0)  scale(0.92, 1.10); }
-            /* Drops & taps the top shoulder of "p"! */
-            74%  { opacity: 1; transform: translate3d(-34px, -58px, 0)   scale(1.32, 0.68); }
-            /* Parabolic little hop over "p" toward its final home */
-            82%  { opacity: 1; transform: translate3d(-10px, -96px, 0)   scale(0.85, 1.18); }
-            /* Lands DEAD-CENTER on exact final period spot with juicy squash-stretch! */
-            90%  { opacity: 1; transform: translate3d(0, 3px, 0)         scale(1.40, 0.64); }
-            95%  { opacity: 1; transform: translate3d(0, -6px, 0)        scale(0.90, 1.12); }
+            15%  { opacity: 1; transform: translate3d(-110px, 14px, 0)   scale(1.36, 0.64); }
+            28%  { opacity: 1; transform: translate3d(-32px, -106px, 0)  scale(0.88, 1.14); }
+            48%  { opacity: 1; transform: translate3d(-14px, -118px, 0)  scale(1.02, 0.98); }
+            65%  { opacity: 1; transform: translate3d(-24px, -98px, 0)   scale(0.94, 1.08); }
+            74%  { opacity: 1; transform: translate3d(-28px, -44px, 0)   scale(1.28, 0.72); }
+            82%  { opacity: 1; transform: translate3d(-8px, -76px, 0)    scale(0.88, 1.15); }
+            90%  { opacity: 1; transform: translate3d(0, 2.5px, 0)       scale(1.34, 0.68); }
+            95%  { opacity: 1; transform: translate3d(0, -5px, 0)        scale(0.92, 1.10); }
             100% { opacity: 1; transform: translate3d(0, 0, 0)           scale(1, 1); }
+        }
+
+        /* 5. EXACT SILHOUETTE DESIGN-SYSTEM GRADIENT MORPH (Cobalt -> Azure -> Butter Yellow!) */
+        .kap-grad-overlay {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(122deg, #1E4FA8 0%, #2E67C8 32%, #4A89EB 58%, #FFE566 96%);
+            background-size: 220% 220%;
+            background-position: 0% 50%;
+            -webkit-mask-size: contain;
+            mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+            opacity: 0;
+            clip-path: inset(0% 100% 0% 0%);
+            will-change: opacity, clip-path, background-position;
+            animation: kapGradMorph 0.78s 2.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes kapGradMorph {
+            0%   { opacity: 0; clip-path: inset(0% 100% 0% 0%); background-position: 0% 50%; }
+            20%  { opacity: 1; }
+            100% { opacity: 1; clip-path: inset(0% 0% 0% 0%);   background-position: 100% 50%; }
+        }
+        html.site-dark .kap-grad-overlay,
+        body.site-dark .kap-grad-overlay {
+            background: linear-gradient(122deg, #4A89EB 0%, #74B9FF 42%, #FFE566 92%);
+            background-size: 220% 220%;
         }
 
         /* Cozy Midnight Dark Mode Splash Screen */
@@ -5084,12 +5116,14 @@
                         ? 'data:image/png;base64,' . base64_encode(file_get_contents($p))
                         : asset('images/' . $file);
                 };
+                $kapFullMaskUri = $kapPartUri('kap-logo.png');
             @endphp
             <div class="kap-exact-stage" role="img" aria-label="Kap.">
                 <img src="{{ $kapPartUri('kap-part-k.png') }}"   width="745" height="641" alt="" class="kap-char-layer kap-char-k">
                 <img src="{{ $kapPartUri('kap-part-a.png') }}"   width="745" height="641" alt="" class="kap-char-layer kap-char-a">
                 <img src="{{ $kapPartUri('kap-part-p.png') }}"   width="745" height="641" alt="" class="kap-char-layer kap-char-p">
                 <img src="{{ $kapPartUri('kap-part-dot.png') }}" width="745" height="641" alt="" class="kap-char-layer kap-char-dot">
+                <div class="kap-grad-overlay" aria-hidden="true" style="-webkit-mask-image:url('{{ $kapFullMaskUri }}');mask-image:url('{{ $kapFullMaskUri }}');"></div>
             </div>
         </div>
         <div class="splash-figma-zoom"><span id="splashCounter">00</span>%</div>
@@ -6323,7 +6357,7 @@
                     window.removeEventListener('touchmove', blockSplashScroll);
                     window.removeEventListener('keydown', blockSplashKeys);
                 }, { once: true });
-                const duration = 2950; // Crisp 2.95s Pixar-style per-character chain-reaction Kap. reveal
+                const duration = 3350; // 3.35s: smooth per-character chain reaction + design-system gradient pop-out -> circular iris exit
                 const splashLogoStage = document.getElementById('splashLogoStage');
             const startTime = performance.now();
             let lastMilestone = 0;
