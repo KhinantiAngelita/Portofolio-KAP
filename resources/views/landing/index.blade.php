@@ -260,19 +260,19 @@
             will-change: transform;
             animation: kapStageChoreography 3.45s 0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        /* Pure transform-only stage physics (120fps silky smooth!) */
+        /* Stage physics: true Anticipation crouch (squashes wide) -> Pop-Out stretch -> damped elastic settle */
         @keyframes kapStageChoreography {
-            0%, 20%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-            24%       { transform: translate3d(0, 4px, 0) scale(1.015, 0.985) rotate(0deg); }
-            30%       { transform: translate3d(0, -1px, 0) scale(0.996, 1.004) rotate(0deg); }
-            35%, 64%  { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-            67%       { transform: translate3d(0, 2px, 0) scale(1.007, 0.993) rotate(0deg); }
-            72%       { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-            /* Beat 5: Crisp Anticipation Crouch -> Silky Emphasize Pop-Out! */
-            76%       { transform: translate3d(0, 3px, 0) scale(0.92) rotate(1.2deg); }
-            85%       { transform: translate3d(0, -6px, 0) scale(1.15) rotate(-1.6deg); }
-            93%       { transform: translate3d(0, 1px, 0) scale(1.02) rotate(0.3deg); }
-            100%      { transform: translate3d(0, 0, 0) scale(1.05) rotate(0deg); }
+            0%, 19%   { transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg); animation-timing-function: ease-in; }
+            23%       { transform: translate3d(0, 4px, 0) scale(1.022, 0.978) rotate(0deg); animation-timing-function: ease-out; }
+            29%       { transform: translate3d(0, -1.5px, 0) scale(0.994, 1.006) rotate(0deg); animation-timing-function: ease-in-out; }
+            34%, 63%  { transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg); animation-timing-function: ease-in; }
+            66%       { transform: translate3d(0, 2px, 0) scale(1.01, 0.99) rotate(0deg); animation-timing-function: ease-out; }
+            71%       { transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+            /* Beat 5: True Volume-Preserving Anticipation Crouch -> Elastic Pop-Out -> Follow-Through Settle */
+            76%       { transform: translate3d(0, 5px, 0) scale(1.05, 0.91) rotate(1.4deg); animation-timing-function: cubic-bezier(0.18, 0.89, 0.32, 1.18); }
+            85%       { transform: translate3d(0, -7px, 0) scale(1.13, 1.15) rotate(-1.6deg); animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95); }
+            93%       { transform: translate3d(0, 1.5px, 0) scale(1.06, 1.01) rotate(0.4deg); animation-timing-function: ease-out; }
+            100%      { transform: translate3d(0, 0, 0) scale(1.05, 1.05) rotate(0deg); }
         }
 
         /* Ink group fades out cleanly as gradient cross-fades in -> 0px black outline fringe! */
@@ -298,54 +298,130 @@
             will-change: transform, opacity;
         }
 
-        /* 1. "K" — Silky 3D Elastic Flip & Squash-Stretch launched by Dot's first bounce */
+        /* 1. "K" — Volume-Preserving Squash & Stretch + Per-Keyframe Gravity Rise/Slam */
         .kap-char-k {
             opacity: 0;
             transform-origin: 42% 86%;
-            transform: translate3d(0, 56px, 0) rotateY(-64deg) rotateZ(-12deg) scale(0.42, 1.32);
-            animation: kapCharKSlam 0.88s 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transform: translate3d(0, 48px, 0) rotateY(-58deg) rotateZ(-10deg) scale(0.78, 1.28);
+            animation: kapCharKSlam 0.86s 0.34s linear forwards;
         }
         @keyframes kapCharKSlam {
-            0%   { opacity: 0; transform: translate3d(0, 56px, 0) rotateY(-64deg) rotateZ(-12deg) scale(0.42, 1.32); }
-            16%  { opacity: 1; }
-            42%  { opacity: 1; transform: translate3d(0, -18px, 0) rotateY(8deg) rotateZ(4deg) scale(0.92, 1.13); }
-            62%  { opacity: 1; transform: translate3d(0, 4px, 0)   rotateY(-2deg) rotateZ(-2deg) scale(1.08, 0.91); }
-            78%  { opacity: 1; transform: translate3d(0, -3px, 0)  rotateY(0.8deg) rotateZ(0.8deg) scale(0.98, 1.03); }
-            90%  { opacity: 1; transform: translate3d(0, 0.8px, 0) rotateY(0deg) rotateZ(-0.3deg) scale(1.01, 0.99); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0)     rotateY(0deg) rotateZ(0deg) scale(1, 1); }
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 48px, 0) rotateY(-58deg) rotateZ(-10deg) scale(0.78, 1.28);
+                animation-timing-function: cubic-bezier(0.18, 0.85, 0.32, 1);
+            }
+            14% { opacity: 1; }
+            /* Rise apex: slight vertical stretch, slow-out at peak */
+            40% {
+                opacity: 1;
+                transform: translate3d(0, -18px, 0) rotateY(8deg) rotateZ(4deg) scale(0.91, 1.10);
+                animation-timing-function: cubic-bezier(0.55, 0.04, 0.88, 0.45);
+            }
+            /* Gravity slam contact: volume-preserving wide squash (1.12 x 0.89 = 1.00) */
+            60% {
+                opacity: 1;
+                transform: translate3d(0, 4px, 0) rotateY(-2deg) rotateZ(-2deg) scale(1.12, 0.89);
+                animation-timing-function: cubic-bezier(0.22, 0.85, 0.36, 1);
+            }
+            /* Follow-through rebound */
+            78% {
+                opacity: 1;
+                transform: translate3d(0, -3px, 0) rotateY(0.8deg) rotateZ(0.8deg) scale(0.96, 1.04);
+                animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+            }
+            90% {
+                opacity: 1;
+                transform: translate3d(0, 0.8px, 0) rotateY(0deg) rotateZ(-0.3deg) scale(1.02, 0.98);
+                animation-timing-function: ease-out;
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) rotateY(0deg) rotateZ(0deg) scale(1, 1);
+            }
         }
 
-        /* 2. "a" — Smooth Pendulum Hinge Swing dropping into K's upper curve */
+        /* 2. "a" — True Harmonic Pendulum Swing (Overlapping Action: starts while K is still settling!) */
         .kap-char-a {
             opacity: 0;
             transform-origin: 64% 44%;
-            transform: translate3d(0, -88px, 0) rotate(-32deg) scale(0.58);
-            animation: kapCharASwing 0.92s 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transform: translate3d(0, -78px, 0) rotate(-30deg) scale(0.84, 1.19);
+            animation: kapCharASwing 0.94s 0.78s linear forwards;
         }
         @keyframes kapCharASwing {
-            0%   { opacity: 0; transform: translate3d(0, -88px, 0) rotate(-32deg) scale(0.58); }
-            16%  { opacity: 1; }
-            38%  { opacity: 1; transform: translate3d(0, 3px, 0)   rotate(19deg)  scale(1.05, 0.95); }
-            58%  { opacity: 1; transform: translate3d(0, -1.5px, 0) rotate(-10deg) scale(0.98, 1.02); }
-            76%  { opacity: 1; transform: translate3d(0, 0, 0)     rotate(4deg)   scale(1.01, 0.99); }
-            90%  { opacity: 1; transform: translate3d(0, 0, 0)     rotate(-1.2deg) scale(1, 1); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0)     rotate(0deg)   scale(1, 1); }
+            0% {
+                opacity: 0;
+                transform: translate3d(0, -78px, 0) rotate(-30deg) scale(0.84, 1.19);
+                animation-timing-function: cubic-bezier(0.55, 0.04, 0.85, 0.45);
+            }
+            14% { opacity: 1; }
+            /* Drops into K's pocket and swings past right extreme (slow-in/slow-out pendulum!) */
+            36% {
+                opacity: 1;
+                transform: translate3d(0, 3px, 0) rotate(18deg) scale(1.06, 0.94);
+                animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+            }
+            58% {
+                opacity: 1;
+                transform: translate3d(0, -1px, 0) rotate(-9deg) scale(0.98, 1.02);
+                animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+            }
+            76% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) rotate(3.8deg) scale(1.01, 0.99);
+                animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+            }
+            90% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) rotate(-1.2deg) scale(1, 1);
+                animation-timing-function: ease-out;
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1);
+            }
         }
 
-        /* 3. "p" — Silky Whip-Skew Brake Slide snapping flush against "a" */
+        /* 3. "p" — Curved Swoop Arc + Whip-Skew Brake + Damped Follow-Through (Overlaps with "a"!) */
         .kap-char-p {
             opacity: 0;
             transform-origin: 78% 60%;
-            transform: translate3d(108px, -12px, 0) skewX(-26deg) scale(1.20, 0.86);
-            animation: kapCharPWhip 0.80s 1.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transform: translate3d(104px, 14px, 0) skewX(-24deg) scale(1.16, 0.86);
+            animation: kapCharPWhip 0.84s 1.12s linear forwards;
         }
         @keyframes kapCharPWhip {
-            0%   { opacity: 0; transform: translate3d(108px, -12px, 0) skewX(-26deg) scale(1.20, 0.86); }
-            18%  { opacity: 1; }
-            46%  { opacity: 1; transform: translate3d(-8px, 1.5px, 0)  skewX(13deg)  scale(0.92, 1.08); }
-            68%  { opacity: 1; transform: translate3d(3px, -0.8px, 0)  skewX(-4.5deg) scale(1.03, 0.98); }
-            84%  { opacity: 1; transform: translate3d(-1px, 0, 0)      skewX(1.5deg)  scale(0.995, 1.005); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0)         skewX(0deg)    scale(1, 1); }
+            0% {
+                opacity: 0;
+                transform: translate3d(104px, 14px, 0) skewX(-24deg) scale(1.16, 0.86);
+                animation-timing-function: cubic-bezier(0.22, 0.78, 0.36, 1);
+            }
+            14% { opacity: 1; }
+            /* Curved upward swoop arc mid-flight (no robotic straight line!) */
+            28% {
+                opacity: 1;
+                transform: translate3d(32px, -10px, 0) skewX(-18deg) scale(1.10, 0.91);
+                animation-timing-function: cubic-bezier(0.18, 0.90, 0.32, 1);
+            }
+            /* Hard brake against "a": inertial forward skew + volume-preserving vertical stretch */
+            50% {
+                opacity: 1;
+                transform: translate3d(-7px, 2px, 0) skewX(12deg) scale(0.91, 1.10);
+                animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+            }
+            70% {
+                opacity: 1;
+                transform: translate3d(3px, -0.8px, 0) skewX(-4deg) scale(1.03, 0.97);
+                animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+            }
+            86% {
+                opacity: 1;
+                transform: translate3d(-1px, 0, 0) skewX(1.2deg) scale(0.99, 1.01);
+                animation-timing-function: ease-out;
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) skewX(0deg) scale(1, 1);
+            }
         }
 
         /* 4. "." — True Per-Keyframe Gravity Arcs (ease-in fall, ease-out rise, snappy 2-frame contact squash — Pixar Luxo feel!) */
