@@ -84,7 +84,7 @@
         }
         /* Crisp Anticipation Micro-Pop before Circular Iris Shrinks Shut! */
         .splash-screen.splash-fading .splash-figma-stage {
-            transform: scale(1.055);
+            transform: scale(1.06);
         }
         .splash-screen.splash-exit {
             opacity: 1;
@@ -141,112 +141,193 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 26px;
-            padding: 40px 32px;
-            transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+            padding: 64px 56px;
+            transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+            will-change: transform;
         }
 
-        /* Center Wordmark with Live Figma Bounding Boxes */
-        .splash-figma-word {
+        /* ── PRECISION ARCHITECTURAL CONSTRUCTION GRID (DRAWS & RETRACTS) ── */
+        .kap-grid-svg {
+            position: absolute;
+            width: clamp(260px, 34vw, 380px);
+            height: clamp(260px, 34vw, 380px);
+            pointer-events: none;
+            overflow: visible;
+            animation: kapGridFadeOut 0.65s 2.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .kap-grid-circle {
+            fill: none;
+            stroke: rgba(46, 103, 200, 0.24);
+            stroke-width: 1.15;
+            stroke-dasharray: 692;
+            stroke-dashoffset: 692;
+            transform-origin: center;
+            animation: kapDrawRing 1.05s 0.08s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .kap-grid-circle-inner {
+            fill: none;
+            stroke: rgba(28, 24, 41, 0.11);
+            stroke-width: 1;
+            stroke-dasharray: 4 6;
+            opacity: 0;
+            transform-origin: center;
+            animation: kapInnerOrbit 1.4s 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .kap-grid-axis {
+            stroke: rgba(46, 103, 200, 0.16);
+            stroke-width: 1;
+            stroke-dasharray: 260;
+            stroke-dashoffset: 260;
+            animation: kapDrawAxis 0.75s 0.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes kapDrawRing {
+            0%   { stroke-dashoffset: 692; transform: rotate(-55deg) scale(0.86); }
+            100% { stroke-dashoffset: 0;   transform: rotate(0deg) scale(1); }
+        }
+        @keyframes kapInnerOrbit {
+            0%   { opacity: 0; transform: rotate(24deg) scale(0.82); }
+            40%  { opacity: 1; }
+            100% { opacity: 1; transform: rotate(-18deg) scale(1); }
+        }
+        @keyframes kapDrawAxis {
+            to { stroke-dashoffset: 0; }
+        }
+        @keyframes kapGridFadeOut {
+            to { opacity: 0; transform: scale(1.12); }
+        }
+
+        /* ── PRO MOTION-IDENTITY KAP. LOCKUP ── */
+        .kap-lockup {
             position: relative;
             display: inline-flex;
-            align-items: baseline;
-            font-family: 'DM Sans', sans-serif;
-            font-size: clamp(46px, 7.2vw, 86px);
-            font-weight: 500;
-            letter-spacing: -0.04em;
-            line-height: 1;
-            color: #111116;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 2px;
+            z-index: 2;
             user-select: none;
+            padding: 8px 12px;
         }
-        .sf-glyph-box {
-            position: relative;
-            display: inline-block;
-            padding: 2px 3px;
-            border: 1.75px solid #0D99FF;
-            transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .sf-glyph-box.sf-box-left {
-            transform: rotate(-10deg) translateY(4px);
-            animation: sfStraightenLeft 1.45s 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        .sf-glyph-box.sf-box-right {
-            transform: scale(0.86) translateX(6px);
-            animation: sfSnapRight 1.3s 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        @keyframes sfStraightenLeft {
-            0%   { transform: rotate(-10deg) translateY(4px); }
-            65%  { transform: rotate(1.5deg) translateY(-1px); }
-            100% { transform: rotate(0deg) translateY(0); }
-        }
-        @keyframes sfSnapRight {
-            0%   { transform: scale(0.86) translateX(6px); }
-            60%  { transform: scale(1.04) translateX(-1px); }
-            100% { transform: scale(1) translateX(0); }
-        }
-        /* 4 Crisp Figma Corner Resize Handles */
-        .sf-handle {
-            position: absolute;
-            width: 7px;
-            height: 7px;
-            background: #FFFFFF;
-            border: 1.6px solid #0D99FF;
-        }
-        .sf-h-tl { top: -4.5px; left: -4.5px; }
-        .sf-h-tr { top: -4.5px; right: -4.5px; }
-        .sf-h-bl { bottom: -4.5px; left: -4.5px; }
-        .sf-h-br { bottom: -4.5px; right: -4.5px; }
 
-        /* Figma Dimension Tag */
-        .sf-dim-pill {
+        /* Subtle Diagonal Specular Sheen Sweep across completed lockup */
+        .kap-lockup::after {
+            content: '';
             position: absolute;
-            bottom: -24px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #0D99FF;
-            color: #FFFFFF;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            padding: 2px 7px;
-            border-radius: 4px;
-            white-space: nowrap;
+            inset: -12px -24px;
+            background: linear-gradient(108deg, transparent 36%, rgba(255, 255, 255, 0.78) 50%, transparent 64%);
+            transform: translateX(-130%) skewX(-16deg);
+            pointer-events: none;
             opacity: 0;
-            animation: sfFadeIn 0.45s 1.1s ease forwards;
+            animation: kapSheenSweep 0.85s 1.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        @keyframes sfFadeIn { to { opacity: 1; } }
+        @keyframes kapSheenSweep {
+            0%   { opacity: 0; transform: translateX(-120%) skewX(-16deg); }
+            25%  { opacity: 0.9; }
+            100% { opacity: 0; transform: translateX(130%) skewX(-16deg); }
+        }
 
-        .sf-accent-dot {
-            display: inline-block;
-            width: 0.18em;
-            height: 0.18em;
-            border-radius: 50%;
-            background: #94A3B8;
-            margin-left: 3px;
-            vertical-align: baseline;
-            animation: sfDotColor 0.65s 1.65s ease forwards;
+        /* Beat 1-2: Signature K Monogram Curtain Reveal + Kinetic Glide Left */
+        .kap-k-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            will-change: transform, clip-path;
+            clip-path: inset(100% 0% 0% 0%);
+            transform: translate3d(38%, 14px, 0) scale(1.26) rotate(-7deg);
+            animation:
+                kapKReveal 0.78s 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+                kapKGlide  0.82s 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        @keyframes sfDotColor {
-            to { background: #2E67C8; transform: scale(1.2); }
+        @keyframes kapKReveal {
+            0%   { clip-path: inset(100% 0% 0% 0%); transform: translate3d(38%, 18px, 0) scale(1.28) rotate(-7deg); }
+            65%  { clip-path: inset(0% 0% 0% 0%);   transform: translate3d(38%, -3px, 0) scale(1.03) rotate(1deg); }
+            100% { clip-path: inset(0% 0% 0% 0%);   transform: translate3d(38%, 0px, 0)  scale(1)    rotate(0deg); }
+        }
+        @keyframes kapKGlide {
+            0%   { transform: translate3d(38%, 0px, 0) scale(1); }
+            100% { transform: translate3d(0%,  0px, 0) scale(1); }
         }
         .sf-kap-k-img {
-            height: clamp(62px, 8.8vw, 96px);
+            height: clamp(68px, 9.4vw, 108px);
             width: auto;
             aspect-ratio: 726 / 641;
             display: block;
             flex-shrink: 0;
             filter: brightness(0);
         }
+
+        /* Beat 2: Optical Mask Reveal for "ap" gliding out behind K */
+        .kap-ap-mask {
+            display: inline-flex;
+            align-items: baseline;
+            overflow: hidden;
+            padding: 8px 6px 8px 0;
+            margin: -8px 0 -8px -2px;
+        }
         .sf-kap-ap {
+            display: inline-block;
             font-family: 'Instrument Serif', serif;
             font-style: italic;
             font-weight: 400;
-            font-size: clamp(54px, 7.6vw, 84px);
-            letter-spacing: -0.02em;
+            font-size: clamp(62px, 8.6vw, 98px);
+            letter-spacing: -0.025em;
             color: #1C1829;
-            line-height: 0.92;
-            padding: 0 4px 0 2px;
+            line-height: 0.88;
+            padding: 0 3px 0 1px;
+            opacity: 0;
+            transform: translate3d(-115%, 0, 0) skewX(-8deg);
+            will-change: transform, opacity;
+            animation: kapApSlide 0.82s 0.96s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
+        @keyframes kapApSlide {
+            0%   { opacity: 0; transform: translate3d(-115%, 0, 0) skewX(-8deg); }
+            35%  { opacity: 1; }
+            100% { opacity: 1; transform: translate3d(0%, 0, 0) skewX(0deg); }
+        }
+
+        /* Beat 3: Signature Cobalt Period Orbital Drop + Squash-and-Stretch + Concentric Ripple */
+        .kap-dot-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: flex-end;
+            justify-content: center;
+            margin-left: 3px;
+            margin-bottom: clamp(6px, 0.8vw, 10px);
+        }
+        .sf-accent-dot {
+            display: block;
+            width: clamp(12px, 1.5vw, 18px);
+            height: clamp(12px, 1.5vw, 18px);
+            border-radius: 50%;
+            background: #2E67C8;
+            opacity: 0;
+            transform-origin: center bottom;
+            transform: translate3d(0, -68px, 0) scale(0.55, 1.45);
+            will-change: transform, opacity;
+            animation: kapDotDrop 0.78s 1.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes kapDotDrop {
+            0%   { opacity: 0; transform: translate3d(0, -68px, 0) scale(0.55, 1.45); }
+            18%  { opacity: 1; }
+            48%  { opacity: 1; transform: translate3d(0, 2px, 0)   scale(1.36, 0.66); }
+            66%  { opacity: 1; transform: translate3d(0, -14px, 0) scale(0.86, 1.18); }
+            82%  { opacity: 1; transform: translate3d(0, 1px, 0)   scale(1.10, 0.90); }
+            100% { opacity: 1; transform: translate3d(0, 0px, 0)   scale(1, 1); }
+        }
+        .kap-dot-ripple {
+            position: absolute;
+            width: clamp(12px, 1.5vw, 18px);
+            height: clamp(12px, 1.5vw, 18px);
+            border-radius: 50%;
+            border: 2px solid #2E67C8;
+            opacity: 0;
+            pointer-events: none;
+            animation: kapDotRipple 0.72s 1.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes kapDotRipple {
+            0%   { opacity: 0.75; transform: scale(1); }
+            100% { opacity: 0;    transform: scale(4.2); }
+        }
+
         /* Cozy Midnight Dark Mode Splash Screen */
         html.site-dark .splash-screen,
         body.site-dark .splash-screen {
@@ -255,6 +336,12 @@
                 radial-gradient(rgba(116, 185, 255, 0.08) 1px, transparent 1px),
                 linear-gradient(180deg, #121524 0%, #171D32 100%) !important;
         }
+        html.site-dark .kap-grid-circle,
+        body.site-dark .kap-grid-circle { stroke: rgba(255, 229, 102, 0.24) !important; }
+        html.site-dark .kap-grid-circle-inner,
+        body.site-dark .kap-grid-circle-inner { stroke: rgba(244, 247, 252, 0.14) !important; }
+        html.site-dark .kap-grid-axis,
+        body.site-dark .kap-grid-axis { stroke: rgba(116, 185, 255, 0.16) !important; }
         html.site-dark .sf-kap-k-img,
         body.site-dark .sf-kap-k-img {
             filter: drop-shadow(0 6px 24px rgba(116, 185, 255, 0.20)) !important;
@@ -267,111 +354,20 @@
         body.site-dark .sf-accent-dot {
             background: #FFE566 !important;
         }
-        html.site-dark .splash-counter,
-        body.site-dark .splash-counter {
-            color: rgba(244, 247, 252, 0.45) !important;
+        html.site-dark .kap-dot-ripple,
+        body.site-dark .kap-dot-ripple {
+            border-color: #FFE566 !important;
+        }
+        html.site-dark .kap-lockup::after,
+        body.site-dark .kap-lockup::after {
+            background: linear-gradient(108deg, transparent 36%, rgba(255, 229, 102, 0.26) 50%, transparent 64%);
+        }
+        html.site-dark .splash-figma-zoom,
+        body.site-dark .splash-figma-zoom {
+            color: rgba(244, 247, 252, 0.42) !important;
         }
 
-        /* Multiplayer Figma Cursors */
-        .sf-cursor {
-            position: absolute;
-            display: inline-flex;
-            align-items: flex-start;
-            gap: 2px;
-            pointer-events: none;
-            z-index: 5;
-            filter: drop-shadow(0 4px 10px rgba(17, 17, 22, 0.12));
-        }
-        .sf-cursor svg {
-            width: 18px;
-            height: 18px;
-            flex-shrink: 0;
-        }
-        .sf-cursor-tag {
-            margin-top: 12px;
-            padding: 4px 10px;
-            border-radius: 7px;
-            color: #FFFFFF;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: -0.01em;
-            white-space: nowrap;
-            line-height: 1.1;
-        }
-        /* Purple: Designer fixing left glyph */
-        .sf-cur-designer {
-            top: -18px;
-            left: 10%;
-            opacity: 0;
-            animation: sfCurDesignerMove 2.4s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        .sf-cur-designer .sf-cursor-tag { background: #8B5CF6; }
-        @keyframes sfCurDesignerMove {
-            0%   { opacity: 0; transform: translate(-56px, -32px); }
-            24%  { opacity: 1; transform: translate(0px, 0px); }
-            62%  { opacity: 1; transform: translate(22px, 10px); }
-            100% { opacity: 1; transform: translate(16px, 4px); }
-        }
-        /* Orange: UI/UX refining bottom-left without covering KAP · 2026 pill */
-        .sf-cur-ui {
-            bottom: -36px;
-            left: -18px;
-            opacity: 0;
-            animation: sfCurUiMove 2.35s 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        .sf-cur-ui .sf-cursor-tag { background: #EC4899; }
-        @keyframes sfCurUiMove {
-            0%   { opacity: 0; transform: translate(42px, 38px); }
-            28%  { opacity: 1; transform: translate(4px, 6px); }
-            68%  { opacity: 1; transform: translate(-10px, -4px); }
-            100% { opacity: 1; transform: translate(-6px, 0px); }
-        }
-        /* Green: Dev snapping right box & shipping code */
-        .sf-cur-dev {
-            top: 4px;
-            right: -68px;
-            opacity: 0;
-            animation: sfCurDevMove 2.3s 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        .sf-cur-dev .sf-cursor-tag { background: #10B981; }
-        @keyframes sfCurDevMove {
-            0%   { opacity: 0; transform: translate(60px, -24px); }
-            32%  { opacity: 1; transform: translate(-18px, 2px); }
-            72%  { opacity: 1; transform: translate(-12px, 12px); }
-            100% { opacity: 1; transform: translate(-16px, 6px); }
-        }
-
-        /* Minimal Live Coding Strip Underneath */
-        .splash-code-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 18px;
-            padding: 7px 14px;
-            border-radius: 999px;
-            background: #F8F6FC;
-            border: 1px solid rgba(26, 21, 40, 0.08);
-            font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-            font-size: 12px;
-            color: #4A4060;
-            opacity: 0;
-            transform: translateY(8px);
-            animation: sfCodeReveal 0.5s 1.15s ease forwards;
-        }
-        @keyframes sfCodeReveal { to { opacity: 1; transform: translateY(0); } }
-        .sf-code-tag { color: #2E67C8; font-weight: 600; }
-        .sf-code-str { color: #059669; }
-        .sf-code-caret {
-            display: inline-block;
-            width: 2px;
-            height: 13px;
-            background: #0D99FF;
-            animation: sfCaretBlink 0.7s step-end infinite;
-        }
-        @keyframes sfCaretBlink { 50% { opacity: 0; } }
-
-        /* Tiny Figma-style Zoom / Progress Corner Indicator */
+        /* Tiny Minimal Progress Corner Indicator */
         .splash-figma-zoom {
             position: absolute;
             right: 28px;
@@ -379,8 +375,9 @@
             font-family: 'DM Sans', sans-serif;
             font-size: 11px;
             font-weight: 600;
-            color: rgba(26, 21, 40, 0.42);
-            letter-spacing: 0.4px;
+            color: rgba(26, 21, 40, 0.38);
+            letter-spacing: 0.6px;
+            font-variant-numeric: tabular-nums;
         }
 
         /* Ambient glow blooms */
@@ -5173,52 +5170,35 @@
 <body>
 
     {{-- ══════════════════════════════════════════
-         FIGMA MULTIPLAYER + LIVE CODE SPLASH SCREEN
+         PRO KINETIC MOTION-IDENTITY KAP. SPLASH SCREEN
     ══════════════════════════════════════════ --}}
-    <div class="splash-screen" id="splashScreen" aria-label="Loading creative studio">
+    <div class="splash-screen" id="splashScreen" aria-label="Loading Kap Studio">
     <script>try{var _ne=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];window.__kapSplashActive=!(_ne&&_ne.type==='back_forward');}catch(e){window.__kapSplashActive=true;}</script>
-        <div class="splash-figma-stage">
-            <div class="splash-figma-word" style="align-items: center; gap: 6px;">
+        <div class="splash-figma-stage" id="splashLogoStage">
+            {{-- Precision Architectural Construction Grid (Draws & Retracts) --}}
+            <svg class="kap-grid-svg" viewBox="0 0 260 260" aria-hidden="true">
+                <line class="kap-grid-axis" x1="0" y1="130" x2="260" y2="130" />
+                <line class="kap-grid-axis" x1="130" y1="0" x2="130" y2="260" />
+                <circle class="kap-grid-circle" cx="130" cy="130" r="110" />
+                <circle class="kap-grid-circle-inner" cx="130" cy="130" r="82" />
+            </svg>
+
+            <div class="kap-lockup">
                 @php
                     $kapKSrc = file_exists(public_path('images/kap-logo-k.png'))
                         ? 'data:image/png;base64,' . base64_encode(file_get_contents(public_path('images/kap-logo-k.png')))
                         : asset('images/kap-logo-k.png');
                 @endphp
-                <span class="sf-glyph-box sf-box-left" style="padding: 6px 8px;">
-                    <span class="sf-handle sf-h-tl"></span>
-                    <span class="sf-handle sf-h-tr"></span>
-                    <span class="sf-handle sf-h-bl"></span>
-                    <span class="sf-handle sf-h-br"></span>
+                <span class="kap-k-wrap">
                     <img src="{{ $kapKSrc }}" width="726" height="641" alt="K" class="sf-kap-k-img">
-                </span><span class="sf-glyph-box sf-box-right" style="padding: 6px 10px 4px 6px;">
-                    <span class="sf-handle sf-h-tl"></span>
-                    <span class="sf-handle sf-h-tr"></span>
-                    <span class="sf-handle sf-h-bl"></span>
-                    <span class="sf-handle sf-h-br"></span>
-                    <span class="sf-kap-ap">ap<span class="sf-accent-dot"></span></span>
-                    <span class="sf-dim-pill">KAP · 2026</span>
                 </span>
-
-                {{-- Multiplayer Cursors --}}
-                <div class="sf-cursor sf-cur-designer" aria-hidden="true">
-                    <svg viewBox="0 0 20 20" fill="none"><path d="M3.5 2.5L16.5 9.2L10.3 11.1L7.8 17.2L3.5 2.5Z" fill="#2E67C8" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/></svg>
-                    <span class="sf-cursor-tag" style="background:#2E67C8;">Designer</span>
-                </div>
-                <div class="sf-cursor sf-cur-ui" aria-hidden="true">
-                    <svg viewBox="0 0 20 20" fill="none"><path d="M3.5 2.5L16.5 9.2L10.3 11.1L7.8 17.2L3.5 2.5Z" fill="#F39A40" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/></svg>
-                    <span class="sf-cursor-tag" style="background:#F39A40;">UI / UX</span>
-                </div>
-                <div class="sf-cursor sf-cur-dev" aria-hidden="true">
-                    <svg viewBox="0 0 20 20" fill="none"><path d="M3.5 2.5L16.5 9.2L10.3 11.1L7.8 17.2L3.5 2.5Z" fill="#39A975" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/></svg>
-                    <span class="sf-cursor-tag" style="background:#39A975;">Frontend</span>
-                </div>
-            </div>
-
-            <div class="splash-code-pill" aria-hidden="true">
-                <span class="sf-code-tag">&lt;KAPStudio</span>
-                <span>craft=</span><span class="sf-code-str" id="sfCodeTyping">"design + code"</span>
-                <span class="sf-code-tag">/&gt;</span>
-                <span class="sf-code-caret"></span>
+                <span class="kap-ap-mask">
+                    <span class="sf-kap-ap">ap</span>
+                </span>
+                <span class="kap-dot-wrap" aria-hidden="true">
+                    <span class="sf-accent-dot"></span>
+                    <span class="kap-dot-ripple"></span>
+                </span>
             </div>
         </div>
         <div class="splash-figma-zoom"><span id="splashCounter">00</span>%</div>
@@ -6452,20 +6432,8 @@
                     window.removeEventListener('touchmove', blockSplashScroll);
                     window.removeEventListener('keydown', blockSplashKeys);
                 }, { once: true });
-                const duration = 5000; // Unhurried 5.0s Kap. Figma + live code choreography
-                const sfCodeEl = document.getElementById('sfCodeTyping');
-                if (sfCodeEl) {
-                    const targetText = '"design + code"';
-                    sfCodeEl.textContent = '""';
-                    let charIdx = 0;
-                    setTimeout(() => {
-                        const typeTimer = setInterval(() => {
-                            charIdx++;
-                            sfCodeEl.textContent = targetText.slice(0, charIdx);
-                            if (charIdx >= targetText.length) clearInterval(typeTimer);
-                        }, 115);
-                    }, 1600);
-                }
+                const duration = 2750; // Snappy 2.75s pro motion-identity Kap. reveal choreography
+                const splashLogoStage = document.getElementById('splashLogoStage');
             const startTime = performance.now();
             let lastMilestone = 0;
             let animationRunning = true;
@@ -6492,8 +6460,8 @@
                 currentX += (targetX - currentX) * 0.07;
                 currentY += (targetY - currentY) * 0.07;
 
-                if (splashGauge) {
-                    splashGauge.style.transform = `perspective(600px) rotateY(${(currentX * 12).toFixed(2)}deg) rotateX(${(-currentY * 12).toFixed(2)}deg)`;
+                if (splashLogoStage && !splash.classList.contains('splash-fading') && !splash.classList.contains('splash-exit')) {
+                    splashLogoStage.style.transform = `perspective(700px) rotateY(${(currentX * 8).toFixed(2)}deg) rotateX(${(-currentY * 8).toFixed(2)}deg)`;
                 }
 
                 pills.forEach((pill, idx) => {
