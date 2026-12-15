@@ -155,6 +155,7 @@
             justify-content: center;
             pointer-events: none;
             overflow: hidden;
+            contain: layout style paint;
             z-index: 0;
         }
         /* Luminous radial light-wave washing across the surrounding background on pop-out (transform+opacity ONLY = 0 lag!) */
@@ -6410,14 +6411,10 @@
     (function () {
         'use strict';
 
-        // ── 0. KINETIC SPLASH SCREEN CONTROLLER (BUTTER-SMOOTH LERP & TRANSITIONS) ──
+        // ── 0. KINETIC SPLASH SCREEN CONTROLLER (SINGLE LEAN GPU RAF LOOP + TIGHT RHYTHMIC EXIT) ──
         const splash        = document.getElementById('splashScreen');
         const splashIris    = document.getElementById('splashIrisRing');
         const splashCounter = document.getElementById('splashCounter');
-        const splashBar     = document.getElementById('splashBarFill');
-        const splashStatus  = document.getElementById('splashStatus');
-        const splashStep    = document.getElementById('splashStep');
-        const splashGauge   = document.querySelector('.splash-gauge');
 
         if (splash) {
             const navEntry = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || null;
@@ -6431,7 +6428,6 @@
             } else {
                 if (!window.location.hash) window.scrollTo(0, 0);
                 document.body.classList.add('splash-holding');
-                // Lock scroll during splash WITHOUT toggling body.overflow (prevents 17px Windows scrollbar width jump!)
                 const blockSplashScroll = (ev) => { if (window.__kapSplashActive) ev.preventDefault(); };
                 const blockSplashKeys = (ev) => {
                     if (window.__kapSplashActive && ['Space','ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(ev.code)) {
@@ -6446,135 +6442,78 @@
                     window.removeEventListener('touchmove', blockSplashScroll);
                     window.removeEventListener('keydown', blockSplashKeys);
                 }, { once: true });
-                const duration = 3350; // 3.35s: smooth per-character chain reaction + design-system gradient pop-out -> circular iris exit
+
+                const duration = 2980; // Synced right with pop-out + light-wave peak (~2.93s) for zero dead pause!
                 const splashLogoStage = document.getElementById('splashLogoStage');
-            const startTime = performance.now();
-            let lastMilestone = 0;
-            let animationRunning = true;
+                const startTime = performance.now();
+                let lastCount = -1;
+                let targetX = 0, targetY = 0;
+                let currentX = 0, currentY = 0;
+                let tiltActive = false;
 
-            // ── BUTTER-SMOOTH RAF LERP MOUSE TILT ──
-            let targetX = 0, targetY = 0;
-            let currentX = 0, currentY = 0;
-            const pills = document.querySelectorAll('.splash-float-pill');
+                splash.addEventListener('mousemove', e => {
+                    const rect = splash.getBoundingClientRect();
+                    targetX = (e.clientX - rect.left) / rect.width - 0.5;
+                    targetY = (e.clientY - rect.top) / rect.height - 0.5;
+                    tiltActive = true;
+                }, { passive: true });
 
-            splash.addEventListener('mousemove', e => {
-                const rect = splash.getBoundingClientRect();
-                targetX = (e.clientX - rect.left) / rect.width - 0.5;
-                targetY = (e.clientY - rect.top) / rect.height - 0.5;
-            }, { passive: true });
+                splash.addEventListener('mouseleave', () => {
+                    targetX = 0;
+                    targetY = 0;
+                }, { passive: true });
 
-            splash.addEventListener('mouseleave', () => {
-                targetX = 0;
-                targetY = 0;
-            });
+                // Single merged RAF loop: numeric counter + subtle mouse tilt (zero wasted DOM work!)
+                function tickSplash(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const ease = 1 - Math.pow(1 - progress, 3.0);
+                    const count = Math.min(Math.round(ease * 100), 100);
 
-            function renderLerpTilt() {
-                if (!animationRunning) return;
-                // Weighted exponential lerp for physical fluid inertia
-                currentX += (targetX - currentX) * 0.07;
-                currentY += (targetY - currentY) * 0.07;
-
-                if (splashLogoStage && !splash.classList.contains('splash-fading') && !splash.classList.contains('splash-exit')) {
-                    splashLogoStage.style.transform = `perspective(700px) rotateY(${(currentX * 8).toFixed(2)}deg) rotateX(${(-currentY * 8).toFixed(2)}deg)`;
-                }
-
-                pills.forEach((pill, idx) => {
-                    const depth = parseFloat(pill.getAttribute('data-depth')) || 20;
-                    const px = (currentX * depth).toFixed(1);
-                    const py = (currentY * depth).toFixed(1);
-                    const rot = (currentX * 5).toFixed(1);
-                    pill.style.transform = `translate3d(${px}px, ${py}px, 0) rotate(${rot}deg)`;
-                });
-
-                requestAnimationFrame(renderLerpTilt);
-            }
-            requestAnimationFrame(renderLerpTilt);
-
-            // Click on floating pills for micro-sfx
-            pills.forEach(pill => {
-                pill.addEventListener('click', () => {
-                    if (typeof window.playSfx === 'function') {
-                        window.playSfx(1450, 'sine', 0.04);
+                    if (splashCounter && count !== lastCount) {
+                        lastCount = count;
+                        splashCounter.textContent = count < 10 ? '0' + count : count;
                     }
-                });
-            });
 
-            // ── CONTINUOUS NUMERIC & BAR PROGRESSION ──
-            function updateSplash(now) {
-                const elapsed = now - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-                // Ultra-smooth quintic ease-out curve
-                const ease = 1 - Math.pow(1 - progress, 3.2);
-                const count = Math.min(Math.round(ease * 100), 100);
+                    if (tiltActive && splashLogoStage) {
+                        currentX += (targetX - currentX) * 0.08;
+                        currentY += (targetY - currentY) * 0.08;
+                        splashLogoStage.style.transform = `perspective(700px) rotateY(${(currentX * 7).toFixed(2)}deg) rotateX(${(-currentY * 7).toFixed(2)}deg)`;
+                    }
 
-                if (splashCounter) splashCounter.textContent = count < 10 ? '0' + count : count;
-                if (splashBar)     splashBar.style.width = (ease * 100).toFixed(1) + '%';
-
-                // Soft audio ticks on milestones
-                if (count >= 25 && lastMilestone < 25) {
-                    lastMilestone = 25;
-                    if (typeof window.playSfx === 'function') window.playSfx(880, 'sine', 0.02);
-                } else if (count >= 50 && lastMilestone < 50) {
-                    lastMilestone = 50;
-                    if (typeof window.playSfx === 'function') window.playSfx(1050, 'sine', 0.02);
-                } else if (count >= 75 && lastMilestone < 75) {
-                    lastMilestone = 75;
-                    if (typeof window.playSfx === 'function') window.playSfx(1250, 'sine', 0.02);
-                }
-
-                // Status telemetry updates
-                if (count < 28) {
-                    if (splashStatus) splashStatus.textContent = 'INITIALIZING STUDIO ASSETS...';
-                    if (splashStep)   splashStep.textContent   = '[ 01 / 04 ]';
-                } else if (count < 62) {
-                    if (splashStatus) splashStatus.textContent = 'LOADING CREATIVE MOTION & SHADERS...';
-                    if (splashStep)   splashStep.textContent   = '[ 02 / 04 ]';
-                } else if (count < 92) {
-                    if (splashStatus) splashStatus.textContent = 'CALIBRATING KINETIC PHYSICS...';
-                    if (splashStep)   splashStep.textContent   = '[ 03 / 04 ]';
-                } else {
-                    if (splashStatus) splashStatus.textContent = 'WELCOME // READY TO LAUNCH ✦';
-                    if (splashStep)   splashStep.textContent   = '[ 04 / 04 ]';
-                }
-
-                if (progress < 1) {
-                    requestAnimationFrame(updateSplash);
-                } else {
-                    // Reached 100%: Celebratory smooth spring pulse
-                    if (splashGauge) splashGauge.classList.add('bounce-pulse');
-                    if (typeof window.playSfx === 'function') window.playSfx(1500, 'sine', 0.06);
-
-                    // Phase 1: Crisp elastic micro-anticipation pop on Kap. wordmark (opacity stays 100%!)
-                    setTimeout(() => {
-                        splash.classList.add('splash-fading');
-                        window.__kapSplashActive = false;
-                        window.dispatchEvent(new CustomEvent('kap:splash-exiting'));
-
-                        // Phase 2: 100%-Opaque Circular Iris Portal Shrink + Synchronized Iris Ring & Hero Unveil!
+                    if (progress < 1) {
+                        requestAnimationFrame(tickSplash);
+                    } else {
+                        // Tight rhythmic exit right after pop-out & light-wave settle (no awkward dead pause!)
                         setTimeout(() => {
-                            splash.classList.add('splash-exit');
-                            if (splashIris) splashIris.classList.add('is-closing');
-                            document.body.classList.remove('splash-holding');
-                            animationRunning = false;
+                            if (splashLogoStage) splashLogoStage.style.transform = '';
+                            splash.classList.add('splash-fading');
+                            window.__kapSplashActive = false;
+                            window.dispatchEvent(new CustomEvent('kap:splash-exiting'));
 
                             setTimeout(() => {
-                                splash.style.display = 'none';
-                                if (splashIris) splashIris.style.display = 'none';
-                                window.dispatchEvent(new CustomEvent('kap:splash-done'));
-                                if (lenis) {
-                                    lenis.start();
-                                    lenis.resize();
-                                    if (!window.location.hash) {
-                                        lenis.scrollTo(0, { immediate: true });
-                                        window.scrollTo(0, 0);
+                                splash.classList.add('splash-exit');
+                                if (splashIris) splashIris.classList.add('is-closing');
+                                document.body.classList.remove('splash-holding');
+
+                                setTimeout(() => {
+                                    splash.style.display = 'none';
+                                    if (splashIris) splashIris.style.display = 'none';
+                                    window.dispatchEvent(new CustomEvent('kap:splash-done'));
+                                    if (lenis) {
+                                        lenis.start();
+                                        lenis.resize();
+                                        if (!window.location.hash) {
+                                            lenis.scrollTo(0, { immediate: true });
+                                            window.scrollTo(0, 0);
+                                        }
                                     }
-                                }
-                            }, 1020);
-                        }, 260);
-                    }, 520);
+                                }, 980);
+                            }, 160);
+                        }, 60);
+                    }
                 }
-            }
-            requestAnimationFrame(updateSplash);
+                requestAnimationFrame(tickSplash);
             }
         }
 
