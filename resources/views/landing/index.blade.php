@@ -2980,12 +2980,14 @@
             top: 0;
             left: 0;
             right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #9B7FE8, #EE9BC3);
-            opacity: 0;
-            transition: opacity 0.3s ease;
+            height: 3px;
+            background: #2E67C8;
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .process-card:hover::before { opacity: 1; }
+        .process-card:hover::before { transform: scaleX(1); }
+        body.site-dark .process-card::before { background: #FFE566; }
 
         .process-step-badge {
             font-family: 'DM Sans', monospace;
