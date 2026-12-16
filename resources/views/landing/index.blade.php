@@ -5945,110 +5945,63 @@
                 border-radius: 4px !important;
                 display: inline-block;
             }
-            .workflow-container {
-                display: grid !important;
-                grid-template-columns: minmax(280px, 0.85fr) 1.35fr !important;
-                gap: 64px !important;
-                align-items: start !important;
-                max-width: 1180px !important;
-                margin: 0 auto !important;
-            }
-            .workflow-head {
-                position: sticky !important;
-                top: 108px !important;
-                text-align: left !important;
-                margin-bottom: 0 !important;
-            }
             .workflow-sub {
                 font-size: 15px !important;
-                line-height: 1.7 !important;
                 color: #545C73 !important;
-                max-width: 380px !important;
-                margin: 16px 0 0 !important;
+                max-width: 560px !important;
+                margin: 0 !important;
             }
             .workflow-grid {
-                display: flex !important;
-                flex-direction: column !important;
-                gap: 0 !important;
-                margin-bottom: 0 !important;
-                border-top: 1.5px solid #1C1829 !important;
+                display: grid !important;
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 32px !important;
             }
             .process-card {
                 background: transparent !important;
                 border: none !important;
-                border-bottom: 1px solid rgba(28, 24, 41, 0.14) !important;
+                border-top: 1.5px solid #1C1829 !important;
                 border-radius: 0 !important;
                 box-shadow: none !important;
-                padding: 30px 4px !important;
+                padding: 24px 0 0 !important;
                 min-height: auto !important;
-                display: grid !important;
-                grid-template-columns: 68px 1fr auto !important;
-                align-items: start !important;
-                gap: 24px !important;
-                transition: padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease !important;
             }
-            .process-card::before { display: none !important; }
             .process-card:hover {
                 transform: none !important;
                 box-shadow: none !important;
-                padding-left: 12px !important;
-                border-bottom-color: rgba(46, 103, 200, 0.35) !important;
             }
-            .process-index {
-                font-family: 'Instrument Serif', serif !important;
-                font-style: italic !important;
-                font-size: 40px !important;
-                font-weight: 400 !important;
-                line-height: 0.92 !important;
-                color: rgba(28, 24, 41, 0.34) !important;
-                transition: color 0.25s ease !important;
-                user-select: none;
-            }
-            .process-card:hover .process-index {
+            .process-step-badge {
+                display: inline-block !important;
+                background: transparent !important;
+                border: none !important;
+                padding: 0 !important;
+                margin-bottom: 14px !important;
+                font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace !important;
+                font-size: 11px !important;
+                font-weight: 700 !important;
+                letter-spacing: 1.2px !important;
                 color: #2E67C8 !important;
-            }
-            .process-body {
-                display: flex;
-                flex-direction: column;
-                gap: 8px;
             }
             .process-card-title {
                 font-family: 'Syne', sans-serif !important;
-                font-size: 21px !important;
+                font-size: 20px !important;
                 font-weight: 700 !important;
                 letter-spacing: -0.5px !important;
                 color: #1C1829 !important;
-                margin: 0 !important;
-                line-height: 1.25 !important;
+                margin-bottom: 10px !important;
             }
             .process-card-desc {
-                font-family: 'DM Sans', sans-serif !important;
                 font-size: 14.5px !important;
-                line-height: 1.68 !important;
+                line-height: 1.65 !important;
                 color: #4A5268 !important;
-                margin: 0 !important;
-                max-width: 480px !important;
+                margin-bottom: 18px !important;
             }
-            .process-arrow {
-                font-size: 18px;
-                color: #2E67C8;
-                opacity: 0;
-                transform: translateX(-6px);
-                transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-                padding-top: 4px;
+            .process-deliverables {
+                border-top: 1px solid rgba(28, 24, 41, 0.10) !important;
+                padding-top: 12px !important;
+                font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace !important;
+                font-size: 11px !important;
+                color: #64708C !important;
             }
-            .process-card:hover .process-arrow {
-                opacity: 1;
-                transform: translateX(0);
-            }
-            body.site-dark .workflow-grid { border-top-color: rgba(244, 247, 252, 0.28) !important; }
-            body.site-dark .process-card { border-bottom-color: rgba(244, 247, 252, 0.12) !important; }
-            body.site-dark .process-card:hover { border-bottom-color: rgba(255, 229, 102, 0.45) !important; }
-            body.site-dark .process-index { color: rgba(244, 247, 252, 0.30) !important; }
-            body.site-dark .process-card:hover .process-index { color: #FFE566 !important; }
-            body.site-dark .process-card-title { color: #F4F7FC !important; }
-            body.site-dark .process-card-desc { color: #A6B0C8 !important; }
-            body.site-dark .process-arrow { color: #FFE566 !important; }
             @media (max-width: 900px), (orientation: portrait) and (max-width: 1120px) {
                 .fan-section { padding: 72px 0 64px !important; }
                 .fan-head {
@@ -6066,12 +6019,8 @@
                 .about-body { max-width: 100% !important; }
                 .skill-col { grid-template-columns: 1fr !important; gap: 10px !important; }
                 .workflow-section { padding: 72px 24px !important; }
-                .workflow-container { grid-template-columns: 1fr !important; gap: 36px !important; }
-                .workflow-head { position: static !important; margin-bottom: 0 !important; }
-                .workflow-sub { max-width: 100% !important; }
-                .process-card { grid-template-columns: 48px 1fr !important; gap: 16px !important; padding: 24px 0 !important; }
-                .process-index { font-size: 32px !important; }
-                .process-arrow { display: none !important; }
+                .workflow-head { margin-bottom: 36px !important; }
+                .workflow-grid { grid-template-columns: 1fr !important; gap: 24px !important; }
             }
             @media (max-width: 600px) {
                 .strip-card { height: 240px !important; }
@@ -6476,7 +6425,7 @@
     ══════════════════════════════════════════ --}}
     
     {{-- ══════════════════════════════════════════
-         PROCESS SECTION (Asymmetric Boutique Editorial Studio Process)
+         PROCESS SECTION (Clean Swiss 3-Step Studio Process)
     ══════════════════════════════════════════ --}}
     <section class="workflow-section" id="workflowSection" aria-label="How I Work">
         <div class="workflow-container">
@@ -6485,42 +6434,42 @@
                     How a project goes from rough idea to <em>shipped.</em>
                 </h2>
                 <p class="workflow-sub reveal-item" style="--delay: 2;">
-                    Every project starts with a real conversation, a messy moodboard, and honest iterations until every frame feels right.
+                    Three straightforward steps — no unnecessary layers, just close collaboration from brief to launch.
                 </p>
             </div>
 
             <div class="workflow-grid">
                 <div class="process-card reveal-item" style="--delay: 1;">
-                    <span class="process-index">01</span>
-                    <div class="process-body">
-                        <h3 class="process-card-title">Listen &amp; find the angle</h3>
-                        <p class="process-card-desc">
-                            We talk through what you're building, who it's meant to move, and pull visual references together until we share the exact same picture.
-                        </p>
+                    <span class="process-step-badge">01 — SCOPE &amp; DIRECTION</span>
+                    <h3 class="process-card-title">Define the brief</h3>
+                    <p class="process-card-desc">
+                        We align on what you're trying to say, who it's for, and the visual direction before opening any heavy tools.
+                    </p>
+                    <div class="process-deliverables">
+                        Brief · Moodboard · Wireframes
                     </div>
-                    <span class="process-arrow" aria-hidden="true">→</span>
                 </div>
 
                 <div class="process-card reveal-item" style="--delay: 2;">
-                    <span class="process-index">02</span>
-                    <div class="process-body">
-                        <h3 class="process-card-title">Shape the visuals &amp; motion</h3>
-                        <p class="process-card-desc">
-                            Typography, color, layout, and micro-motion are crafted together early — so every screen feels intentional rather than decorated at the end.
-                        </p>
+                    <span class="process-step-badge">02 — VISUAL &amp; MOTION</span>
+                    <h3 class="process-card-title">Design the system</h3>
+                    <p class="process-card-desc">
+                        Typography, color, components, and motion crafted together in Figma so every screen feels intentional.
+                    </p>
+                    <div class="process-deliverables">
+                        Visual Identity · UI Components · Prototypes
                     </div>
-                    <span class="process-arrow" aria-hidden="true">→</span>
                 </div>
 
                 <div class="process-card reveal-item" style="--delay: 3;">
-                    <span class="process-index">03</span>
-                    <div class="process-body">
-                        <h3 class="process-card-title">Polish &amp; bring it live</h3>
-                        <p class="process-card-desc">
-                            Built cleanly for real devices, checked across desktop and portrait mobile, and handed over ready for people to actually use.
-                        </p>
+                    <span class="process-step-badge">03 — BUILD &amp; HANDOFF</span>
+                    <h3 class="process-card-title">Build &amp; ship</h3>
+                    <p class="process-card-desc">
+                        Clean, responsive front-end code with smooth interactions, tested across devices and ready to publish.
+                    </p>
+                    <div class="process-deliverables">
+                        Production Code · Responsive QA · Launch
                     </div>
-                    <span class="process-arrow" aria-hidden="true">→</span>
                 </div>
             </div>
         </div>
