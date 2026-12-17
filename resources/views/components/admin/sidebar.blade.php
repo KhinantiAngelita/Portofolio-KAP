@@ -454,18 +454,80 @@ body.site-dark .filter-bar,
 body.site-dark .portfolio-card,
 body.site-dark .save-bar,
 body.site-dark .settings-card,
+body.site-dark .settings-tabs,
 body.site-dark .cat-card,
 body.site-dark .msg-card,
 body.site-dark .plan-card,
 body.site-dark .cert-card,
 body.site-dark .table-wrap,
+body.site-dark .list-table-wrap,
 body.site-dark .settings-nav,
 body.site-dark .pin-card,
 body.site-dark .hero-pin-card,
-body.site-dark .avatar-dropdown {
+body.site-dark .empty-state,
+body.site-dark .activity-card,
+body.site-dark .task-card,
+body.site-dark .detail-card,
+body.site-dark .progress-box,
+body.site-dark .modal-card,
+body.site-dark .modal-box,
+body.site-dark .avatar-dropdown,
+body.site-dark #heroPinModal > div {
     background: #15192B !important;
     border-color: rgba(255, 255, 255, 0.09) !important;
     box-shadow: none !important;
+}
+body.site-dark .empty-state h3,
+body.site-dark .empty-title,
+body.site-dark .activity-card h3,
+body.site-dark .activity-title,
+body.site-dark .task-title,
+body.site-dark .overdue-title,
+body.site-dark .kanban-col-title,
+body.site-dark .modal-title,
+body.site-dark #heroPinModalTitle { color: #F4F4F5 !important; }
+body.site-dark .empty-state p,
+body.site-dark .empty-sub,
+body.site-dark .task-meta,
+body.site-dark .day-label,
+body.site-dark .bar-label { color: #94A3B8 !important; }
+body.site-dark .overdue-item {
+    background: rgba(239, 68, 68, 0.12) !important;
+    border-color: rgba(239, 68, 68, 0.28) !important;
+    color: #F4F4F5 !important;
+}
+body.site-dark .toggle-row,
+body.site-dark .avatar-upload,
+body.site-dark .view-toggle,
+body.site-dark .hero-pin-option {
+    background: #0E111E !important;
+    border-color: rgba(255, 255, 255, 0.10) !important;
+    color: #F4F4F5 !important;
+}
+body.site-dark .hero-pin-option div { color: #E2E8F0 !important; }
+body.site-dark .chip,
+body.site-dark .page-btn,
+body.site-dark .back-btn,
+body.site-dark .btn-preview,
+body.site-dark .avatar-upload-btn,
+body.site-dark .msg-check {
+    background: #15192B !important;
+    border-color: rgba(255, 255, 255, 0.13) !important;
+    color: #CBD5E1 !important;
+}
+body.site-dark .chip:hover,
+body.site-dark .page-btn:hover,
+body.site-dark .back-btn:hover,
+body.site-dark .btn-preview:hover {
+    background: #1E243B !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    color: #FFFFFF !important;
+}
+body.site-dark .chip.active,
+body.site-dark .page-btn.active {
+    background: #FFE566 !important;
+    border-color: #FFE566 !important;
+    color: #121524 !important;
 }
 body.site-dark .cat-pill, body.site-dark .card-cat, body.site-dark .cat-tag {
     background: #0E111E !important;
@@ -482,17 +544,34 @@ body.site-dark .filter-tab.active, body.site-dark .tab-btn.active, body.site-dar
 body.site-dark .stat-icon-wrap,
 body.site-dark .quick-btn,
 body.site-dark .topbar-search-input,
-body.site-dark .filter-search input,
-body.site-dark .form-input,
-body.site-dark .form-textarea,
-body.site-dark .form-select,
-body.site-dark .search-input,
-body.site-dark .filter-select {
+body.site-dark .admin-content input[type="text"],
+body.site-dark .admin-content input[type="search"],
+body.site-dark .admin-content input[type="email"],
+body.site-dark .admin-content input[type="url"],
+body.site-dark .admin-content input[type="number"],
+body.site-dark .admin-content input[type="password"],
+body.site-dark .admin-content input[type="date"],
+body.site-dark .admin-content textarea,
+body.site-dark .admin-content select,
+body.site-dark .modal-card input,
+body.site-dark .modal-card textarea,
+body.site-dark .modal-card select,
+body.site-dark #heroPinSearch {
     background: #0E111E !important;
     border-color: rgba(255, 255, 255, 0.12) !important;
     color: #F4F4F5 !important;
 }
-body.site-dark .filter-search input::placeholder,
+body.site-dark .admin-content input:focus,
+body.site-dark .admin-content textarea:focus,
+body.site-dark .admin-content select:focus,
+body.site-dark .modal-card input:focus,
+body.site-dark .modal-card textarea:focus,
+body.site-dark .modal-card select:focus {
+    background: #0B0E1A !important;
+    border-color: #4A89EB !important;
+}
+body.site-dark .admin-content input::placeholder,
+body.site-dark .admin-content textarea::placeholder,
 body.site-dark .topbar-search-input::placeholder { color: #64748B !important; }
 body.site-dark .filter-search-icon,
 body.site-dark .topbar-search-icon { color: #94A3B8 !important; opacity: 0.75 !important; }
