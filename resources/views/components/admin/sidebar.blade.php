@@ -484,13 +484,32 @@ body.site-dark .activity-title,
 body.site-dark .task-title,
 body.site-dark .overdue-title,
 body.site-dark .kanban-col-title,
+body.site-dark .cat-card-name,
+body.site-dark .cat-card-count,
+body.site-dark .cat-card-count strong,
 body.site-dark .modal-title,
 body.site-dark #heroPinModalTitle { color: #F4F4F5 !important; }
 body.site-dark .empty-state p,
 body.site-dark .empty-sub,
 body.site-dark .task-meta,
+body.site-dark .cat-card-meta,
+body.site-dark .cat-drag-handle,
 body.site-dark .day-label,
 body.site-dark .bar-label { color: #94A3B8 !important; }
+body.site-dark .cat-card-slug,
+body.site-dark .emoji-btn {
+    background: #0E111E !important;
+    border: 1px solid rgba(255, 255, 255, 0.11) !important;
+    color: #CBD5E1 !important;
+}
+body.site-dark .cat-action-btn {
+    border-color: rgba(255, 255, 255, 0.13) !important;
+    color: #CBD5E1 !important;
+}
+body.site-dark .cat-action-btn:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #FFFFFF !important;
+}
 body.site-dark .overdue-item {
     background: rgba(239, 68, 68, 0.12) !important;
     border-color: rgba(239, 68, 68, 0.28) !important;
