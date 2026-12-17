@@ -380,16 +380,42 @@ body {
     transform: none !important;
 }
 
+/* ── UNIFIED BUTTON & FILTER GEOMETRY (LIGHT + DARK) ── */
+.admin-content .btn-outline,
+.admin-content .btn-secondary,
+.admin-content .btn-flat,
+.admin-content .filter-search input,
+.admin-content .filter-select,
+.admin-content .filter-tab {
+    border-radius: 8px !important;
+}
+.admin-content .btn-outline,
+.admin-content .btn-secondary {
+    padding: 9px 16px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    border: 1px solid #D4D8E1 !important;
+    background: #FFFFFF !important;
+    color: #18181B !important;
+}
+.admin-content .btn-outline:hover,
+.admin-content .btn-secondary:hover {
+    border-color: #18181B !important;
+    background: #FAFAFB !important;
+}
+
 /* ── ADMIN DARK MODE (Synced with Landing Page localStorage.kap_theme) ── */
 html.site-dark body, body.site-dark {
     background: #0E111E !important;
     background-image: none !important;
     color: #F4F4F5 !important;
 }
+body.site-dark .admin-topbar,
 body.site-dark .topbar {
-    background: #121626 !important;
+    background: rgba(16, 20, 36, 0.92) !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
 }
+body.site-dark .breadcrumb-current,
 body.site-dark .topbar-title,
 body.site-dark .page-title,
 body.site-dark .section-title,
@@ -404,6 +430,9 @@ body.site-dark .dd-name,
 body.site-dark .toggle-label,
 body.site-dark .card-title,
 body.site-dark .msg-sender { color: #F4F4F5 !important; }
+body.site-dark .t-ham-line { background: #F4F4F5 !important; }
+body.site-dark .breadcrumb-home,
+body.site-dark .breadcrumb-sep,
 body.site-dark .page-subtitle,
 body.site-dark .stat-label,
 body.site-dark .work-desc,
@@ -412,7 +441,11 @@ body.site-dark .form-hint,
 body.site-dark .toggle-sub,
 body.site-dark .t-desc,
 body.site-dark .topbar-breadcrumb,
-body.site-dark .status-badge { color: #A1A1AA !important; }
+body.site-dark .status-badge,
+body.site-dark .card-year { color: #94A3B8 !important; }
+body.site-dark .breadcrumb-home:hover { color: #FFFFFF !important; }
+body.site-dark .topbar-divider,
+body.site-dark .filter-divider { background: rgba(255, 255, 255, 0.10) !important; }
 body.site-dark .card,
 body.site-dark .stat-card,
 body.site-dark .section-card,
@@ -428,16 +461,19 @@ body.site-dark .cert-card,
 body.site-dark .table-wrap,
 body.site-dark .settings-nav,
 body.site-dark .pin-card,
+body.site-dark .hero-pin-card,
 body.site-dark .avatar-dropdown {
     background: #15192B !important;
     border-color: rgba(255, 255, 255, 0.09) !important;
     box-shadow: none !important;
 }
-body.site-dark .cat-pill, body.site-dark .card-cat {
+body.site-dark .cat-pill, body.site-dark .card-cat, body.site-dark .cat-tag {
     background: #0E111E !important;
     color: #CBD5E1 !important;
-    border-color: rgba(255, 255, 255, 0.10) !important;
+    border-color: rgba(255, 255, 255, 0.11) !important;
 }
+body.site-dark .filter-tab { color: #94A3B8 !important; }
+body.site-dark .filter-tab:hover { background: rgba(255, 255, 255, 0.06) !important; color: #F4F4F5 !important; }
 body.site-dark .filter-tab.active, body.site-dark .tab-btn.active, body.site-dark .settings-tab.active {
     background: #FFE566 !important;
     color: #121524 !important;
@@ -446,19 +482,56 @@ body.site-dark .filter-tab.active, body.site-dark .tab-btn.active, body.site-dar
 body.site-dark .stat-icon-wrap,
 body.site-dark .quick-btn,
 body.site-dark .topbar-search-input,
+body.site-dark .filter-search input,
 body.site-dark .form-input,
 body.site-dark .form-textarea,
 body.site-dark .form-select,
 body.site-dark .search-input,
 body.site-dark .filter-select {
     background: #0E111E !important;
-    border-color: rgba(255, 255, 255, 0.11) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
     color: #F4F4F5 !important;
+}
+body.site-dark .filter-search input::placeholder,
+body.site-dark .topbar-search-input::placeholder { color: #64748B !important; }
+body.site-dark .filter-search-icon,
+body.site-dark .topbar-search-icon { color: #94A3B8 !important; opacity: 0.75 !important; }
+body.site-dark .topbar-search-kbd {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #94A3B8 !important;
+}
+body.site-dark .admin-content .btn-outline,
+body.site-dark .admin-content .btn-secondary,
+body.site-dark .admin-content .btn-flat,
+body.site-dark .row-btn,
+body.site-dark .tab-btn {
+    background: #1B2035 !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #E2E8F0 !important;
+}
+body.site-dark .admin-content .btn-outline:hover,
+body.site-dark .admin-content .btn-secondary:hover,
+body.site-dark .admin-content .btn-flat:hover,
+body.site-dark .row-btn:hover {
+    background: #232942 !important;
+    border-color: rgba(255, 255, 255, 0.28) !important;
+    color: #FFFFFF !important;
+}
+body.site-dark .view-btn {
+    background: #0E111E !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #94A3B8 !important;
+}
+body.site-dark .view-btn.active {
+    background: rgba(74, 137, 235, 0.22) !important;
+    border-color: rgba(116, 185, 255, 0.45) !important;
+    color: #FFFFFF !important;
 }
 body.site-dark .admin-content table th {
     background: #111525 !important;
     border-bottom-color: rgba(255, 255, 255, 0.09) !important;
-    color: #A1A1AA !important;
+    color: #94A3B8 !important;
 }
 body.site-dark .admin-content table td {
     border-bottom-color: rgba(255, 255, 255, 0.06) !important;
@@ -469,10 +542,11 @@ body.site-dark .form-label { color: #CBD5E1 !important; }
 body.site-dark .topbar-icon-btn,
 body.site-dark .row-action-btn,
 body.site-dark .topbar-menu-btn {
-    border-color: rgba(255, 255, 255, 0.11) !important;
-    color: #CBD5E1 !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #E2E8F0 !important;
 }
-body.site-dark .topbar-icon-btn:hover { background: rgba(255, 255, 255, 0.07) !important; color: #FFE566 !important; }
+body.site-dark .topbar-icon-btn:hover { background: rgba(255, 255, 255, 0.10) !important; color: #FFE566 !important; }
 body.site-dark .btn-primary,
 body.site-dark .btn-save,
 body.site-dark .btn-add,
