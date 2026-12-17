@@ -4635,7 +4635,7 @@
                 if (k === 'lamp') setNightMode(!isNightMode);
                 else if (k === 'mug') mugSteamBoost = 1.0;
                 else if (k === 'speaker') bassPulse = 1.0;
-                else if (k === 'mascot') { mascotBounce = 1.0; lcdStateIdx++; drawConsoleLcd(); }
+                else if (k === 'mascot') { mascotBounce = 1.0; lcdStateIdx++; drawConsoleLcd(); if (typeof window.openKapRetroGame === 'function') window.openKapRetroGame(); }
                 else if (k === 'window') { blindsOpen = !blindsOpen; }
                 else if (k === 'vinyl') {
                     vinylPlaying = !vinylPlaying;
@@ -5031,3 +5031,4 @@
     }
 })();
 </script>
+@include('components.landing.kap-retro-game')
