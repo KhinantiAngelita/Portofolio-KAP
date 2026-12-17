@@ -123,20 +123,19 @@
         box-shadow: 0 12px 26px rgba(46, 103, 200, 0.24) !important;
     }
 
-    /* Left-Aligned Swiss Editorial Archive Header */
+    /* Centered Editorial Archive Header */
     .port-hero {
         max-width: 1240px !important;
         margin: 0 auto !important;
         padding: 120px 48px 28px !important;
-        text-align: left !important;
+        text-align: center !important;
     }
-    .port-hero-eyebrow::before { display: none !important; }
-    .port-hero-sub { margin: 0 !important; max-width: 500px !important; color: #545C73 !important; }
+    .port-hero-sub { margin: 0 auto !important; max-width: 520px !important; color: #545C73 !important; }
     .filter-wrap {
         max-width: 1240px !important;
         margin: 0 auto !important;
-        justify-content: flex-start !important;
-        padding: 16px 48px 36px !important;
+        justify-content: center !important;
+        padding: 16px 48px 28px !important;
     }
 
     /* Contact Form Inputs & Budget Selector Pills */
