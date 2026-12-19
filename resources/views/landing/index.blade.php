@@ -146,6 +146,18 @@
             will-change: transform;
         }
 
+        /* Hold all splash choreography paused until 3D Hero finishes its 1 pre-warm frame (prevents main-thread shader-compile stutter!) */
+        .splash-screen:not(.splash-ready) .kap-exact-stage,
+        .splash-screen:not(.splash-ready) .kap-ink-group,
+        .splash-screen:not(.splash-ready) .kap-char-layer,
+        .splash-screen:not(.splash-ready) .kap-char-dot,
+        .splash-screen:not(.splash-ready) .kap-grad-overlay,
+        .splash-screen:not(.splash-ready) .kap-light-wave-1,
+        .splash-screen:not(.splash-ready) .kap-light-wave-2,
+        .splash-screen:not(.splash-ready) .kap-bg-wash {
+            animation-play-state: paused !important;
+        }
+
         /* ── 1. SUBTLE TACTILE PAPER GRAIN + 3. POP-OUT BACKGROUND TONE MATCH-CUT (PURE GPU OPACITY) ── */
         .kap-paper-grain {
             position: absolute;
@@ -6656,11 +6668,33 @@
 
                 const duration = 2980;
                 const splashLogoStage = document.getElementById('splashLogoStage');
-                const startTime = performance.now();
+                let startTime = performance.now();
+                let splashStarted = false;
                 let splashExited = false;
                 let targetX = 0, targetY = 0;
                 let currentX = 0, currentY = 0;
                 let tiltActive = false;
+
+                function beginSplashPlayback() {
+                    if (splashStarted || splashExited) return;
+                    splashStarted = true;
+                    // Double-RAF guarantees the browser has flushed the WebGL pre-warm frame so animation starts on a 100% idle 120fps frame!
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            if (splashExited) return;
+                            startTime = performance.now();
+                            splash.classList.add('splash-ready');
+                            requestAnimationFrame(tickSplash);
+                        });
+                    });
+                }
+
+                if (window.__kapHeroReady) {
+                    beginSplashPlayback();
+                } else {
+                    window.addEventListener('kap:hero-ready', beginSplashPlayback, { once: true });
+                    setTimeout(beginSplashPlayback, 950);
+                }
 
                 function triggerSplashExit(immediate = false) {
                     if (splashExited) return;
@@ -6738,7 +6772,6 @@
                         triggerSplashExit(false);
                     }
                 }
-                requestAnimationFrame(tickSplash);
             }
         }
 

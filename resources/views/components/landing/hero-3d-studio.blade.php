@@ -5007,8 +5007,10 @@
         });
     });
 
-    // Render 1 pre-warm frame so Hero 3D is 100% painted behind the splash, then pause RAF until splash lifts (gives Splash Screen 100% GPU!)
+    // Render 1 pre-warm frame so Hero 3D is 100% painted behind the splash, then signal Splash Screen to start its 120fps choreography!
     renderer.render(scene, camera);
+    window.__kapHeroReady = true;
+    window.dispatchEvent(new CustomEvent('kap:hero-ready'));
     function resumeHeroLoop() {
         if (isVisible && !rafId && !window.__kapSplashActive) {
             lastTs = performance.now();
