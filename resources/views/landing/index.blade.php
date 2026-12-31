@@ -5452,13 +5452,12 @@
     {{-- ── NAVBAR COMPONENT ── --}}
     @include('components.landing.navbar')
 
-    {{-- ── MONUMENTAL "PORTOFOLIO" COVER OPENER (SEAMLESS SCROLL INTO 3D HERO STUDIO) ── --}}
-    @include('components.landing.portfolio-cover-opener')
-
     {{-- ══════════════════════════════════════════
-         HERO
+         HERO RUNWAY (STICKY 3D STUDIO + FLOATING SEMI-TRANSPARENT "PORTOFOLIO" VEIL)
     ══════════════════════════════════════════ --}}
+    <div class="kap-hero-runway" id="kapHeroRunway">
     <section class="hero" id="heroCollageStage" aria-label="Hero section">
+        @include('components.landing.portfolio-cover-opener')
         {{-- Subtle Editorial Paper Grain & Light Grid --}}
         <div class="hero-paper-grain" aria-hidden="true"></div>
         <div class="hero-cutting-mat-grid" aria-hidden="true"></div>
@@ -6278,6 +6277,7 @@
         })();
         </script>
     </section>
+    </div>
 
     {{-- Interactive 3D Open Folder + Popping Category Documents ("Choose your craft") --}}
     @include('components.landing.craft-folder-3d')
