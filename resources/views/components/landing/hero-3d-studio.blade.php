@@ -1044,7 +1044,8 @@
     // Upper Floating Oak Wall Shelf (Architectural Joinery, Natural Grain, Sculpted Corbel Brackets & Real Depth!)
     {
         const shelfGroup = new THREE.Group();
-        shelfGroup.position.set(-0.15, 3.86, -1.42);
+        // Positioned cleanly above the desk viewport top (y=3.88) & pinned posters (top y=3.65) so nothing is ever clipped or overlapping!
+        shelfGroup.position.set(-0.15, 4.26, -1.42);
         room.add(shelfGroup);
 
         // 1. Main thick beveled White-Oak plank with natural wood grain & satin finish
@@ -1093,44 +1094,45 @@
         // 5. Sculpted Scandinavian Walnut-Oak & Brushed-Brass Corbel Brackets (L-frame + diagonal gusset + bolts)
         const gussetShape = new THREE.Shape();
         gussetShape.moveTo(0, 0);
-        gussetShape.lineTo(0.28, 0);
-        gussetShape.lineTo(0, -0.25);
+        gussetShape.lineTo(0.24, 0);
+        gussetShape.lineTo(0, -0.19);
         gussetShape.closePath();
         const gussetGeo = new THREE.ExtrudeGeometry(gussetShape, {
             depth: 0.056, bevelEnabled: true, bevelThickness: 0.007, bevelSize: 0.007, bevelSegments: 3
         });
         gussetGeo.center();
 
-        [-1.70, 1.70].forEach(bx => {
+        // Spaced cleanly between the left & right pinned prints (world x = -1.45 & +1.15) with full vertical clearance
+        [-1.30, 1.30].forEach(bx => {
             const brGroup = new THREE.Group();
             brGroup.position.set(bx, -0.072, -0.10);
             shelfGroup.add(brGroup);
 
             // Vertical pegboard mounting flange
-            const vFlange = roundedBox(0.082, 0.34, 0.042, 0.010, matShelfWalnut, 0.005);
-            vFlange.position.set(0, -0.155, -0.155);
+            const vFlange = roundedBox(0.082, 0.25, 0.042, 0.010, matShelfWalnut, 0.005);
+            vFlange.position.set(0, -0.115, -0.155);
             vFlange.castShadow = true; vFlange.receiveShadow = true;
             brGroup.add(vFlange);
 
             // Horizontal shelf cradle arm
-            const hArm = roundedBox(0.082, 0.042, 0.40, 0.010, matShelfWalnut, 0.005);
-            hArm.position.set(0, -0.015, 0.035);
+            const hArm = roundedBox(0.082, 0.040, 0.40, 0.010, matShelfWalnut, 0.005);
+            hArm.position.set(0, -0.014, 0.035);
             hArm.castShadow = true; hArm.receiveShadow = true;
             brGroup.add(hArm);
 
             // Triangular architectural gusset brace (oriented along Z-Y plane)
             const gusset = new THREE.Mesh(gussetGeo, matShelfOakDark);
             gusset.rotation.y = -Math.PI / 2;
-            gusset.position.set(0, -0.145, -0.02);
+            gusset.position.set(0, -0.118, -0.035);
             gusset.castShadow = true; gusset.receiveShadow = true;
             brGroup.add(gusset);
 
             // Brushed brass decorative mounting pin & accent collar
             const brassCollar = new THREE.Mesh(new THREE.BoxGeometry(0.090, 0.018, 0.068), matBrass);
-            brassCollar.position.set(0, -0.015, 0.195);
+            brassCollar.position.set(0, -0.014, 0.195);
             brGroup.add(brassCollar);
 
-            [-0.27, -0.10].forEach(by => {
+            [-0.20, -0.075].forEach(by => {
                 const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.016, 16), matBrass);
                 bolt.rotation.x = Math.PI / 2;
                 bolt.position.set(0, by, -0.130);
