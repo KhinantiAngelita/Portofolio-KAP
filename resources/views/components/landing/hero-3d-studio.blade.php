@@ -932,8 +932,108 @@
     room.add(pegCrownRail);
 
     // 3D Architectural Trim Molding & Baseboard Skirting along Pegboard Edges (gives real recessed wall depth!)
+    function makeNaturalOakTextures() {
+        const w = 1024, h = 512;
+        const colC = document.createElement('canvas'); colC.width = w; colC.height = h;
+        const cc = colC.getContext('2d');
+        const bmpC = document.createElement('canvas'); bmpC.width = w; bmpC.height = h;
+        const bc = bmpC.getContext('2d');
+
+        // Warm honey-oak base gradient with subtle plank tone variation
+        const baseG = cc.createLinearGradient(0, 0, 0, h);
+        baseG.addColorStop(0.0, '#D9AF7E');
+        baseG.addColorStop(0.35, '#CE9E68');
+        baseG.addColorStop(0.68, '#D7AB78');
+        baseG.addColorStop(1.0, '#C6945E');
+        cc.fillStyle = baseG; cc.fillRect(0, 0, w, h);
+
+        bc.fillStyle = '#808080'; bc.fillRect(0, 0, w, h);
+
+        // Flowing natural wood grain fibers & subtle cathedral growth rings
+        for (let i = 0; i < 165; i++) {
+            const y0 = (i / 165) * h + (Math.sin(i * 1.7) * 3);
+            const freq = 0.0045 + (i % 7) * 0.0007;
+            const amp = 4 + (i % 5) * 2.4;
+            const phase = i * 0.42;
+            const isDark = i % 3 !== 0;
+
+            cc.strokeStyle = isDark ? 'rgba(116, 72, 34, 0.22)' : 'rgba(246, 224, 192, 0.16)';
+            cc.lineWidth = isDark ? (1.1 + (i % 4) * 0.55) : 1.0;
+            bc.strokeStyle = isDark ? 'rgba(52, 52, 52, 0.34)' : 'rgba(195, 195, 195, 0.22)';
+            bc.lineWidth = cc.lineWidth;
+
+            cc.beginPath(); bc.beginPath();
+            for (let x = 0; x <= w; x += 24) {
+                const wave = Math.sin(x * freq + phase) * amp + Math.cos(x * freq * 0.45 - phase) * (amp * 0.45);
+                const y = y0 + wave;
+                if (x === 0) { cc.moveTo(x, y); bc.moveTo(x, y); }
+                else { cc.lineTo(x, y); bc.lineTo(x, y); }
+            }
+            cc.stroke(); bc.stroke();
+        }
+
+        // Subtle cathedral oak arches (2 organic figure centers)
+        [[290, 210, 175, 42], [740, 315, 195, 48]].forEach(([cx, cy, rx, ry]) => {
+            for (let r = 1; r <= 7; r++) {
+                cc.strokeStyle = 'rgba(104, 62, 28, 0.14)';
+                cc.lineWidth = 1.4;
+                cc.beginPath();
+                cc.ellipse(cx, cy, rx * (r / 7), ry * (r / 7), 0, 0, Math.PI * 2);
+                cc.stroke();
+
+                bc.strokeStyle = 'rgba(65, 65, 65, 0.24)';
+                bc.lineWidth = 1.4;
+                bc.beginPath();
+                bc.ellipse(cx, cy, rx * (r / 7), ry * (r / 7), 0, 0, Math.PI * 2);
+                bc.stroke();
+            }
+        });
+
+        // Fine oak medullary pores & micro-streaks for tactile realism
+        for (let i = 0; i < 1400; i++) {
+            const px = (i * 197) % w;
+            const py = (i * 89 + Math.floor(i / 17) * 13) % h;
+            const len = 5 + (i % 14);
+            cc.fillStyle = i % 4 === 0 ? 'rgba(255, 240, 215, 0.10)' : 'rgba(92, 54, 24, 0.14)';
+            cc.fillRect(px, py, len, 1.1);
+            bc.fillStyle = 'rgba(35, 35, 35, 0.22)';
+            bc.fillRect(px, py, len, 1.1);
+        }
+
+        // Subtle satin edge highlight & underside depth shading
+        const edgeGrad = cc.createLinearGradient(0, 0, 0, h);
+        edgeGrad.addColorStop(0.0, 'rgba(255, 244, 224, 0.16)');
+        edgeGrad.addColorStop(0.08, 'rgba(255, 244, 224, 0.0)');
+        edgeGrad.addColorStop(0.90, 'rgba(68, 38, 16, 0.0)');
+        edgeGrad.addColorStop(1.0, 'rgba(68, 38, 16, 0.18)');
+        cc.fillStyle = edgeGrad; cc.fillRect(0, 0, w, h);
+
+        const map = new THREE.CanvasTexture(colC);
+        map.colorSpace = THREE.SRGBColorSpace;
+        map.wrapS = map.wrapT = THREE.RepeatWrapping;
+        map.anisotropy = 4;
+
+        const bump = new THREE.CanvasTexture(bmpC);
+        bump.wrapS = bump.wrapT = THREE.RepeatWrapping;
+        bump.anisotropy = 4;
+
+        return { map, bump };
+    }
+
+    const oakShelfTex = makeNaturalOakTextures();
     const matTrimWood = physMat(0xEAE2D6, 0.46, 0.02, 0.22, 0.35, 0.006);
-    const matShelfOak = physMat(0xD8B48A, 0.44, 0.02, 0.24, 0.35, 0.008);
+    const matShelfOak = new THREE.MeshPhysicalMaterial({
+        color: 0xFFFFFF, map: oakShelfTex.map, bumpMap: oakShelfTex.bump, bumpScale: 0.022,
+        roughness: 0.42, metalness: 0.02, clearcoat: 0.26, clearcoatRoughness: 0.34,
+    });
+    const matShelfOakDark = new THREE.MeshPhysicalMaterial({
+        color: 0xB88754, map: oakShelfTex.map, bumpMap: oakShelfTex.bump, bumpScale: 0.026,
+        roughness: 0.50, metalness: 0.02, clearcoat: 0.16, clearcoatRoughness: 0.42,
+    });
+    const matShelfWalnut = new THREE.MeshPhysicalMaterial({
+        color: 0x7A5434, map: oakShelfTex.map, bumpMap: oakShelfTex.bump, bumpScale: 0.024,
+        roughness: 0.46, metalness: 0.04, clearcoat: 0.22, clearcoatRoughness: 0.36,
+    });
     const baseboard = new THREE.Mesh(new THREE.BoxGeometry(11.0, 0.16, 0.06), matTrimWood);
     baseboard.position.set(-0.4, 0.30, -1.68); baseboard.receiveShadow = true;
     room.add(baseboard);
@@ -941,31 +1041,187 @@
     pegFrameR.position.set(4.94, 6.1, -1.68); pegFrameR.castShadow = false; pegFrameR.receiveShadow = true;
     room.add(pegFrameR);
 
-    // Upper Floating Oak Wall Shelf (adds genuine high-background depth layer without obstructing posters!)
+    // Upper Floating Oak Wall Shelf (Architectural Joinery, Natural Grain, Sculpted Corbel Brackets & Real Depth!)
     {
-        const topShelf = roundedBox(4.8, 0.09, 0.54, 0.04, matShelfOak, 0.015);
-        topShelf.position.set(-0.15, 3.86, -1.44);
+        const shelfGroup = new THREE.Group();
+        shelfGroup.position.set(-0.15, 3.86, -1.42);
+        room.add(shelfGroup);
+
+        // 1. Main thick beveled White-Oak plank with natural wood grain & satin finish
+        const topShelf = roundedBox(4.86, 0.105, 0.58, 0.028, matShelfOak, 0.012);
         topShelf.castShadow = true; topShelf.receiveShadow = true;
-        room.add(topShelf);
-        // Subtle matte brass wall brackets underneath the floating shelf
-        [-1.85, 1.55].forEach(bx => {
-            const br = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.18, 0.36), matBrass);
-            br.position.set(bx, 3.74, -1.52); br.castShadow = true;
-            room.add(br);
+        shelfGroup.add(topShelf);
+
+        // 2. Crisp architectural front chamfer highlight lip & subtle top gallery groove
+        const frontLip = roundedBox(4.84, 0.024, 0.032, 0.008, matShelfOak, 0.005);
+        frontLip.position.set(0, 0.044, 0.278);
+        frontLip.castShadow = true; frontLip.receiveShadow = true;
+        shelfGroup.add(frontLip);
+
+        const grooveMat = new THREE.MeshStandardMaterial({ color: 0x6A4424, roughness: 0.85, metalness: 0.0 });
+        const galleryGroove = new THREE.Mesh(new THREE.BoxGeometry(4.66, 0.008, 0.018), grooveMat);
+        galleryGroove.position.set(0, 0.052, 0.235);
+        shelfGroup.add(galleryGroove);
+
+        // 3. Recessed darker oak underside apron / French cleat (creates unmistakable 2-tier carpentry depth)
+        const underApron = roundedBox(4.64, 0.034, 0.44, 0.014, matShelfOakDark, 0.006);
+        underApron.position.set(0, -0.064, -0.045);
+        underApron.castShadow = true; underApron.receiveShadow = true;
+        shelfGroup.add(underApron);
+
+        // 4. Back wall mounting cleat + soft contact AO shadow strip directly against the blue pegboard
+        const wallCleat = new THREE.Mesh(new THREE.BoxGeometry(4.60, 0.055, 0.045), matShelfWalnut);
+        wallCleat.position.set(0, -0.078, -0.262);
+        wallCleat.castShadow = true; wallCleat.receiveShadow = true;
+        shelfGroup.add(wallCleat);
+
+        const aoC = document.createElement('canvas'); aoC.width = 256; aoC.height = 64;
+        const aox = aoC.getContext('2d');
+        const aog = aox.createLinearGradient(0, 0, 0, 64);
+        aog.addColorStop(0.0, 'rgba(18, 28, 52, 0.44)');
+        aog.addColorStop(0.35, 'rgba(18, 28, 52, 0.18)');
+        aog.addColorStop(1.0, 'rgba(18, 28, 52, 0.0)');
+        aox.fillStyle = aog; aox.fillRect(0, 0, 256, 64);
+        const shelfAoTex = new THREE.CanvasTexture(aoC);
+        const shelfWallAo = new THREE.Mesh(
+            new THREE.PlaneGeometry(4.92, 0.34),
+            new THREE.MeshBasicMaterial({ map: shelfAoTex, transparent: true, depthWrite: false })
+        );
+        shelfWallAo.position.set(0, -0.22, -0.275);
+        shelfGroup.add(shelfWallAo);
+
+        // 5. Sculpted Scandinavian Walnut-Oak & Brushed-Brass Corbel Brackets (L-frame + diagonal gusset + bolts)
+        const gussetShape = new THREE.Shape();
+        gussetShape.moveTo(0, 0);
+        gussetShape.lineTo(0.28, 0);
+        gussetShape.lineTo(0, -0.25);
+        gussetShape.closePath();
+        const gussetGeo = new THREE.ExtrudeGeometry(gussetShape, {
+            depth: 0.056, bevelEnabled: true, bevelThickness: 0.007, bevelSize: 0.007, bevelSegments: 3
         });
-        // Minimalist decorative studio silhouettes on the upper shelf (tiny ceramic vase + stacked art books)
-        const miniVase = new THREE.Mesh(new THREE.LatheGeometry([
-            new THREE.Vector2(0, 0), new THREE.Vector2(0.09, 0.01), new THREE.Vector2(0.13, 0.11),
-            new THREE.Vector2(0.07, 0.24), new THREE.Vector2(0.08, 0.29), new THREE.Vector2(0.06, 0.29),
-        ], 20), matCeramic);
-        miniVase.position.set(-1.65, 3.96, -1.42); miniVase.castShadow = true;
-        room.add(miniVase);
+        gussetGeo.center();
+
+        [-1.70, 1.70].forEach(bx => {
+            const brGroup = new THREE.Group();
+            brGroup.position.set(bx, -0.072, -0.10);
+            shelfGroup.add(brGroup);
+
+            // Vertical pegboard mounting flange
+            const vFlange = roundedBox(0.082, 0.34, 0.042, 0.010, matShelfWalnut, 0.005);
+            vFlange.position.set(0, -0.155, -0.155);
+            vFlange.castShadow = true; vFlange.receiveShadow = true;
+            brGroup.add(vFlange);
+
+            // Horizontal shelf cradle arm
+            const hArm = roundedBox(0.082, 0.042, 0.40, 0.010, matShelfWalnut, 0.005);
+            hArm.position.set(0, -0.015, 0.035);
+            hArm.castShadow = true; hArm.receiveShadow = true;
+            brGroup.add(hArm);
+
+            // Triangular architectural gusset brace (oriented along Z-Y plane)
+            const gusset = new THREE.Mesh(gussetGeo, matShelfOakDark);
+            gusset.rotation.y = -Math.PI / 2;
+            gusset.position.set(0, -0.145, -0.02);
+            gusset.castShadow = true; gusset.receiveShadow = true;
+            brGroup.add(gusset);
+
+            // Brushed brass decorative mounting pin & accent collar
+            const brassCollar = new THREE.Mesh(new THREE.BoxGeometry(0.090, 0.018, 0.068), matBrass);
+            brassCollar.position.set(0, -0.015, 0.195);
+            brGroup.add(brassCollar);
+
+            [-0.27, -0.10].forEach(by => {
+                const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.016, 16), matBrass);
+                bolt.rotation.x = Math.PI / 2;
+                bolt.position.set(0, by, -0.130);
+                brGroup.add(bolt);
+            });
+        });
+
+        // 6. Smooth Glazed Ceramic Ribbed Vase + Minimal Botanical Eucalyptus Sprigs (Left)
+        const vaseGroup = new THREE.Group();
+        vaseGroup.position.set(-1.50, 0.055, -0.02);
+        shelfGroup.add(vaseGroup);
+
+        const vaseProfile = [
+            new THREE.Vector2(0.00, 0.000),
+            new THREE.Vector2(0.088, 0.002),
+            new THREE.Vector2(0.118, 0.035),
+            new THREE.Vector2(0.140, 0.095),
+            new THREE.Vector2(0.138, 0.155),
+            new THREE.Vector2(0.112, 0.215),
+            new THREE.Vector2(0.076, 0.262),
+            new THREE.Vector2(0.068, 0.295),
+            new THREE.Vector2(0.080, 0.328),
+            new THREE.Vector2(0.072, 0.336),
+            new THREE.Vector2(0.056, 0.322),
+            new THREE.Vector2(0.052, 0.270),
+        ];
+        const miniVase = new THREE.Mesh(new THREE.LatheGeometry(vaseProfile, 36), matCeramic);
+        miniVase.castShadow = true; miniVase.receiveShadow = true;
+        vaseGroup.add(miniVase);
+
+        // Subtle warm stoneware base ring
+        const vaseBase = new THREE.Mesh(new THREE.CylinderGeometry(0.092, 0.086, 0.018, 28), matShelfOakDark);
+        vaseBase.position.y = 0.009;
+        vaseGroup.add(vaseBase);
+
+        // Delicate botanical stem + 3 soft sage leaves emerging from the ceramic vase
+        const stemMat = new THREE.MeshStandardMaterial({ color: 0x56735B, roughness: 0.72 });
+        const leafMat = new THREE.MeshStandardMaterial({ color: 0x7BA182, roughness: 0.58, side: THREE.DoubleSide });
+        const stemCurve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0, 0.26, 0),
+            new THREE.Vector3(0.02, 0.40, 0.01),
+            new THREE.Vector3(0.075, 0.53, 0.02),
+        ]);
+        const stemMesh = new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 12, 0.0055, 8, false), stemMat);
+        vaseGroup.add(stemMesh);
+
         [
-            { x: 1.15, y: 3.96, w: 0.56, h: 0.07, d: 0.36, mat: matLavender },
-            { x: 1.18, y: 4.04, w: 0.48, h: 0.06, d: 0.32, mat: matPink },
+            { pos: [0.028, 0.41, 0.015], rot: [0.2, 0.3, -0.55], sc: [1.0, 0.65, 1.0] },
+            { pos: [0.055, 0.47, 0.018], rot: [-0.2, -0.2, 0.48], sc: [0.9, 0.6, 1.0] },
+            { pos: [0.082, 0.54, 0.022], rot: [0.1, 0.1, -0.25], sc: [0.85, 0.58, 1.0] },
+        ].forEach(lf => {
+            const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 10), leafMat);
+            leaf.scale.set(lf.sc[0], lf.sc[1], 0.18);
+            leaf.position.set(lf.pos[0], lf.pos[1], lf.pos[2]);
+            leaf.rotation.set(lf.rot[0], lf.rot[1], lf.rot[2]);
+            vaseGroup.add(leaf);
+        });
+
+        // 7. Stacked Hardcover Art Books with Cream Page Blocks & Gold Spine Accents (Right)
+        const matBookPaper = new THREE.MeshStandardMaterial({ color: 0xF5EFE2, roughness: 0.85 });
+        [
+            { x: 1.32, y: 0.090, w: 0.64, h: 0.072, d: 0.40, ry: -0.04, mat: matLavender },
+            { x: 1.35, y: 0.158, w: 0.54, h: 0.062, d: 0.35, ry: 0.07,  mat: matPink },
         ].forEach(bk => {
-            const b = roundedBox(bk.w, bk.h, bk.d, 0.02, bk.mat, 0.008);
-            b.position.set(bk.x, bk.y, -1.42); room.add(b);
+            const bGrp = new THREE.Group();
+            bGrp.position.set(bk.x, bk.y, -0.02);
+            bGrp.rotation.y = bk.ry;
+            shelfGroup.add(bGrp);
+
+            // Cream page block inset inside covers
+            const pages = new THREE.Mesh(new THREE.BoxGeometry(bk.w - 0.035, bk.h - 0.016, bk.d - 0.032), matBookPaper);
+            pages.position.set(0.008, 0, 0.006);
+            bGrp.add(pages);
+
+            // Top & bottom hardcover boards + spine wrap
+            const topCov = roundedBox(bk.w, 0.012, bk.d, 0.005, bk.mat, 0.003);
+            topCov.position.y = bk.h / 2 - 0.006; topCov.castShadow = true; topCov.receiveShadow = true;
+            bGrp.add(topCov);
+
+            const botCov = roundedBox(bk.w, 0.012, bk.d, 0.005, bk.mat, 0.003);
+            botCov.position.y = -bk.h / 2 + 0.006; botCov.castShadow = true; botCov.receiveShadow = true;
+            bGrp.add(botCov);
+
+            const spine = roundedBox(bk.w, bk.h, 0.022, 0.008, bk.mat, 0.004);
+            spine.position.z = bk.d / 2 - 0.011; spine.castShadow = true;
+            bGrp.add(spine);
+
+            // Subtle gold foil spine band
+            const foil = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.009, 0.006), matBrass);
+            foil.position.set(0, 0, bk.d / 2 + 0.001);
+            bGrp.add(foil);
         });
     }
 
