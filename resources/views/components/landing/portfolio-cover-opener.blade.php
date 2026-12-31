@@ -42,6 +42,7 @@
         position: relative;
         width: 94vw;
         max-width: 1640px;
+        font-size: clamp(74px, 16.0vw, 270px);
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -52,13 +53,13 @@
     .kap-cover-letter-slot {
         display: inline-flex;
         overflow: hidden;
-        padding: 0.24em 0.09em;
-        margin: -0.20em -0.07em;
+        padding: 0.28em 0.10em;
+        margin: -0.24em -0.08em;
     }
     .kap-cover-letter {
         display: inline-block;
         font-family: 'Anton', 'Syne', sans-serif;
-        font-size: clamp(74px, 16.0vw, 270px);
+        font-size: 1em;
         font-weight: 400;
         line-height: 0.88;
         letter-spacing: -0.015em;
@@ -146,8 +147,8 @@
 
     @media (max-width: 768px), (orientation: portrait) and (max-width: 1080px) {
         .kap-hero-runway { height: 165svh; }
-        .kap-cover-word-wrap { width: 95vw; }
-        .kap-cover-letter { font-size: clamp(54px, 16.5vw, 148px); -webkit-text-stroke: 1px rgba(255, 255, 255, 0.34); }
+        .kap-cover-word-wrap { width: 95vw; font-size: clamp(54px, 16.5vw, 148px); }
+        .kap-cover-letter { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.34); }
         .kap-cover-scroll-cue { bottom: 24px; font-size: 11.5px; padding: 8px 16px; }
     }
 </style>
