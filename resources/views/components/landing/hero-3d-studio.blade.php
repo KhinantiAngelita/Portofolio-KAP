@@ -409,9 +409,9 @@
             }
         }
         const map = new THREE.CanvasTexture(colC);
-        map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(5.48, 5.0);
+        map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(6.66, 5.0);
         const bump = new THREE.CanvasTexture(bmpC);
-        bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.repeat.set(5.48, 5.0);
+        bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.repeat.set(6.66, 5.0);
         return { map, bump };
     }
 
@@ -914,8 +914,8 @@
     // 1. STUDIO ROOM ENCLOSURE (RECESSED PEGBOARD WALL + BASEBOARD + OAK SHELF + DESK + VENETIAN WINDOW)
     // ═══════════════════════════════════════════════════════════════
     // Extended 3D Blue Pegboard Wall (extends seamlessly upward so scroll-opener PORTOFOLIO sits directly on the upper pegboard!)
-    const pegWall = new THREE.Mesh(new THREE.BoxGeometry(14.8, 12.6, 0.16), matPegboard);
-    pegWall.position.set(-0.4, 6.1, -1.78);
+    const pegWall = new THREE.Mesh(new THREE.BoxGeometry(18.0, 12.6, 0.16), matPegboard);
+    pegWall.position.set(0.0, 6.1, -1.78);
     pegWall.receiveShadow = true;
     room.add(pegWall);
 
@@ -1037,8 +1037,9 @@
     const baseboard = new THREE.Mesh(new THREE.BoxGeometry(11.0, 0.16, 0.06), matTrimWood);
     baseboard.position.set(-0.4, 0.30, -1.68); baseboard.receiveShadow = true;
     room.add(baseboard);
-    const pegFrameR = new THREE.Mesh(new THREE.BoxGeometry(0.10, 12.6, 0.12), matTrimWood);
-    pegFrameR.position.set(4.94, 6.1, -1.68); pegFrameR.castShadow = false; pegFrameR.receiveShadow = true;
+    // Trim neatly tucked along window left jamb only (never slices up through the upper PORTOFOLIO pegboard!)
+    const pegFrameR = new THREE.Mesh(new THREE.BoxGeometry(0.09, 5.32, 0.12), matTrimWood);
+    pegFrameR.position.set(4.68, 2.75, -1.68); pegFrameR.castShadow = false; pegFrameR.receiveShadow = true;
     room.add(pegFrameR);
 
     // Upper Floating Oak Wall Shelf (Architectural Joinery, Natural Grain, Sculpted Corbel Brackets & Real Depth!)
@@ -1311,8 +1312,8 @@
         room.add(deskMat);
     }
 
-    const leftRoomWall = new THREE.Mesh(new THREE.BoxGeometry(0.24, 6.2, 9.0), matWallSide);
-    leftRoomWall.position.set(-5.6, 2.8, 2.4); leftRoomWall.receiveShadow = true;
+    const leftRoomWall = new THREE.Mesh(new THREE.BoxGeometry(0.24, 13.0, 9.0), matWallSide);
+    leftRoomWall.position.set(-5.6, 6.2, 2.4); leftRoomWall.receiveShadow = true;
     room.add(leftRoomWall);
 
     // ── RIGHT SCENIC WINDOW WITH LIVE ANIMATED SKY, CLOUDS, CITYLINE & INTERACTIVE BLINDS! ──
@@ -4958,7 +4959,7 @@
         const tgtCoverP = (typeof window.__kapHeroCoverProgress === 'number') ? window.__kapHeroCoverProgress : 1;
         curCoverP += (tgtCoverP - curCoverP) * 0.095;
         const invP = 1 - curCoverP;
-        const coverLiftY   = invP * 4.75;
+        const coverLiftY   = invP * 6.05; // Cleanly above window top (5.45) & shelf (4.26) -> unbroken blue pegboard for PORTOFOLIO!
         const coverDollyZ  = -invP * 0.55; // Subtle close-up on pegboard -> widens out to reveal full desk!
         const coverLookUpY = invP * 0.28;  // Subtle upward cinematic tilt -> levels out on desk!
 
