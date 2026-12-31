@@ -1,5 +1,5 @@
 {{-- resources/views/components/landing/portfolio-cover-opener.blade.php --}}
-{{-- Floating Semi-Transparent "PORTOFOLIO" Directly in Front of the Extended Upper 3D Blue Pegboard Wall -> Smooth 3D Camera Pan Down to Computer/Desk on Scroll! --}}
+{{-- Floating Semi-Transparent Staggered "PORTOFOLIO" Directly Over Extended 3D Blue Pegboard -> Cinematic 3D Crane-Down Camera Pan to Desk! --}}
 <style>
     /* Ensure position: sticky works natively on every browser */
     html, body {
@@ -8,7 +8,7 @@
     .kap-hero-runway {
         position: relative;
         width: 100%;
-        height: 178svh;
+        height: 185svh;
     }
     .kap-hero-runway > .hero#heroCollageStage {
         position: sticky !important;
@@ -17,7 +17,7 @@
         min-height: 100svh !important;
     }
 
-    /* Crystal-clear transparent overlay (ZERO heavy blur so the 3D blue pegboard holes stay razor-sharp right behind PORTOFOLIO!) */
+    /* Crystal-clear transparent overlay directly over the 3D blue pegboard */
     .kap-cover-veil {
         position: absolute;
         inset: 0;
@@ -30,53 +30,81 @@
         user-select: none;
         cursor: pointer;
         will-change: opacity;
+        perspective: 1100px;
     }
     .kap-cover-veil.is-cleared {
         pointer-events: none !important;
         cursor: default;
     }
 
-    /* Giant Floating Semi-Transparent Condensed "PORTOFOLIO" directly in front of the upper blue pegboard */
+    /* Monumental Full-Bleed Staggered Letter Stage */
     .kap-cover-word-wrap {
         position: relative;
         width: 94vw;
-        max-width: 1620px;
-        will-change: transform, opacity;
-        transform: translate3d(0, 0, 0);
+        max-width: 1640px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
         pointer-events: none;
-        animation: kapWordFloat 5.2s ease-in-out infinite;
+        will-change: transform, opacity;
+        transform-style: preserve-3d;
     }
-    @keyframes kapWordFloat {
-        0%, 100% { margin-top: 0px; }
-        50%      { margin-top: -8px; }
+    .kap-cover-letter-slot {
+        display: inline-flex;
+        overflow: hidden;
+        padding: 0.04em 0.01em;
     }
-    .kap-cover-word-svg {
-        width: 100%;
-        height: auto;
-        display: block;
-        overflow: visible;
-        filter: drop-shadow(0 16px 32px rgba(18, 34, 68, 0.22));
-    }
-    .kap-cover-word-text {
+    .kap-cover-letter {
+        display: inline-block;
         font-family: 'Anton', 'Syne', sans-serif;
+        font-size: clamp(74px, 16.2vw, 275px);
         font-weight: 400;
-        text-transform: uppercase;
+        line-height: 0.88;
         letter-spacing: -0.015em;
+        text-transform: uppercase;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(232, 243, 255, 0.74) 55%, rgba(196, 222, 255, 0.44) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.36);
+        filter: drop-shadow(0 16px 28px rgba(18, 34, 68, 0.20));
+        transform: translate3d(0, 115%, 0) scaleY(1.16);
+        opacity: 0;
+        will-change: transform, opacity;
+    }
+    .kap-cover-veil.is-entered .kap-cover-letter {
+        animation: kapLetterRise 0.88s var(--ld, 0ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes kapLetterRise {
+        0%   { opacity: 0; transform: translate3d(0, 115%, 0) scaleY(1.16); }
+        30%  { opacity: 1; }
+        100% { opacity: 1; transform: translate3d(0, 0%, 0) scaleY(1); }
     }
 
-    /* Minimal Floating Scroll Cue at Bottom Center */
+    /* Dark Mode Typography Tone */
+    html.site-dark .kap-cover-letter,
+    body.site-dark .kap-cover-letter,
+    body.hero-night-active .kap-cover-letter {
+        background: linear-gradient(180deg, rgba(244, 248, 255, 0.86) 0%, rgba(154, 198, 255, 0.56) 58%, rgba(74, 137, 235, 0.28) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-stroke: 1.5px rgba(180, 214, 255, 0.26);
+        filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.42));
+    }
+
+    /* Minimal Floating Scroll Cue */
     .kap-cover-scroll-cue {
         position: absolute;
         left: 50%;
-        bottom: 32px;
+        bottom: 34px;
         transform: translateX(-50%);
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 9px;
         padding: 9px 20px;
         border-radius: 999px;
         border: 1px solid rgba(255, 255, 255, 0.42);
-        background: rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.16);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         color: #FFFFFF;
@@ -86,10 +114,14 @@
         letter-spacing: 0.35px;
         cursor: pointer;
         box-shadow: 0 8px 24px rgba(18, 30, 58, 0.18);
-        transition: opacity 0.28s ease, transform 0.25s ease, background 0.2s ease;
+        opacity: 0;
+        transition: opacity 0.45s ease, transform 0.25s ease, background 0.2s ease;
+    }
+    .kap-cover-veil.is-entered .kap-cover-scroll-cue {
+        opacity: 1;
     }
     .kap-cover-scroll-cue:hover {
-        background: rgba(255, 255, 255, 0.30);
+        background: rgba(255, 255, 255, 0.28);
         transform: translateX(-50%) translateY(2px);
     }
     .kap-scroll-arrow {
@@ -98,7 +130,7 @@
     }
     @keyframes kapCueBounce {
         0%, 100% { transform: translateY(0); }
-        50%      { transform: translateY(3px); }
+        50%      { transform: translateY(3.5px); }
     }
 
     html.site-dark .kap-cover-scroll-cue,
@@ -110,39 +142,20 @@
     }
 
     @media (max-width: 768px), (orientation: portrait) and (max-width: 1080px) {
-        .kap-hero-runway { height: 160svh; }
+        .kap-hero-runway { height: 165svh; }
         .kap-cover-word-wrap { width: 95vw; }
+        .kap-cover-letter { font-size: clamp(54px, 16.5vw, 148px); -webkit-text-stroke: 1px rgba(255, 255, 255, 0.34); }
         .kap-cover-scroll-cue { bottom: 24px; font-size: 11.5px; padding: 8px 16px; }
     }
 </style>
 
 <div class="kap-cover-veil" id="kapCoverVeil" aria-label="Scroll down to pan camera to 3D Studio Desk">
-    <div class="kap-cover-word-wrap" id="kapCoverWord">
-        <svg class="kap-cover-word-svg" viewBox="0 0 1200 430" preserveAspectRatio="xMidYMid meet" role="img" aria-label="PORTOFOLIO">
-            <defs>
-                <linearGradient id="kapCoverGradLight" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88" />
-                    <stop offset="55%" stop-color="#EAF3FF" stop-opacity="0.72" />
-                    <stop offset="100%" stop-color="#CFE4FF" stop-opacity="0.48" />
-                </linearGradient>
-                <linearGradient id="kapCoverGradDark" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#F4F8FF" stop-opacity="0.80" />
-                    <stop offset="58%" stop-color="#94C0FA" stop-opacity="0.54" />
-                    <stop offset="100%" stop-color="#4A89EB" stop-opacity="0.30" />
-                </linearGradient>
-            </defs>
-            <text id="kapCoverWordText"
-                  class="kap-cover-word-text"
-                  x="600"
-                  y="368"
-                  text-anchor="middle"
-                  font-size="370"
-                  textLength="1165"
-                  lengthAdjust="spacingAndGlyphs"
-                  fill="url(#kapCoverGradLight)"
-                  stroke="rgba(255,255,255,0.45)"
-                  stroke-width="2">PORTOFOLIO</text>
-        </svg>
+    <div class="kap-cover-word-wrap" id="kapCoverWord" role="img" aria-label="PORTOFOLIO">
+        @foreach(str_split('PORTOFOLIO') as $idx => $ch)
+            <span class="kap-cover-letter-slot" data-idx="{{ $idx }}">
+                <span class="kap-cover-letter" style="--ld: {{ $idx * 38 }}ms;">{{ $ch }}</span>
+            </span>
+        @endforeach
     </div>
 
     <button type="button" class="kap-cover-scroll-cue" id="kapCoverScrollCue" aria-label="Scroll down to enter 3D Studio">
@@ -159,27 +172,27 @@ window.__kapHeroCoverProgress = (window.scrollY || 0) > 40 ? 1 : 0;
     const runway    = document.getElementById('kapHeroRunway');
     const veil      = document.getElementById('kapCoverVeil');
     const word      = document.getElementById('kapCoverWord');
-    const wordText  = document.getElementById('kapCoverWordText');
+    const slots     = word ? Array.from(word.querySelectorAll('.kap-cover-letter-slot')) : [];
     const scrollCue = document.getElementById('kapCoverScrollCue');
     if (!runway || !veil) return;
 
-    function syncCoverTheme() {
-        const isDark = document.body.classList.contains('site-dark')
-            || document.documentElement.classList.contains('site-dark')
-            || document.body.classList.contains('hero-night-active');
-        if (wordText) {
-            wordText.setAttribute('fill', isDark ? 'url(#kapCoverGradDark)' : 'url(#kapCoverGradLight)');
-            wordText.setAttribute('stroke', isDark ? 'rgba(180,214,255,0.30)' : 'rgba(255,255,255,0.45)');
-        }
+    // Trigger cinema staggered wave entrance right as the splash circular iris opens!
+    function triggerCoverEntrance() {
+        veil.classList.add('is-entered');
     }
-    syncCoverTheme();
-    new MutationObserver(syncCoverTheme).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    if (!window.__kapSplashActive) {
+        requestAnimationFrame(triggerCoverEntrance);
+    } else {
+        window.addEventListener('kap:splash-exiting', () => setTimeout(triggerCoverEntrance, 180), { once: true });
+        window.addEventListener('kap:splash-done', triggerCoverEntrance, { once: true });
+        setTimeout(triggerCoverEntrance, 4200);
+    }
 
-    // Click anywhere on PORTOFOLIO cover -> smoothly pan 3D camera down to the computer & desk!
+    // Click anywhere on PORTOFOLIO cover -> smoothly crane 3D camera down to computer & desk!
     function panDownToDesk() {
         const travel = Math.max(1, runway.offsetHeight - window.innerHeight);
         if (window.lenis && typeof window.lenis.scrollTo === 'function') {
-            window.lenis.scrollTo(travel, { duration: 1.15 });
+            window.lenis.scrollTo(travel, { duration: 1.25 });
         } else {
             window.scrollTo({ top: travel, behavior: 'smooth' });
         }
@@ -187,36 +200,79 @@ window.__kapHeroCoverProgress = (window.scrollY || 0) > 40 ? 1 : 0;
     veil.addEventListener('click', panDownToDesk);
     scrollCue?.addEventListener('click', (e) => { e.stopPropagation(); panDownToDesk(); });
 
-    // Sync scroll with 3D camera vertical pan (upper pegboard -> computer/desk) & fade out PORTOFOLIO cleanly!
-    let ticking = false;
-    function updateCameraAndWord() {
-        ticking = false;
+    // Silky damped scroll + subtle 3D mouse tilt loop (120fps pure GPU transform & opacity!)
+    let targetP = 0, smoothP = 0;
+    let mx = 0, my = 0, curMx = 0, curMy = 0;
+    let rafRunning = false;
+
+    function readScrollTarget() {
         const travel = Math.max(260, runway.offsetHeight - window.innerHeight);
         const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
-        const p = Math.min(1, y / travel);
-        // Smooth cubic ease for cinematic 3D camera pan
-        const camEase = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-        window.__kapHeroCoverProgress = camEase;
+        targetP = Math.min(1, y / travel);
+        // Smooth S-curve for 3D camera vertical crane-down
+        window.__kapHeroCoverProgress = targetP < 0.5
+            ? 2 * targetP * targetP
+            : 1 - Math.pow(-2 * targetP + 2, 2) / 2;
+        startLoop();
+    }
 
-        // PORTOFOLIO glides upward with the upper pegboard wall and fades out before reaching the computer!
-        const wordFade = Math.max(0, 1 - p * 1.65);
-        veil.style.opacity = wordFade.toFixed(3);
-        veil.classList.toggle('is-cleared', p >= 0.55);
+    veil.addEventListener('mousemove', (e) => {
+        if (targetP > 0.5) return;
+        const r = veil.getBoundingClientRect();
+        mx = (e.clientX - r.left) / r.width - 0.5;
+        my = (e.clientY - r.top) / r.height - 0.5;
+        startLoop();
+    }, { passive: true });
+    veil.addEventListener('mouseleave', () => { mx = 0; my = 0; startLoop(); }, { passive: true });
 
-        if (word) {
-            word.style.transform = `translate3d(0, ${(-p * 190).toFixed(1)}px, 0) scale(${(1 - p * 0.04).toFixed(4)})`;
-        }
-        if (scrollCue) {
-            scrollCue.style.opacity = Math.max(0, 1 - p * 3.4).toFixed(3);
+    function startLoop() {
+        if (!rafRunning) {
+            rafRunning = true;
+            requestAnimationFrame(stepCover);
         }
     }
 
-    window.addEventListener('scroll', () => {
-        if (!ticking) {
-            ticking = true;
-            requestAnimationFrame(updateCameraAndWord);
+    function stepCover() {
+        smoothP += (targetP - smoothP) * 0.14;
+        curMx   += (mx - curMx) * 0.08;
+        curMy   += (my - curMy) * 0.08;
+
+        // Clean opacity fade-out well before camera settles on computer
+        const fade = Math.max(0, 1 - smoothP * 1.75);
+        veil.style.opacity = fade.toFixed(3);
+        veil.classList.toggle('is-cleared', smoothP >= 0.52);
+
+        // Catchy wave lift-off per letter (center letters lift slightly ahead of outer edges!)
+        if (word && fade > 0.001) {
+            const tiltX = (-curMy * 6 * fade).toFixed(2);
+            const tiltY = (curMx * 8 * fade).toFixed(2);
+            word.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+            const mid = (slots.length - 1) / 2;
+            slots.forEach((slot, i) => {
+                const distFromCenter = Math.abs(i - mid) / mid; // 0 at center, 1 at edges
+                const waveLift = -smoothP * (220 - distFromCenter * 55);
+                const waveScale = 1 - smoothP * 0.05;
+                slot.style.transform = `translate3d(0, ${waveLift.toFixed(1)}px, 0) scale(${waveScale.toFixed(4)})`;
+            });
         }
-    }, { passive: true });
-    updateCameraAndWord();
+
+        if (scrollCue) {
+            scrollCue.style.opacity = veil.classList.contains('is-entered')
+                ? Math.max(0, 1 - smoothP * 3.5).toFixed(3)
+                : '0';
+        }
+
+        const settled = Math.abs(targetP - smoothP) < 0.0008
+            && Math.abs(mx - curMx) < 0.0008
+            && Math.abs(my - curMy) < 0.0008;
+        if (!settled) {
+            requestAnimationFrame(stepCover);
+        } else {
+            rafRunning = false;
+        }
+    }
+
+    window.addEventListener('scroll', readScrollTarget, { passive: true });
+    readScrollTarget();
 })();
 </script>

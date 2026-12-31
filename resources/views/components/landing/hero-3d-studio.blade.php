@@ -4696,13 +4696,24 @@
         curLookOffX += (wantOffX - curLookOffX) * 0.075;
         curLookOffY += (wantOffY - curLookOffY) * 0.075;
 
-        // Smooth 3D camera pan down from extended upper blue pegboard (PORTOFOLIO) -> 3D Desk & Computer on scroll!
+        // Cinematic 3D Crane-Down + Subtle Dolly-Back Camera Pan from Upper Pegboard (PORTOFOLIO) -> 3D Desk & Computer!
         const tgtCoverP = (typeof window.__kapHeroCoverProgress === 'number') ? window.__kapHeroCoverProgress : 1;
-        curCoverP += (tgtCoverP - curCoverP) * 0.14;
-        const coverLiftY = (1 - curCoverP) * 4.85;
+        curCoverP += (tgtCoverP - curCoverP) * 0.095;
+        const invP = 1 - curCoverP;
+        const coverLiftY   = invP * 4.75;
+        const coverDollyZ  = -invP * 0.55; // Subtle close-up on pegboard -> widens out to reveal full desk!
+        const coverLookUpY = invP * 0.28;  // Subtle upward cinematic tilt -> levels out on desk!
 
-        camera.position.set(curCamPos.x + curLookOffX * 0.45, curCamPos.y + curLookOffY * 0.28 + coverLiftY, curCamPos.z);
-        camera.lookAt(curCamLook.x + curLookOffX, curCamLook.y + curLookOffY * 0.6 + coverLiftY, curCamLook.z);
+        camera.position.set(
+            curCamPos.x + curLookOffX * 0.45,
+            curCamPos.y + curLookOffY * 0.28 + coverLiftY,
+            curCamPos.z + coverDollyZ
+        );
+        camera.lookAt(
+            curCamLook.x + curLookOffX,
+            curCamLook.y + curLookOffY * 0.6 + coverLiftY + coverLookUpY,
+            curCamLook.z
+        );
 
         const lf = 0.06;
         scene.background.lerp(isNightMode ? nightBg : dayBg, lf);
@@ -5016,9 +5027,10 @@
 
     // Position camera at initial upper-pegboard elevation for the pre-warm frame so PORTOFOLIO opens directly on the extended blue pegboard!
     {
-        const initLiftY = (1 - curCoverP) * 4.85;
-        camera.position.set(curCamPos.x, curCamPos.y + initLiftY, curCamPos.z);
-        camera.lookAt(curCamLook.x, curCamLook.y + initLiftY, curCamLook.z);
+        const invInit = 1 - curCoverP;
+        const initLiftY = invInit * 4.75;
+        camera.position.set(curCamPos.x, curCamPos.y + initLiftY, curCamPos.z - invInit * 0.55);
+        camera.lookAt(curCamLook.x, curCamLook.y + initLiftY + invInit * 0.28, curCamLook.z);
     }
     // Render 1 pre-warm frame so Hero 3D is 100% painted behind the splash, then signal Splash Screen to start its 120fps choreography!
     renderer.render(scene, camera);
