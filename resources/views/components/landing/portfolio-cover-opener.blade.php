@@ -52,12 +52,13 @@
     .kap-cover-letter-slot {
         display: inline-flex;
         overflow: hidden;
-        padding: 0.04em 0.01em;
+        padding: 0.24em 0.09em;
+        margin: -0.20em -0.07em;
     }
     .kap-cover-letter {
         display: inline-block;
         font-family: 'Anton', 'Syne', sans-serif;
-        font-size: clamp(74px, 16.2vw, 275px);
+        font-size: clamp(74px, 16.0vw, 270px);
         font-weight: 400;
         line-height: 0.88;
         letter-spacing: -0.015em;
@@ -67,8 +68,10 @@
         background-clip: text;
         color: transparent;
         -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.36);
-        filter: drop-shadow(0 16px 28px rgba(18, 34, 68, 0.20));
-        transform: translate3d(0, 115%, 0) scaleY(1.16);
+        /* Subtle directional cast shadow onto the 3D blue pegboard behind (matches right window light) */
+        filter: drop-shadow(-6px 12px 10px rgba(14, 28, 56, 0.24)) drop-shadow(-2px 4px 3px rgba(14, 28, 56, 0.14));
+        transform-origin: center center;
+        transform: translate3d(0, 128%, 0) scaleY(1.52);
         opacity: 0;
         will-change: transform, opacity;
     }
@@ -76,9 +79,9 @@
         animation: kapLetterRise 0.88s var(--ld, 0ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes kapLetterRise {
-        0%   { opacity: 0; transform: translate3d(0, 115%, 0) scaleY(1.16); }
+        0%   { opacity: 0; transform: translate3d(0, 128%, 0) scaleY(1.52); }
         30%  { opacity: 1; }
-        100% { opacity: 1; transform: translate3d(0, 0%, 0) scaleY(1); }
+        100% { opacity: 1; transform: translate3d(0, 0%, 0) scaleY(1.34); }
     }
 
     /* Dark Mode Typography Tone */
@@ -89,7 +92,7 @@
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-stroke: 1.5px rgba(180, 214, 255, 0.26);
-        filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.42));
+        filter: drop-shadow(-7px 14px 14px rgba(0, 0, 0, 0.44)) drop-shadow(-2px 5px 4px rgba(0, 0, 0, 0.24));
     }
 
     /* Minimal Floating Scroll Cue */
