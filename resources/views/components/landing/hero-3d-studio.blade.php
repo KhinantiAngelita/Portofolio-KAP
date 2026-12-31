@@ -409,9 +409,9 @@
             }
         }
         const map = new THREE.CanvasTexture(colC);
-        map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(4.0, 2.3);
+        map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(5.48, 5.0);
         const bump = new THREE.CanvasTexture(bmpC);
-        bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.repeat.set(4.0, 2.3);
+        bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.repeat.set(5.48, 5.0);
         return { map, bump };
     }
 
@@ -913,20 +913,21 @@
     // ═══════════════════════════════════════════════════════════════
     // 1. STUDIO ROOM ENCLOSURE (RECESSED PEGBOARD WALL + BASEBOARD + OAK SHELF + DESK + VENETIAN WINDOW)
     // ═══════════════════════════════════════════════════════════════
-    const pegWall = new THREE.Mesh(new THREE.BoxGeometry(10.8, 5.8, 0.16), matPegboard);
-    pegWall.position.set(-0.4, 2.7, -1.78);
+    // Extended 3D Blue Pegboard Wall (extends seamlessly upward so scroll-opener PORTOFOLIO sits directly on the upper pegboard!)
+    const pegWall = new THREE.Mesh(new THREE.BoxGeometry(14.8, 12.6, 0.16), matPegboard);
+    pegWall.position.set(-0.4, 6.1, -1.78);
     pegWall.receiveShadow = true;
     room.add(pegWall);
 
-    // Architectural Upper Studio Wall & Oak Crown Rail above Pegboard (eliminates empty sky band on tall 9:16 portrait screens!)
+    // Architectural Upper Studio Wall & Oak Crown Rail above Extended Pegboard
     const matUpperWall = physMat(0xDCE7F7, 0.86, 0.0, 0.04, 0.8, 0.012);
     const dayUpperWallC = new THREE.Color(0xDCE7F7), nightUpperWallC = new THREE.Color(0x161D33);
     const upperStudioWall = new THREE.Mesh(new THREE.BoxGeometry(18.0, 7.2, 0.18), matUpperWall);
-    upperStudioWall.position.set(0, 9.15, -1.80);
+    upperStudioWall.position.set(0, 16.0, -1.80);
     upperStudioWall.receiveShadow = true;
     room.add(upperStudioWall);
-    const pegCrownRail = new THREE.Mesh(new THREE.BoxGeometry(11.2, 0.14, 0.14), physMat(0xEAE2D6, 0.46, 0.02, 0.22, 0.35, 0.006));
-    pegCrownRail.position.set(-0.4, 5.62, -1.70);
+    const pegCrownRail = new THREE.Mesh(new THREE.BoxGeometry(15.2, 0.14, 0.14), physMat(0xEAE2D6, 0.46, 0.02, 0.22, 0.35, 0.006));
+    pegCrownRail.position.set(-0.4, 12.42, -1.70);
     pegCrownRail.receiveShadow = true;
     room.add(pegCrownRail);
 
@@ -936,8 +937,8 @@
     const baseboard = new THREE.Mesh(new THREE.BoxGeometry(11.0, 0.16, 0.06), matTrimWood);
     baseboard.position.set(-0.4, 0.30, -1.68); baseboard.receiveShadow = true;
     room.add(baseboard);
-    const pegFrameR = new THREE.Mesh(new THREE.BoxGeometry(0.10, 5.8, 0.12), matTrimWood);
-    pegFrameR.position.set(4.94, 2.7, -1.68); pegFrameR.castShadow = false; pegFrameR.receiveShadow = true;
+    const pegFrameR = new THREE.Mesh(new THREE.BoxGeometry(0.10, 12.6, 0.12), matTrimWood);
+    pegFrameR.position.set(4.94, 6.1, -1.68); pegFrameR.castShadow = false; pegFrameR.receiveShadow = true;
     room.add(pegFrameR);
 
     // Upper Floating Oak Wall Shelf (adds genuine high-background depth layer without obstructing posters!)
@@ -4678,6 +4679,7 @@
 
     // ── Render Loop ──
     let isVisible = true, rafId = null, lastTs = performance.now();
+    let curCoverP = (typeof window.__kapHeroCoverProgress === 'number') ? window.__kapHeroCoverProgress : 0;
 
     function animate(ts) {
         if (!isVisible) { rafId = null; return; }
@@ -4694,8 +4696,13 @@
         curLookOffX += (wantOffX - curLookOffX) * 0.075;
         curLookOffY += (wantOffY - curLookOffY) * 0.075;
 
-        camera.position.set(curCamPos.x + curLookOffX * 0.45, curCamPos.y + curLookOffY * 0.28, curCamPos.z);
-        camera.lookAt(curCamLook.x + curLookOffX, curCamLook.y + curLookOffY * 0.6, curCamLook.z);
+        // Smooth 3D camera pan down from extended upper blue pegboard (PORTOFOLIO) -> 3D Desk & Computer on scroll!
+        const tgtCoverP = (typeof window.__kapHeroCoverProgress === 'number') ? window.__kapHeroCoverProgress : 1;
+        curCoverP += (tgtCoverP - curCoverP) * 0.14;
+        const coverLiftY = (1 - curCoverP) * 4.85;
+
+        camera.position.set(curCamPos.x + curLookOffX * 0.45, curCamPos.y + curLookOffY * 0.28 + coverLiftY, curCamPos.z);
+        camera.lookAt(curCamLook.x + curLookOffX, curCamLook.y + curLookOffY * 0.6 + coverLiftY, curCamLook.z);
 
         const lf = 0.06;
         scene.background.lerp(isNightMode ? nightBg : dayBg, lf);
@@ -5007,6 +5014,12 @@
         });
     });
 
+    // Position camera at initial upper-pegboard elevation for the pre-warm frame so PORTOFOLIO opens directly on the extended blue pegboard!
+    {
+        const initLiftY = (1 - curCoverP) * 4.85;
+        camera.position.set(curCamPos.x, curCamPos.y + initLiftY, curCamPos.z);
+        camera.lookAt(curCamLook.x, curCamLook.y + initLiftY, curCamLook.z);
+    }
     // Render 1 pre-warm frame so Hero 3D is 100% painted behind the splash, then signal Splash Screen to start its 120fps choreography!
     renderer.render(scene, camera);
     window.__kapHeroReady = true;
